@@ -1,11 +1,11 @@
 # DESIGN.md: lakshsre.github.io
 
-Personal site for Laksh Sreepathy, an engineer turned product manager.
+Personal site for Lakshmikanth Sreepathy, an engineer turned product manager.
 Audience: tech recruiters and PM hiring managers who give the page about a minute.
 
 ## Idea
 
-Laksh worked on location data as an engineer at Mastercard, so the site's visual
+Lakshmikanth worked on location data as an engineer at Mastercard, so the site's visual
 signature is location data: a dot-matrix map of his route from Thiruvananthapuram to Ann Arbor,
 ending on a dotted globe. Every later section has one crafted moment of its own on the same
 dotted night background (project demos, the tool stack, the route, the chess puzzle), and
@@ -72,8 +72,9 @@ the dark bands against the paper.
   `<img class="demo-media">` or `<video class="demo-media">` in the panel's `.screen`.
 - **Product stack (Tools):** a white card of five layers (Product, Front end, Back end, Data, Ship and run),
   each with a tint bar on its left edge, plus a night "Working with AI" rail and a quiet "Also" line.
-  Logos are Devicon at 22px, grayscale at 0.7 opacity until hover. Tools without a Devicon logo, or whose
-  logo fails to load, show a 22px initials tile. Core tools come first in bold. Collapsed layers show 8.
+  Logos are full colour at 22px, drawn from one inline SVG sprite (`tools/logos.json`), icon marks only,
+  with light versions in the dark AI panel. Tools with no usable mark (text-only wordmarks included)
+  show a 22px initials tile. Core tools come first in bold. Collapsed layers show 8.
   The list lives in `js/data/tools.js` and is written into the HTML by `tools/render-tools.py`.
 - **Route (How I work):** four numbered 44px nodes on a maize line, horizontal on desktop and vertical on
   phones. One stop is open at a time and shows a white example card with a maize top edge.
@@ -90,11 +91,14 @@ No stock photos. Imagery is drawn for this site:
 - **Journey map:** dot-matrix world map (Natural Earth 110m) plus a finer India layer
   (Natural Earth 50m, India highlighted), with a maize route between stops.
 - **Project demos and scenes:** hand-built HTML/SVG on the dotted night background, animated with GSAP or CSS.
-- **Tool logos:** Devicon v2.16.0 (MIT), loaded from jsDelivr by URL, not copied or redrawn.
+- **Tool logos:** Iconify "logos" (CC0), VS Code icons (MIT) and Simple Icons (CC0), copied unchanged
+  into an inline sprite by `tools/build-logos.py`; never redrawn.
 - **Icons:** Lucide (ISC license), inlined as an SVG sprite; 2px stroke, rounded.
   Journey stops: baby (born), house (grew up), graduation cap (NIT Trichy),
   briefcase (Mastercard), landmark (Ross).
-If a portrait is added later, it sits in the About block at 1:1 with a 14px radius.
+- **Portrait:** a round photo beside the name in the hero, 360px on desktop and 180px above the name on
+  phones, with a 3px night gap and a 3px maize ring. The photo is lightly enhanced (softer background,
+  gentle sharpening), never retouched.
 
 ## Motion
 

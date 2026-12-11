@@ -1,6 +1,6 @@
 # lakshsre.github.io
 
-Personal site of Laksh Sreepathy, live at https://lakshsre.github.io.
+Personal site of Lakshmikanth Sreepathy, live at https://lakshsre.github.io.
 
 HTML, CSS and a little JavaScript, with no build step:
 
@@ -10,7 +10,8 @@ HTML, CSS and a little JavaScript, with no build step:
 - `js/util.js` shared helpers (reduced motion, "is this on screen")
 - `js/journey.js` and `js/globe.js` run the scroll-linked journey map and the globe finale
 - `js/stage.js` runs the Projects tabs and demos
-- `js/stack.js` adds tool logos and the "Show all" toggles in Tools
+- `js/stack.js` runs the "Show all" toggles in Tools
+- `images/portrait.webp` is the hero photo (720×720)
 - `js/route.js` runs How I work; `js/chess.js` and `js/scenes.js` run Beyond work
 - `js/main.js` runs the hero entrance and the section fade-ins
 - `js/data/` holds generated data: globe dots, the tool list and the chess puzzle
@@ -31,7 +32,9 @@ or `<video class="demo-media" src="images/demo.mp4" muted loop playsinline></vid
 "Illustrative demo, sample data" label when the material is real.
 
 **Change the tools.** Edit `js/data/tools.js`, then run `python3 tools/render-tools.py` to rewrite the
-names in `index.html`. A tool's `icon` is its Devicon name (see https://devicon.dev); leave it out to
+names and logos in `index.html`. A tool's `icon` is a logo name from `tools/logos.json` (made by
+`python3 tools/build-logos.py <folder with the unpacked icon packages>`, which lists every logo and where it
+comes from); leave it out to
 show initials.
 
 **Change the chess puzzle.** Add a position to `CANDIDATES` in `tools/pick-chess.py`, then run it
@@ -43,5 +46,10 @@ it, so browsers fetch the new version.
 To preview locally, open the folder in VS Code and choose "Open with Live Server" on `index.html`.
 To publish a change, commit and push to `main`. GitHub Pages updates the site within a minute or two.
 
-Credits: map data from Natural Earth (public domain), icons from Lucide (ISC), tool logos from
-Devicon (MIT), animation with GSAP and d3-geo.
+**Change the photo.** Replace `images/portrait.webp` with a square image (720×720 works well) and keep
+the file name. Then regenerate `og.png`, the 1200×630 preview shown when the link is shared, from a
+screenshot of the top of the page.
+
+Credits: map data from Natural Earth (public domain), icons from Lucide (ISC), tool logos from the
+Iconify "logos" set (CC0), VS Code icons (MIT) and Simple Icons (CC0); each logo is a trademark of its
+owner and is shown only to name the tool. Animation with GSAP and d3-geo.

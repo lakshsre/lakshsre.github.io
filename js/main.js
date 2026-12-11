@@ -1,4 +1,4 @@
-/* Laksh Sreepathy: page interactions.
+/* Lakshmikanth Sreepathy: page interactions.
    The journey map is an SVG whose viewBox acts as a camera. Each step of the story
    moves the camera, draws the next route segment and lights up the next place. */
 (function () {
@@ -10,6 +10,7 @@
   if (hasGsap && !reduce) {
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.hero-name .line', { yPercent: 40, opacity: 0, duration: 1.1, stagger: 0.12 })
+      .from('.hero .portrait', { y: 16, opacity: 0, duration: 1 }, 0.15)
       .from('.hero-sub > *', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, '-=0.7')
       .from('.scroll-cue', { opacity: 0, duration: 0.8 }, '-=0.4');
 

@@ -50,7 +50,7 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .section .stage :focus-visible, .section .chess :focus-visible, .section .ai-rail :focus-visible { outline-color: var(--maize); }
 
 /* Icons from the inline sprite */
-svg use { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg:not(.logo) use { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .wrap {
   width: 100%;
@@ -110,17 +110,23 @@ svg use { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
   position: relative;
   align-self: center;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 32px clamp(32px, 6vw, 96px);
-  align-items: end;
+  align-items: center;
 }
 .hero-name {
-  font-size: clamp(3.25rem, 9vw, 7.5rem);
+  margin-bottom: 28px;
+  font-size: clamp(2.75rem, 12.5vw, 5.75rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
   color: #fff;
 }
-.hero-name .line { display: block; }
+.hero-name .line { display: block; white-space: nowrap; }
+/* Portrait: round photo with a night gap and a maize ring */
+.portrait { margin: 0; justify-self: end; width: clamp(240px, 26vw, 360px); }
+@media (min-width: 881px) { .hero-name { font-size: min(5.75rem, 7vw); } }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: var(--night-2);
+  box-shadow: 0 0 0 3px var(--night), 0 0 0 6px var(--maize), 0 24px 60px rgba(0, 0, 0, 0.35); }
 .hero-name .line:last-child { color: var(--maize); }
 .hero-role { color: #fff; font-weight: 500; font-size: 1.25rem; line-height: 1.5; margin-bottom: 12px; max-width: 30em; }
 .hero-sub > p:not(.hero-role) { color: var(--on-night-muted); font-size: 1.0625rem; line-height: 1.6; max-width: 32em; margin-bottom: 28px; }
@@ -450,8 +456,8 @@ html:not(.js) .stage { grid-template-columns: minmax(0, 1fr); }
 .tool { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; font-size: 0.9375rem; color: #3b4757; }
 .tool.is-core .tool-name { color: var(--ink); font-weight: 700; }
 .tool-mark { position: relative; flex: none; width: 24px; height: 24px; display: grid; place-items: center; }
-.tool-mark img { width: 22px; height: 22px; filter: grayscale(1); opacity: 0.7; transition: filter 0.2s ease, opacity 0.2s ease; }
-.tool:hover .tool-mark img { filter: grayscale(0); opacity: 1; }
+.tool-mark .logo { display: block; width: 22px; height: 22px; }
+.logo-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .tool-mark.has-logo .tool-initials { display: none; }
 .tool-initials { width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; background: #e8ecf0; color: var(--muted); font-family: var(--mono); font-size: 0.5625rem; font-weight: 400; letter-spacing: -0.02em; }
 .tool.is-core .tool-initials { background: var(--night); color: var(--maize); }
@@ -571,6 +577,7 @@ html:not(.js) .layer-toggle { display: none; }
 /* Tablet */
 @media (max-width: 880px) {
   .hero-main { grid-template-columns: minmax(0, 1fr); }
+  .portrait { order: -1; justify-self: start; width: 180px; margin-left: 6px; }
   .section { grid-template-columns: minmax(0, 1fr); }
   .beyond { grid-template-columns: minmax(0, 1fr); }
   .stage { grid-template-columns: minmax(0, 1fr); }
@@ -600,8 +607,16 @@ html:not(.js) .layer-toggle { display: none; }
   .js .step { min-height: 42vh; min-height: 42svh; justify-content: flex-start; padding-top: 20px; padding-bottom: 20px; }
   .pin-label { font-size: 0.875rem; }
 }
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .top nav a:not(.nav-cta) { display: none; }
+  .top { flex-wrap: nowrap; gap: 12px; }
+  .mark { white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .mark { font-size: 0.9375rem; gap: 8px; }
+  .top nav .nav-cta { padding: 6px 12px; }
+}
+@media (max-width: 560px) {
   .hero { min-height: auto; padding-bottom: 40px; }
   .scroll-cue { margin-top: 40px; }
   .pin-icon { width: 34px; height: 34px; left: -17px; top: -17px; }
