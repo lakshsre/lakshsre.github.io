@@ -7,13 +7,41 @@ HTML, CSS and a little JavaScript, with no build step:
 - `index.html` holds all the content
 - `styles.css` holds the design; its colors and sizes are named at the top
 - `DESIGN.md` explains the design decisions, so future changes stay consistent
-- `js/main.js` runs the journey map and the scroll animations
-- `js/gsap.min.js` and `js/ScrollTrigger.min.js` are the GSAP animation library (bundled copy)
+- `js/util.js` shared helpers (reduced motion, "is this on screen")
+- `js/journey.js` and `js/globe.js` run the scroll-linked journey map and the globe finale
+- `js/stage.js` runs the Projects tabs and demos
+- `js/stack.js` adds tool logos and the "Show all" toggles in Tools
+- `js/route.js` runs How I work; `js/chess.js` and `js/scenes.js` run Beyond work
+- `js/main.js` runs the hero entrance and the section fade-ins
+- `js/data/` holds generated data: globe dots, the tool list and the chess puzzle
+- `js/vendor/` holds bundled copies of GSAP, ScrollTrigger, d3-array and d3-geo
+- `tools/` holds the small scripts that generate `js/data/` and the tool names in `index.html`
+- `tests/` holds browser checks (run with `node tests/check-<name>.js`, needs Playwright)
 - `og.png` is the preview image shown when the link is shared on LinkedIn or Slack
 
-The maps are inline SVG generated from Natural Earth data (world at 110m, India at 50m), one dot per land cell. Icons are from Lucide.
+## Common edits
 
-When you change `styles.css` or `js/main.js`, raise the `?v=` number where `index.html` links to them, so browsers fetch the new version.
+**Swap a project demo for a real screenshot or video.** In `index.html`, find the project's panel
+(`id="panel-chats"`, `panel-learn`, `panel-site` or `panel-games`). Inside its `.screen`, replace the
+`<div class="demo ...">...</div>` with:
+
+    <img class="demo-media" src="images/my-screenshot.png" alt="What the screenshot shows">
+
+or `<video class="demo-media" src="images/demo.mp4" muted loop playsinline></video>`. Delete the
+"Illustrative demo, sample data" label when the material is real.
+
+**Change the tools.** Edit `js/data/tools.js`, then run `python3 tools/render-tools.py` to rewrite the
+names in `index.html`. A tool's `icon` is its Devicon name (see https://devicon.dev); leave it out to
+show initials.
+
+**Change the chess puzzle.** Add a position to `CANDIDATES` in `tools/pick-chess.py`, then run it
+(`pip install chess` first). It only accepts a position with exactly one mating move.
+
+When you change `styles.css` or a file in `js/`, raise the `?v=` number where `index.html` links to
+it, so browsers fetch the new version.
 
 To preview locally, open the folder in VS Code and choose "Open with Live Server" on `index.html`.
 To publish a change, commit and push to `main`. GitHub Pages updates the site within a minute or two.
+
+Credits: map data from Natural Earth (public domain), icons from Lucide (ISC), tool logos from
+Devicon (MIT), animation with GSAP and d3-geo.

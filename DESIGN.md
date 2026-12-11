@@ -6,9 +6,10 @@ Audience: tech recruiters and PM hiring managers who give the page about a minut
 ## Idea
 
 Laksh worked on location data as an engineer at Mastercard, so the site's visual
-signature is location data: a dot-matrix world map with his route from Chennai to Ann Arbor.
-Each project gets a small abstract artwork built in CSS on the same dotted night background.
-Everything else stays quiet, so the map and the project art carry the craft.
+signature is location data: a dot-matrix map of his route from Thiruvananthapuram to Ann Arbor,
+ending on a dotted globe. Every later section has one crafted moment of its own on the same
+dotted night background (project demos, the tool stack, the route, the chess puzzle), and
+everything around those moments stays quiet.
 
 Content rule: the site is not a resume. No metrics, no detailed accounts of past work;
 past roles are mentioned in a sentence. The tone is professional and measured.
@@ -41,8 +42,8 @@ double the review work for little gain.
 
 - **Familjen Grotesk** (400, 500, 700) for everything: a grotesk with some character in
   its `g`, `a` and `t`, unlike the default system and Inter looks.
-- **JetBrains Mono** (400) for map coordinates and diagram axis labels only, where the content
-  really is data.
+- **JetBrains Mono** (400) for data-like text only: timeline stops, demo code and labels,
+  initials tiles and scene depth marks.
 
 Scale (rem, line-height): 0.8125/1.4 caption, 0.9375/1.5 small, 1.0625/1.65 body,
 1.25/1.4 lead, 1.5/1.25 h3, 2/1.15 h2, 3.25/1.02 to 4.5/1 hero (fluid). Text measure 62 to 68ch.
@@ -64,7 +65,23 @@ the dark bands against the paper.
 - **Buttons:** primary is maize on night, or night on paper; secondary is outlined. Hover darkens;
   focus shows a 3px maize ring with a 3px offset.
 - **Links:** `--link` with an underline 3px below the text.
-- **Project:** a 16:9 artwork panel, title, two-sentence description and tags.
+- **Showcase stage (Projects):** a night panel with project tabs (left on desktop, a sideways-scrolling
+  row on phones, WAI-ARIA tabs) and a 16:9 screen (1:1 on phones) that plays the selected project's demo.
+  Every demo carries the label "Illustrative demo, sample data" and a Replay button. Sample people and
+  companies are fictional and generic. A real screenshot or video replaces a demo by putting
+  `<img class="demo-media">` or `<video class="demo-media">` in the panel's `.screen`.
+- **Product stack (Tools):** a white card of five layers (Product, Front end, Back end, Data, Ship and run),
+  each with a tint bar on its left edge, plus a night "Working with AI" rail and a quiet "Also" line.
+  Logos are Devicon at 22px, grayscale at 0.7 opacity until hover. Tools without a Devicon logo, or whose
+  logo fails to load, show a 22px initials tile. Core tools come first in bold. Collapsed layers show 8.
+  The list lives in `js/data/tools.js` and is written into the HTML by `tools/render-tools.py`.
+- **Route (How I work):** four numbered 44px nodes on a maize line, horizontal on desktop and vertical on
+  phones. One stop is open at a time and shows a white example card with a maize top edge.
+- **Chess tile:** a mate-in-one board in night blues, maize selection ring, maize checkmate square,
+  with Show me and Reset buttons. The position comes from `tools/pick-chess.py`, which checks that
+  exactly one move mates.
+- **Scenes:** night tiles with a small SVG loop (trail to a summit flag, bubbles above a dive line,
+  a shuttle over a net) beside a title and one-line caption.
 - **Tags:** 4px radius, muted text on a `--rule` outline, for role and tools.
 
 ## Imagery
@@ -72,7 +89,8 @@ the dark bands against the paper.
 No stock photos. Imagery is drawn for this site:
 - **Journey map:** dot-matrix world map (Natural Earth 110m) plus a finer India layer
   (Natural Earth 50m, India highlighted), with a maize route between stops.
-- **Project art:** hand-built SVG illustrations on the dotted night background, one per project.
+- **Project demos and scenes:** hand-built HTML/SVG on the dotted night background, animated with GSAP or CSS.
+- **Tool logos:** Devicon v2.16.0 (MIT), loaded from jsDelivr by URL, not copied or redrawn.
 - **Icons:** Lucide (ISC license), inlined as an SVG sprite; 2px stroke, rounded.
   Journey stops: baby (born), house (grew up), graduation cap (NIT Trichy),
   briefcase (Mastercard), landmark (Ross).
@@ -80,12 +98,15 @@ If a portrait is added later, it sits in the About block at 1:1 with a 14px radi
 
 ## Motion
 
-Built with GSAP and ScrollTrigger, bundled in `js/`, no CDN.
+Built with GSAP and ScrollTrigger plus d3-geo for the globe, bundled in `js/vendor/`, no CDN for scripts.
 - **Hero:** name, role and buttons rise in once on load.
-- **Journey:** the map panel sticks while the story steps scroll past. Each step moves the
-  camera (the SVG viewBox), lights up the next stop and draws the next route segment. The last
-  step zooms out to the world and draws the arc to Ann Arbor.
+- **Journey:** scroll-linked, never scroll-jacked. A maize traveler moves along the route in proportion
+  to scroll; the camera (the SVG viewBox) follows it, stops light up as it reaches them, and a timeline
+  bar fills. On the Pune to Ann Arbor leg the flat map cross-fades into a dotted orthographic globe that
+  turns from India to Michigan. Scrolling back rewinds everything.
+- **Projects:** only the selected demo plays, only while the stage is on screen, looping with a pause.
+- **How I work:** the route line draws once when it scrolls into view.
+- **Beyond work:** scene loops run only while each tile is on screen; a wrong chess move shakes the board.
 - **Sections:** each block fades up once as it enters the screen.
-- **Ambient:** the scroll cue line, the LearnSphere orbit and the falling Tetris piece loop gently.
-With reduced motion turned on, every change happens instantly and nothing loops. Without
+With reduced motion turned on, every change happens instantly, demos and scenes show a still final frame, and nothing loops. Without
 JavaScript, the page shows all content and a static map.
