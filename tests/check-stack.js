@@ -2,7 +2,7 @@ const { open, assert, scrollToEl, run } = require('./harness');
 
 const LAYERS = ['Product', 'Front end', 'Back end', 'Data', 'Ship and run'];
 const NAMES = [
-  'Jira', 'Confluence', 'Figma', 'FigJam', 'Notion', 'Google Analytics', 'A/B testing', 'Excel', 'PowerPoint', 'Google Workspace', 'Microsoft Teams', 'SharePoint', 'Slack',
+  'Jira', 'Confluence', 'Figma and FigJam', 'Notion', 'Google Analytics', 'A/B testing', 'Excel', 'PowerPoint', 'Google Workspace', 'Microsoft Teams', 'SharePoint', 'Slack',
   'Angular', 'AngularJS', 'React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Bootstrap', 'jQuery',
   'C#', '.NET Framework', 'ASP.NET Web API', 'Node.js', 'npm', 'C++', 'Python', 'PowerShell', 'REST', 'JSON', 'Postman',
   'Oracle Database', 'Toad', 'SQL', 'PL/SQL', 'PostgreSQL', 'MongoDB', 'Firebase', 'Apache NiFi', 'Google Maps API', 'Trillium', 'GeoJSON',
@@ -38,7 +38,7 @@ run('stack: layers, names, expand', async () => {
   } finally { await browser.close(); }
 });
 
-const INITIALS_ONLY = ['Oracle Database', 'Splunk', 'Groovy', 'Notepad++', 'A/B testing', 'REST', 'Toad', 'Trillium', 'IIS', 'NVDA', 'SharePoint', 'Simulink', 'FigJam', 'Chef Habitat'];
+const INITIALS_ONLY = []; // every tool has a logo or a fitting icon
 
 // Each logo is an inline <svg><use href="#tl-..."> pointing at a symbol in the page's logo sprite.
 const logoInfo = (page) => page.$$eval('#tools .tool-mark .logo', (ls) => ls.map((l) => {
@@ -54,10 +54,10 @@ run('stack: colour logos are inline and render', async () => {
     await page.evaluate(() => document.querySelectorAll('#tools .layer-toggle').forEach((b) => b.click()));
     await scrollToEl(page, '#tools', 0); await page.waitForTimeout(400);
     const ls = await logoInfo(page);
-    assert(ls.length === 60, '60 logos (got ' + ls.length + ')');
+    assert(ls.length === 73, '73 logos (got ' + ls.length + ')');
     const bad = ls.filter((l) => !l.ok).map((l) => l.id);
     assert(bad.length === 0, 'logos pointing at no symbol: ' + bad.join(', '));
-    assert(ls.every((l) => Math.round(l.w) === 22), 'logos are 22px');
+    assert(ls.every((l) => [22, 28].includes(Math.round(l.w))), 'logos are 28px in the dock (22px in Also): ' + [...new Set(ls.map((l) => Math.round(l.w)))].join(','));
     assert(ls.every((l) => l.filter === 'none'), 'logos are in colour (no filter)');
     assert(ext.length === 0, 'no logo requests: ' + ext.join(', '));
     const ids = await page.$$eval('.logo-sprite [id]', (es) => es.map((e) => e.id));
@@ -132,7 +132,7 @@ run('stack: every logo draws on screen', async () => {
       }, buf.toString('base64'));
       if (n < 0.05) blank.push(await m.evaluate((e) => e.closest('.tool').querySelector('.tool-name').textContent.trim()));
     }
-    assert(marks.length === 60, '60 logo marks (' + marks.length + ')');
+    assert(marks.length === 73, '73 logo marks (' + marks.length + ')');
     assert(blank.length === 0, 'logos that draw nothing: ' + blank.join(', '));
   } finally { await browser.close(); }
 });

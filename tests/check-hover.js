@@ -3,7 +3,7 @@ const { open, assert, scrollToEl, run } = require('./harness');
 const ty = (page, sel) => page.$eval(sel, (e) => new DOMMatrix(getComputedStyle(e).transform === 'none' ? '' : getComputedStyle(e).transform).m42);
 const docH = (page) => page.evaluate(() => document.documentElement.scrollHeight);
 
-run('hover: buttons, links, logos, route, chess', async () => {
+run('hover: buttons, links, logos, chess', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
     await page.waitForTimeout(1500);
@@ -17,12 +17,9 @@ run('hover: buttons, links, logos, route, chess', async () => {
     await page.hover('header .nav-cta'); await page.waitForTimeout(450);
     assert((await page.$eval('header .nav-cta', (a) => getComputedStyle(a).backgroundSize)) !== cta, 'Contact pill fills on hover');
     await scrollToEl(page, '#tools .stack', 0.2); await page.waitForTimeout(600);
-    await page.hover('#tools .layer[data-layer="front"] .tool:nth-child(1)'); await page.waitForTimeout(120);
-    assert(await page.$eval('#tools .layer[data-layer="front"] .tool:nth-child(1) .tool-mark', (m) => m.getAnimations().length > 0), 'tool logo hops on hover');
-    await scrollToEl(page, '.route', 0.3); await page.waitForTimeout(1500);
-    const n0 = await page.$eval('.route-stop:nth-child(4) .route-node', (n) => getComputedStyle(n).transform);
-    await page.hover('.route-stop:nth-child(4) > button'); await page.waitForTimeout(400);
-    assert((await page.$eval('.route-stop:nth-child(4) .route-node', (n) => getComputedStyle(n).transform)) !== n0, 'route node reacts on hover');
+    await page.waitForTimeout(900);
+    await page.hover('#tools .layer[data-layer="front"] .tool:nth-child(1) .tool-mark'); await page.waitForTimeout(300);
+    assert(await page.$eval('#tools .layer[data-layer="front"] .tool:nth-child(1) .tool-mark', (m) => getComputedStyle(m).transform !== 'none'), 'tool tile grows under the pointer');
     await scrollToEl(page, '.chess', 0.15); await page.waitForTimeout(500);
     await page.hover('.sq[data-sq="e5"]'); await page.waitForTimeout(300);
     assert(await ty(page, '.sq[data-sq="e5"] .pc') < -0.5, 'white piece lifts on hover');
@@ -46,7 +43,7 @@ run('hover: reduced motion moves nothing', async () => {
     await page.hover('.hero .btn-maize'); await page.waitForTimeout(300);
     assert(await ty(page, '.hero .btn-maize') === 0, 'no lift under reduced motion');
     await scrollToEl(page, '#tools .stack', 0.2);
-    await page.hover('#tools .layer[data-layer="front"] .tool:nth-child(1)'); await page.waitForTimeout(150);
-    assert(await page.$eval('#tools .layer[data-layer="front"] .tool:nth-child(1) .tool-mark', (m) => m.getAnimations().length === 0), 'no logo hop under reduced motion');
+    await page.hover('#tools .layer[data-layer="front"] .tool:nth-child(1) .tool-mark'); await page.waitForTimeout(300);
+    assert(await page.$eval('#tools .layer[data-layer="front"] .tool:nth-child(1) .tool-mark', (m) => getComputedStyle(m).transform === 'none'), 'no tile growth under reduced motion');
   } finally { await browser.close(); }
 });

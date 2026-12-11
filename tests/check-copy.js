@@ -4,7 +4,9 @@ run('copy: about, nav, no metrics, credits', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
     const about = await page.$eval('#about', (s) => s.textContent);
-    for (const r of ['product management', 'marketing management', 'technical strategy']) assert(about.includes(r), 'About names the role: ' + r);
+    const tags = await page.$$eval('.hero .role-tag', (ts) => ts.map((t) => t.textContent.trim()));
+    assert(JSON.stringify(tags) === '["Product management","Marketing management","Technical strategy"]', 'hero tags the three roles: ' + JSON.stringify(tags));
+    assert(!/product management|marketing management|technical strategy/i.test(about), 'About does not repeat the roles from the hero');
     for (const x of ['NIT Trichy', 'Mastercard', 'Institute of Product Leadership']) assert(!about.includes(x), 'About does not repeat the journey: ' + x);
     const title = await page.title();
     const mark = await page.$eval('header .mark', (a) => a.textContent.trim() + '|' + a.getAttribute('aria-label'));

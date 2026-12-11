@@ -17,7 +17,8 @@ const where = (page, n) => page.evaluate((n) => {
   const pin = m.querySelector(`.pin[data-stop="${n}"]`).getBoundingClientRect();
   const tr = m.querySelector('.traveler').getBoundingClientRect();
   const dx = (tr.left + tr.width / 2) - (pin.left + pin.width / 2), dy = (tr.top + tr.height / 2) - (pin.top + pin.height / 2);
-  return { stop: +m.dataset.stop, dist: Math.hypot(dx, dy), active: document.querySelector('.step.is-active')?.dataset.step };
+  return { stop: +m.dataset.stop, dist: Math.hypot(dx, dy), active: document.querySelector('.step.is-active')?.dataset.step,
+    dot: parseFloat(getComputedStyle(m.querySelector('.traveler')).opacity), pinOn: m.querySelector(`.pin[data-stop="${n}"]`).classList.contains('is-active') };
 }, n);
 
 for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 390, height: 844 }]) {
@@ -30,7 +31,14 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { 
         assert(w.stop === n, `step ${n} centred: map is on stop ${w.stop}`);
         assert(w.dist < 6, `step ${n} centred: traveler is ${w.dist.toFixed(1)}px from the pin`);
         assert(w.active === String(n), `step ${n} centred: active text is step ${w.active}`);
+        assert(w.dot === 0 && w.pinOn, `step ${n} centred: moving dot hidden (${w.dot}) so the city's icon shows (pin active ${w.pinOn})`);
       }
+      // Between two cities the dot is visible while it travels
+      await page.evaluate(() => { const l = window.Site.journey.legs[2], s = document.getElementById('journey');
+        scrollTo(0, s.getBoundingClientRect().top + scrollY + (s.offsetHeight - innerHeight) * (l[0] + l[1]) / 2); });
+      await page.waitForTimeout(1600);
+      const mid = await page.$eval('.traveler', (t) => parseFloat(getComputedStyle(t).opacity));
+      assert(mid === 1, `dot visible while travelling (${mid})`);
       await centreStep(page, 5); await page.waitForTimeout(1600);
       const w = await page.$eval('.journey-map', (m) => +m.dataset.stop);
       assert(w === 5, `Ann Arbor centred: map is on stop ${w}`);

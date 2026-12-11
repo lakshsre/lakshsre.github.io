@@ -5,17 +5,16 @@ window.TOOLS = {
   "layers": [
     { "id": "product", "name": "Product", "tools": [
       {"name": "Jira", "core": true, "icon": "jira"},
-      {"name": "Figma", "core": true, "icon": "figma"},
+      {"name": "Figma and FigJam", "core": true, "icon": "figma"},
       {"name": "Confluence", "icon": "confluence"},
-      {"name": "FigJam", "abbr": "FJ"},
       {"name": "Notion", "icon": "notion"},
       {"name": "Google Analytics", "abbr": "GA", "icon": "google-analytics"},
-      {"name": "A/B testing", "abbr": "AB"},
+      {"name": "A/B testing", "icon": "ab-testing"},
       {"name": "Excel", "abbr": "XL", "icon": "excel"},
       {"name": "PowerPoint", "abbr": "PP", "icon": "powerpoint"},
       {"name": "Google Workspace", "icon": "google-workspace"},
       {"name": "Microsoft Teams", "abbr": "MT", "icon": "microsoft-teams"},
-      {"name": "SharePoint", "abbr": "SP"},
+      {"name": "SharePoint", "icon": "sharepoint"},
       {"name": "Slack", "icon": "slack"}
     ]},
     { "id": "front", "name": "Front end", "tools": [
@@ -38,41 +37,41 @@ window.TOOLS = {
       {"name": "npm", "abbr": "npm", "icon": "npm"},
       {"name": "C++", "icon": "cplusplus"},
       {"name": "PowerShell", "icon": "powershell"},
-      {"name": "REST", "abbr": "RE"},
+      {"name": "REST", "icon": "rest"},
       {"name": "JSON", "icon": "json"},
       {"name": "Postman", "icon": "postman"}
     ]},
     { "id": "data", "name": "Data", "tools": [
       {"name": "SQL", "abbr": "SQL", "core": true, "icon": "sql"},
       {"name": "PL/SQL", "abbr": "PL", "core": true, "icon": "plsql"},
-      {"name": "Oracle Database", "abbr": "Or", "core": true},
-      {"name": "Toad", "abbr": "TD"},
+      {"name": "Oracle Database", "core": true, "icon": "oracle"},
+      {"name": "Toad", "icon": "toad"},
       {"name": "PostgreSQL", "icon": "postgresql"},
       {"name": "MongoDB", "icon": "mongodb"},
       {"name": "Firebase", "icon": "firebase"},
       {"name": "Apache NiFi", "abbr": "Ni", "icon": "apache-nifi"},
       {"name": "Google Maps API", "abbr": "GM", "icon": "google-maps"},
-      {"name": "Trillium", "abbr": "Tr"},
+      {"name": "Trillium", "icon": "data-quality"},
       {"name": "GeoJSON", "abbr": "GJ", "icon": "geojson"}
     ]},
     { "id": "ship", "name": "Ship and run", "tools": [
-      {"name": "Splunk", "abbr": "Sp", "core": true},
+      {"name": "Splunk", "core": true, "icon": "splunk"},
       {"name": "Git", "icon": "git"},
       {"name": "GitHub", "icon": "github"},
       {"name": "Bitbucket", "icon": "bitbucket"},
       {"name": "Jenkins", "icon": "jenkins"},
-      {"name": "Groovy", "abbr": "Gr"},
+      {"name": "Groovy", "icon": "groovy"},
       {"name": "Chef Infra", "abbr": "CI", "icon": "chef"},
-      {"name": "Chef Habitat", "abbr": "CH"},
+      {"name": "Chef Habitat", "icon": "chef"},
       {"name": "Ruby", "icon": "ruby"},
       {"name": "Ansible", "icon": "ansible"},
       {"name": "YAML", "icon": "yaml"},
-      {"name": "IIS", "abbr": "IIS"},
+      {"name": "IIS", "icon": "microsoft"},
       {"name": "Windows Server", "icon": "windows"},
       {"name": "Unix / Linux shell", "icon": "bash"},
       {"name": "SonarQube", "icon": "sonarqube"},
       {"name": "Checkmarx", "abbr": "CX", "icon": "checkmarx"},
-      {"name": "NVDA", "abbr": "NV"}
+      {"name": "NVDA", "icon": "nvda"}
     ]}
   ],
   "ai": [
@@ -86,10 +85,10 @@ window.TOOLS = {
     {"name": "Arduino", "icon": "arduino"},
     {"name": "Raspberry Pi", "icon": "raspberry-pi"},
     {"name": "MATLAB", "icon": "matlab"},
-    {"name": "Simulink", "abbr": "SL"},
+    {"name": "Simulink", "icon": "simulink"},
     {"name": "VS Code", "icon": "vscode"},
     {"name": "Visual Studio", "icon": "visual-studio"},
     {"name": "IntelliJ", "icon": "intellij"},
-    {"name": "Notepad++", "abbr": "N+"}
+    {"name": "Notepad++", "icon": "notepadplusplus"}
   ]
 };

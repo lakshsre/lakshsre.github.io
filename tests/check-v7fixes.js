@@ -43,7 +43,7 @@ run('v7 fixes: journey visit is counted, chess note always present, copy consist
 run('v7 fixes: diver faces where he swims, rackets stand on the floor', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
-    await scrollToEl(page, '[data-scene="scuba"]', 0.3); await page.waitForTimeout(600);
+    await scrollToEl(page, '[data-scene="outdoors"]', 0.3); await page.waitForTimeout(600);
     const facing = await page.evaluate(async () => {
       const g = document.querySelector('.sc-swimmer'), a = g.getAnimations().find((x) => x.animationName === 'sc-swim');
       const out = [];

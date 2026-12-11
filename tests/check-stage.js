@@ -14,8 +14,8 @@ run('stage: tabs, keyboard and labels', async () => {
     const panel2 = await tabs[1].getAttribute('aria-controls');
     assert(await page.$eval('#' + panel2, (p) => !p.hidden && p.offsetHeight > 0), 'panel 2 visible');
     assert(await page.evaluate(() => document.activeElement.getAttribute('role') === 'tab' && document.activeElement.getAttribute('aria-selected') === 'true'), 'focus moved to tab 2');
-    const labels = await page.$$eval('.stage [role="tabpanel"]', (ps) => ps.map((p) => p.textContent.includes('Illustrative demo, sample data')));
-    assert(labels.length === 4 && labels.every(Boolean), 'every panel carries the sample-data label');
+    const labels = await page.$$eval('.stage [role="tabpanel"]', (ps) => ps.map((p) => p.id + ':' + p.textContent.includes('Illustrative demo, sample data')));
+    assert(JSON.stringify(labels) === '["panel-chats:true","panel-learn:true","panel-site:true","panel-games:false"]', 'illustrative demos carry the sample-data label; the real games do not: ' + JSON.stringify(labels));
     assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));
   } finally { await browser.close(); }
 });

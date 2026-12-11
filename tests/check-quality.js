@@ -22,7 +22,7 @@ run('quality: tap targets 44px in the new sections', async () => {
     try {
       const small = await page.evaluate(() => {
         const out = [];
-        document.querySelectorAll('#projects, #tools, #how, #life').forEach((sec) => {
+        document.querySelectorAll('#projects, #tools, #life').forEach((sec) => {
           sec.querySelectorAll('button, a, [role="tab"]').forEach((el) => {
             if (!el.offsetParent) return;
             if (el.tagName === 'A' && getComputedStyle(el).display === 'inline') return; // inline text links exempt
@@ -58,14 +58,13 @@ run('quality: every section reads without JavaScript', async () => {
   try {
     const t = await page.evaluate(() => {
       const vis = (sel) => { const e = document.querySelector(sel); return e ? e.innerText : ''; };
-      return { journey: vis('#journey'), about: vis('#about'), projects: vis('#projects'), tools: vis('#tools'), how: vis('#how'), life: vis('#life'), contact: vis('#contact') };
+      return { journey: vis('#journey'), about: vis('#about'), projects: vis('#projects'), tools: vis('#tools'), life: vis('#life'), contact: vis('#contact') };
     });
     assert(t.journey.includes('Michigan Ross') || t.journey.includes('Ross'), 'journey text');
-    assert(t.about.includes('product management') && t.journey.includes('Institute of Product Leadership'), 'about and journey text');
-    for (const n of ['Coffee-chat tracker', 'LearnSphere', 'This website', 'Games and a forms builder']) assert(t.projects.includes(n), 'project ' + n);
+    assert(t.about.includes('engineer turned MBA candidate') && t.journey.includes('Institute of Product Leadership'), 'about and journey text');
+    for (const n of ['Coffee-chat tracker', 'LearnSphere', 'This website', 'Three browser games']) assert(t.projects.includes(n), 'project ' + n);
     assert(t.tools.includes('Oracle Database') && t.tools.includes('NVDA'), 'tools text');
-    for (const n of ["A small pilot group goes first", 'Before writing a requirement']) assert(t.how.includes(n), 'how: ' + n);
-    assert(t.life.includes('Hampta Pass') && t.life.includes('National-level chess player.'), 'life text');
+    assert(t.life.includes('Hampta Pass') && t.life.includes('Under-16'), 'life text');
     assert(t.contact.length > 20, 'contact text');
   } finally { await browser.close(); }
 });

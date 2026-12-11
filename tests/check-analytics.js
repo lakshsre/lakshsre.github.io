@@ -27,15 +27,16 @@ run('analytics: with an ID, visits and clicks become events (network blocked)', 
     await page.click('#tab-learn');
     await scrollToEl(page, '#tools .layer[data-layer="data"]', 0.3);
     await page.click('#tools .layer[data-layer="data"] .layer-toggle');
-    await scrollToEl(page, '.route', 0.3); await page.waitForTimeout(300);
-    await page.click('.route-stop:nth-child(3) > button');
+    await scrollToEl(page, '.stage', 0.2); await page.click('#tab-games');
+    await page.route('https://lakshsre.github.io/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>game</p>' }));
+    await page.click('.cab-play[href="https://lakshsre.github.io/minesweeper/"]'); await page.waitForTimeout(300); await page.click('.arcade-close');
     await scrollToEl(page, '.chess', 0.15);
     await page.click('.sq[data-sq="c3"]'); await page.click('.sq[data-sq="d5"]');
     await page.evaluate(() => document.querySelector('#contact a[href^="mailto:"]').addEventListener('click', (e) => e.preventDefault()));
     await page.click('#contact a[href^="mailto:"]');
     await page.waitForTimeout(300);
     const ev = await events();
-    for (const name of ['section_view', 'project_tab', 'tools_expand', 'route_stop', 'chess_solved', 'contact_click'])
+    for (const name of ['section_view', 'project_tab', 'tools_expand', 'game_play', 'chess_solved', 'contact_click'])
       assert(ev.includes(name), `event ${name} sent (got ${JSON.stringify(ev)})`);
     const config = await page.evaluate(() => (window.dataLayer || []).find((a) => a[0] === 'config'));
     assert(config && config[1] === 'G-TEST123', 'configured with the given ID');

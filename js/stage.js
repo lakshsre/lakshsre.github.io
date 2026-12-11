@@ -55,18 +55,6 @@
         .fromTo(root.querySelector('.pv-end'), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }, 2.7)
         .to({}, { duration: 1.2 });
       return tl;
-    },
-    games: function (root) {
-      var full = root.querySelectorAll('.tgrid i.f');
-      var closed = root.querySelectorAll('.m-closed:not(.m-flag)');
-      var tl = loop();
-      tl.fromTo(root.querySelector('.tpiece'), { yPercent: -260 }, { yPercent: 0, duration: 0.7, ease: 'power2.in' }, 0.3)
-        .fromTo(full, { backgroundColor: BLUE }, { backgroundColor: MAIZE, duration: 0.15, yoyo: true, repeat: 1 }, 1.05)
-        .fromTo(closed, { backgroundColor: NIGHT3 }, { backgroundColor: NIGHT2, duration: 0.2, stagger: 0.3 }, 1.6)
-        .fromTo(root.querySelector('.m-flag b'), { scale: 0 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }, 2.3)
-        .fromTo(root.querySelector('.field-new'), { height: 0, autoAlpha: 0 }, { height: 'auto', autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 2.9)
-        .to({}, { duration: 1.2 });
-      return tl;
     }
   };
 

@@ -10,9 +10,10 @@ HTML, CSS and a little JavaScript, with no build step:
 - `js/util.js` shared helpers (reduced motion, "is this on screen")
 - `js/journey.js` and `js/globe.js` run the scroll-linked journey map and the globe finale
 - `js/stage.js` runs the Projects tabs and demos
-- `js/stack.js` runs the "Show all" toggles in Tools
+- `js/stack.js` runs the Tools dock: "Show all" toggles, the rows rising in, and tiles magnifying under the pointer
 - `images/portrait.webp` is the hero photo (720×720)
-- `js/route.js` runs How I work; `js/chess.js` and `js/scenes.js` run Beyond work
+- `js/arcade.js` opens the games from the Projects tab in a full-screen dialog; `js/chess.js` and `js/scenes.js` run Beyond work
+- `games/` holds the three games, each its own repository (lakshsre/minesweeper, lakshsre/space-shooter, lakshsre/snake) with GitHub Pages turned on, so each is served at lakshsre.github.io/<name>/. This repository ignores the folder (see .gitignore); the Games tab links to the live games. After changing a game, commit and push it from its own folder.
 - `js/main.js` runs the hero entrance and the section fade-ins
 - `js/analytics.js` adds Google Analytics once a Measurement ID is set (off by default)
 - `js/data/` holds generated data: globe dots, the tool list and the chess puzzle
@@ -45,7 +46,7 @@ show initials.
 stream for `https://lakshsre.github.io`, and copy its Measurement ID (it starts with `G-`). Put it in
 `index.html`: `<meta name="ga-id" content="G-XXXXXXXXXX">`, then commit and push. Until then nothing loads.
 Besides page views and scrolling, `js/analytics.js` sends: section_view, hero_click, project_tab,
-tools_expand, route_stop, chess_solved, chess_show_me and contact_click (see Reports, then Engagement, then Events).
+game_play, tools_expand, chess_solved, chess_show_me and contact_click (see Reports, then Engagement, then Events).
 
 When you change `styles.css` or a file in `js/`, raise the `?v=` number where `index.html` links to
 it, so browsers fetch the new version.

@@ -47,6 +47,7 @@
   var arrive = [0, 0.2, 0.4, 0.6, 0.8, 1], leave = [0.1, 0.3, 0.5, 0.7, 0.9, 1];
   var focusAt = [0, 0.2, 0.4, 0.6, 0.8, 1]; // progress at which each step's text becomes the one in focus
   var traveled = null; // traveler position in map units, or null when hidden
+  var resting = false; // true while the traveler sits on a city: it hides so the city's own icon shows
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -107,7 +108,7 @@
     }
     pins.forEach(function (p) { place(p, parseFloat(p.dataset.x), parseFloat(p.dataset.y)); });
     if (traveler) {
-      traveler.style.opacity = traveled ? 1 : 0;
+      traveler.style.opacity = traveled && !resting ? 1 : 0;
       if (traveled) place(traveler, traveled.x, traveled.y);
     }
   }
@@ -142,6 +143,7 @@
       var pin = pins[Math.min(i, 5) - 1];
       traveled = { x: parseFloat(pin.dataset.x), y: parseFloat(pin.dataset.y) };
     }
+    resting = t <= 0.02 || t >= 0.98;
     Site.journey.setGlobe(i === 4 ? te : (i > 4 ? 1 : 0));
 
     // Stops light up when the traveler arrives; story steps follow scroll position
