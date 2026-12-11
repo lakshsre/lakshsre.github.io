@@ -69,10 +69,23 @@ the dark bands against the paper.
 
 ## Imagery
 
-No stock photos. The images are the map and the CSS project artworks. Icons are not needed.
+No stock photos. Imagery is drawn for this site:
+- **Journey map:** dot-matrix world map (Natural Earth 110m) plus a finer India layer
+  (Natural Earth 50m, India highlighted), with a maize route between stops.
+- **Project art:** hand-built SVG illustrations on the dotted night background, one per project.
+- **Icons:** Lucide (ISC license), inlined as an SVG sprite; 2px stroke, rounded.
+  Journey stops: baby (born), house (grew up), graduation cap (NIT Trichy),
+  briefcase (Mastercard), landmark (Ross).
 If a portrait is added later, it sits in the About block at 1:1 with a 14px radius.
 
 ## Motion
 
-One moment: on load, the route draws from Pune to Ann Arbor and the Ann Arbor pin lands.
-Nothing else animates on its own. All of it is off when the person prefers reduced motion.
+Built with GSAP and ScrollTrigger, bundled in `js/`, no CDN.
+- **Hero:** name, role and buttons rise in once on load.
+- **Journey:** the map panel sticks while the story steps scroll past. Each step moves the
+  camera (the SVG viewBox), lights up the next stop and draws the next route segment. The last
+  step zooms out to the world and draws the arc to Ann Arbor.
+- **Sections:** each block fades up once as it enters the screen.
+- **Ambient:** the scroll cue line, the LearnSphere orbit and the falling Tetris piece loop gently.
+With reduced motion turned on, every change happens instantly and nothing loops. Without
+JavaScript, the page shows all content and a static map.
