@@ -88,12 +88,14 @@
     render();
 
     if (hasGsap) {
+      // On phones and tablets the map sits on top, so a step activates as soon as it enters the screen
+      var line = window.matchMedia('(max-width: 880px)').matches ? '78%' : '62%';
       steps.forEach(function (s) {
         var i = +s.dataset.step;
         ScrollTrigger.create({
           trigger: s,
-          start: 'top 62%',
-          end: 'bottom 62%',
+          start: 'top ' + line,
+          end: 'bottom ' + line,
           onEnter: function () { go(i); },
           onEnterBack: function () { go(i); }
         });

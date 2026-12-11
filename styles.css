@@ -386,7 +386,7 @@ svg use { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: rou
   .journey-map { height: 56vh; margin: 0; }
   .js .journey-map { height: 56vh; height: 56svh; z-index: 3; background: var(--night); }
   .journey-steps { grid-column: 1; grid-row: 2; padding: 0 var(--gutter) 20vh; }
-  .js .step { min-height: 52vh; justify-content: flex-start; padding-top: 24px; }
+  .js .step { min-height: 42vh; min-height: 42svh; justify-content: flex-start; padding-top: 20px; padding-bottom: 20px; }
   .pin-label { font-size: 0.875rem; }
 }
 @media (max-width: 560px) {
