@@ -1,10 +1,10 @@
 const { open, assert, run } = require('./harness');
 
-// Scroll so journey progress = keys[4] + f * (keys[5] - keys[4]) (f in 0..1 along the flight leg), or an absolute p.
+// Scroll so journey progress is f (0..1) along the flight leg from Pune to Ann Arbor.
 async function scrollLeg(page, f) {
   await page.evaluate((f) => {
-    const k = window.Site.journey.keys;
-    const p = k[4] + f * (k[5] - k[4]);
+    const leg = window.Site.journey.legs[4];
+    const p = leg[0] + f * (leg[1] - leg[0]);
     const s = document.getElementById('journey');
     window.scrollTo(0, s.getBoundingClientRect().top + scrollY + (s.offsetHeight - innerHeight) * p);
   }, f);

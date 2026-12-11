@@ -20,7 +20,7 @@ run('chess: Légal position, wrong move, nudge, win', async () => {
     await sq(page, 'e5'); await sq(page, 'g6'); await page.waitForTimeout(500);
     assert(await status(page) === WRONG, 'decoy check Nxg6 is wrong');
     assert(/white knight/.test(await label(page, 'e5')) && /black pawn/.test(await label(page, 'g6')), 'board reset after the wrong move');
-    await sq(page, 'c3'); await sq(page, 'd5'); await page.waitForTimeout(300);
+    await sq(page, 'c3'); await sq(page, 'd5'); await page.waitForTimeout(900);
     assert(await status(page) === WIN, 'win message: ' + await status(page));
     assert((await note(page)).includes("Légal's mate"), 'note about Légal’s mate shows');
     assert(await page.$eval('.sq[data-sq="e7"]', (b) => b.classList.contains('is-mate')), 'black king square marked');

@@ -16,6 +16,8 @@
   var FILES = 'abcdefgh';
   var showBtn = root.querySelector('.chess-show');
   var timer = null; // the pending wrong-move or Show me step, cancelled by Reset
+  var flight = null; // the winning move's glide, cancelled by Reset
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var pos, selected = null, solved = false, busy = false, cells = {}, focusSq = null;
 
   function parse(fen) {
@@ -62,8 +64,9 @@
   }
   function reset() {
     clearTimeout(timer); timer = null; root.classList.remove('is-wrong');
+    if (flight) { flight.cancel(); flight = null; }
     pos = parse(P.fen); selected = null; solved = false; busy = false;
-    Object.keys(cells).forEach(function (id) { cells[id].classList.remove('is-mate', 'is-last'); });
+    Object.keys(cells).forEach(function (id) { cells[id].classList.remove('is-mate', 'is-last', 'is-moving'); });
     status.textContent = MSG.start;
     if (note) note.textContent = '';
     showBtn.disabled = false;
@@ -76,14 +79,30 @@
 
   function move(from, to) {
     if (from + to === P.answer) {
+      var a = cells[from].getBoundingClientRect(), b = cells[to].getBoundingClientRect();
       pos[to] = pos[from]; delete pos[from]; selected = null; solved = true;
       render();
-      cells[from].classList.add('is-last'); cells[to].classList.add('is-last');
-      cells[blackKing()].classList.add('is-mate');
       say(MSG.mate);
       root.dispatchEvent(new CustomEvent('chess:solved', { bubbles: true }));
       if (note) note.textContent = NOTE;
       showBtn.disabled = true;
+      var land = function () {
+        flight = null;
+        cells[to].classList.remove('is-moving');
+        cells[from].classList.add('is-last'); cells[to].classList.add('is-last');
+        cells[blackKing()].classList.add('is-mate');
+      };
+      // The knight glides from its square to the mating square with a small lift, then the king is marked.
+      var piece = cells[to].querySelector('.pc');
+      if (calm.matches || !piece || !piece.animate) { land(); return; }
+      var dx = a.left - b.left, dy = a.top - b.top;
+      cells[to].classList.add('is-moving');
+      flight = piece.animate([
+        { transform: 'translate(' + dx + 'px,' + dy + 'px)' },
+        { transform: 'translate(' + dx / 2 + 'px,' + dy / 2 + 'px) scale(1.2)', offset: 0.5 },
+        { transform: 'none' }
+      ], { duration: 520, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
+      flight.onfinish = land;
       return;
     }
     selected = null; busy = true;

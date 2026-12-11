@@ -522,6 +522,7 @@ html:not(.js) .layer-toggle { display: none; }
 .sq.is-last { background: #6b5a1a; }
 .sq.is-mate { background: var(--maize); color: var(--night); text-shadow: none; }
 .chess.is-wrong .chessboard { animation: shake 0.36s ease; }
+.sq.is-moving { z-index: 2; } /* the gliding knight passes over the squares between */
 @keyframes shake { 20% { transform: translateX(-5px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } 90% { transform: translateX(2px); } }
 @media (prefers-reduced-motion: reduce) { .chess.is-wrong .chessboard { animation: none; } }
 .chess-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
