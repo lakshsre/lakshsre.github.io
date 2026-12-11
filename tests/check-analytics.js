@@ -1,0 +1,44 @@
+const { open, assert, scrollToEl, run } = require('./harness');
+
+const GTM = /googletagmanager\.com|google-analytics\.com/;
+
+run('analytics: nothing loads without a Measurement ID', async () => {
+  const { page, browser, errors } = await open({ width: 1440, height: 900 }, {
+    beforeGoto: async (p) => { p.__ga = []; p.on('request', (r) => { if (GTM.test(r.url())) p.__ga.push(r.url()); }); },
+  });
+  try {
+    await page.waitForTimeout(800);
+    assert(await page.$eval('meta[name="ga-id"]', (m) => m.content === ''), 'ga-id meta present and empty');
+    assert(page.__ga.length === 0, 'no Google Analytics requests: ' + page.__ga.join(', '));
+    assert(await page.evaluate(() => typeof window.gtag === 'undefined'), 'gtag not defined');
+    assert(await page.evaluate(() => !!(window.Site && window.Site.analytics && window.Site.analytics.init)), 'analytics hook available');
+    assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));
+  } finally { await browser.close(); }
+});
+
+run('analytics: with an ID, visits and clicks become events (network blocked)', async () => {
+  const { page, browser, errors } = await open({ width: 1440, height: 900 }, {
+    beforeGoto: async (p) => p.route(GTM, (r) => r.abort()),
+  });
+  try {
+    await page.evaluate(() => window.Site.analytics.init('G-TEST123'));
+    const events = () => page.evaluate(() => (window.dataLayer || []).filter((a) => a[0] === 'event').map((a) => a[1]));
+    await scrollToEl(page, '.stage', 0.2); await page.waitForTimeout(600);
+    await page.click('#tab-learn');
+    await scrollToEl(page, '#tools .layer[data-layer="data"]', 0.3);
+    await page.click('#tools .layer[data-layer="data"] .layer-toggle');
+    await scrollToEl(page, '.route', 0.3); await page.waitForTimeout(300);
+    await page.click('.route-stop:nth-child(3) > button');
+    await scrollToEl(page, '.chess', 0.15);
+    await page.click('.sq[data-sq="c3"]'); await page.click('.sq[data-sq="d5"]');
+    await page.evaluate(() => document.querySelector('#contact a[href^="mailto:"]').addEventListener('click', (e) => e.preventDefault()));
+    await page.click('#contact a[href^="mailto:"]');
+    await page.waitForTimeout(300);
+    const ev = await events();
+    for (const name of ['section_view', 'project_tab', 'tools_expand', 'route_stop', 'chess_solved', 'contact_click'])
+      assert(ev.includes(name), `event ${name} sent (got ${JSON.stringify(ev)})`);
+    const config = await page.evaluate(() => (window.dataLayer || []).find((a) => a[0] === 'config'));
+    assert(config && config[1] === 'G-TEST123', 'configured with the given ID');
+    assert(errors.length === 0, 'no console errors with analytics blocked: ' + errors.join(' | '));
+  } finally { await browser.close(); }
+});

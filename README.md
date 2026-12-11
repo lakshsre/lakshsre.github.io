@@ -14,6 +14,7 @@ HTML, CSS and a little JavaScript, with no build step:
 - `images/portrait.webp` is the hero photo (720×720)
 - `js/route.js` runs How I work; `js/chess.js` and `js/scenes.js` run Beyond work
 - `js/main.js` runs the hero entrance and the section fade-ins
+- `js/analytics.js` adds Google Analytics once a Measurement ID is set (off by default)
 - `js/data/` holds generated data: globe dots, the tool list and the chess puzzle
 - `js/vendor/` holds bundled copies of GSAP, ScrollTrigger, d3-array and d3-geo
 - `tools/` holds the small scripts that generate `js/data/` and the tool names in `index.html`
@@ -39,6 +40,12 @@ show initials.
 
 **Change the chess puzzle.** Add a position to `CANDIDATES` in `tools/pick-chess.py`, then run it
 (`pip install chess` first). It only accepts a position with exactly one mating move.
+
+**Turn on Google Analytics (free).** Create a property at https://analytics.google.com, add a Web data
+stream for `https://lakshsre.github.io`, and copy its Measurement ID (it starts with `G-`). Put it in
+`index.html`: `<meta name="ga-id" content="G-XXXXXXXXXX">`, then commit and push. Until then nothing loads.
+Besides page views and scrolling, `js/analytics.js` sends: section_view, hero_click, project_tab,
+tools_expand, route_stop, chess_solved, chess_show_me and contact_click (see Reports, then Engagement, then Events).
 
 When you change `styles.css` or a file in `js/`, raise the `?v=` number where `index.html` links to
 it, so browsers fetch the new version.

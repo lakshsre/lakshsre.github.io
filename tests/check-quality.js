@@ -61,7 +61,7 @@ run('quality: every section reads without JavaScript', async () => {
       return { journey: vis('#journey'), about: vis('#about'), projects: vis('#projects'), tools: vis('#tools'), how: vis('#how'), life: vis('#life'), contact: vis('#contact') };
     });
     assert(t.journey.includes('Michigan Ross') || t.journey.includes('Ross'), 'journey text');
-    assert(t.about.includes('Institute of Product Leadership'), 'about text');
+    assert(t.about.includes('product management') && t.journey.includes('Institute of Product Leadership'), 'about and journey text');
     for (const n of ['Coffee-chat tracker', 'LearnSphere', 'This website', 'Games and a forms builder']) assert(t.projects.includes(n), 'project ' + n);
     assert(t.tools.includes('Oracle Database') && t.tools.includes('NVDA'), 'tools text');
     for (const n of ["A small pilot group goes first", 'Before writing a requirement']) assert(t.how.includes(n), 'how: ' + n);

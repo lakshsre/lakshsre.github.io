@@ -8,6 +8,7 @@
   var MSG = { start: 'Your move: mate in one.', wrong: "That's not mate. Try again.", pick: 'Pick a white piece to move.',
     mate: 'Checkmate! Okay, we need to play a game sometime.' };
   var note = root.querySelector('.chess-note');
+  var NOTE = "This is Légal's mate, a trap named after an 18th-century French master.";
   // Screen readers only announce a change, so a repeated message gets an invisible extra space.
   function say(msg) { status.textContent = status.textContent === msg ? msg + '\u00a0' : msg; }
   var GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
@@ -46,7 +47,7 @@
   function render() {
     Object.keys(cells).forEach(function (id) {
       var b = cells[id], ch = pos[id];
-      b.textContent = ch ? GLYPH[ch.toLowerCase()] + '︎' : '';
+      b.innerHTML = ch ? '<span class="pc">' + GLYPH[ch.toLowerCase()] + '\uFE0E</span>' : '';
       b.classList.toggle('pc-w', isWhite(ch));
       b.classList.toggle('pc-b', !!ch && !isWhite(ch));
       b.classList.toggle('is-selected', id === selected);
@@ -64,7 +65,7 @@
     pos = parse(P.fen); selected = null; solved = false; busy = false;
     Object.keys(cells).forEach(function (id) { cells[id].classList.remove('is-mate', 'is-last'); });
     status.textContent = MSG.start;
-    if (note) note.hidden = true;
+    if (note) note.textContent = '';
     showBtn.disabled = false;
     render();
     // Keyboard focus starts on the first white piece.
@@ -80,7 +81,8 @@
       cells[from].classList.add('is-last'); cells[to].classList.add('is-last');
       cells[blackKing()].classList.add('is-mate');
       say(MSG.mate);
-      if (note) note.hidden = false;
+      root.dispatchEvent(new CustomEvent('chess:solved', { bubbles: true }));
+      if (note) note.textContent = NOTE;
       showBtn.disabled = true;
       return;
     }

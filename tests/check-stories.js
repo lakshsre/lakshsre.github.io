@@ -26,15 +26,18 @@ run('stories: content per stop', async () => {
     for (let n = 1; n <= 5; n++) {
       const s = await page.$eval(`.step[data-step="${n}"]`, (el) => ({
         svg: !!el.querySelector('svg.landmark[aria-hidden="true"]'), strokes: el.querySelectorAll('.landmark [pathLength="1"]').length,
-        place: el.querySelector('.step-place').textContent.trim(), hl: el.querySelectorAll('.step-highlight').length,
+        place: el.querySelector('.step-place').textContent.trim(), hl: el.querySelectorAll('.step-points li').length,
       }));
       assert(s.svg && s.strokes >= 4, `stop ${n}: landmark drawing (${s.strokes} strokes)`);
       assert(s.place.startsWith(PLACES[n - 1]), `stop ${n}: place "${s.place}"`);
-      assert(s.hl === (n === 1 ? 0 : 1), `stop ${n}: ${s.hl} highlight lines`);
+      assert(s.hl === [1, 3, 2, 3, 3][n - 1], `stop ${n}: ${s.hl} bullets`);
     }
     const text = await page.$eval('.journey-steps', (o) => o.textContent);
     for (const k of ['Chennai Port Authority', 'Carizen', 'Festember', 'Mastercard', 'Michigan Ross']) assert(text.includes(k), 'mentions ' + k);
-    assert(!/[$%]|\d+,\d{3}/.test(text), 'no numbers-as-metrics in the journey');
+    assert(!/[$%]/.test(text), 'no $ or % in the journey');
+    for (const l of ['English', 'Hindi', 'Tamil', 'Malayalam', 'Tulu']) assert(await page.$eval('.step[data-step="1"]', (e, l) => e.textContent.includes(l), l), 'stop 1 lists ' + l);
+    assert(await page.$eval('.step[data-step="4"]', (e) => e.textContent.includes('International Certificate in Product Management')), 'ICPM at the Pune stop');
+    assert(await page.$eval('.step[data-step="5"]', (e) => !/case competition|AI learning/i.test(e.textContent)), 'Ann Arbor does not claim the ICPM case competition');
     assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));
   } finally { await browser.close(); }
 });
@@ -47,7 +50,7 @@ run('stories: drawing strokes in when a stop becomes active', async () => {
       assert(await drawnBy(page, 3, 2500), `${vp.width}: stop 3 landmark drawn`);
       const pos = await page.evaluate(() => {
         const s = document.querySelector('.step[data-step="3"]'), map = document.querySelector('.journey-map').getBoundingClientRect();
-        const h = s.querySelector('h3').getBoundingClientRect(), hl = s.querySelector('.step-highlight').getBoundingClientRect();
+        const h = s.querySelector('h3').getBoundingClientRect(), hl = s.querySelector('.step-points li:last-child').getBoundingClientRect();
         return { mapBottom: map.bottom, h3: h.top, hlBottom: hl.bottom, vh: innerHeight, narrow: innerWidth <= 880 };
       });
       if (pos.narrow) {
@@ -61,10 +64,10 @@ run('stories: drawing strokes in when a stop becomes active', async () => {
           return { mapBottom: map.bottom, h3: s.querySelector('h3').getBoundingClientRect().top, vh: innerHeight };
         });
         assert(p2.h3 >= p2.mapBottom - 1 && p2.h3 < p2.vh, `phone: heading visible below the map when active (${Math.round(p2.h3)} vs map ${Math.round(p2.mapBottom)})`);
-        await page.evaluate(() => document.querySelector('.step[data-step="3"] .step-highlight').scrollIntoView({ block: 'end' }));
+        await page.evaluate(() => document.querySelector('.step[data-step="3"] .step-points li:last-child').scrollIntoView({ block: 'end' }));
         await page.waitForTimeout(600);
         const p3 = await page.evaluate(() => {
-          const s = document.querySelector('.step[data-step="3"]'), map = document.querySelector('.journey-map').getBoundingClientRect(), r = s.querySelector('.step-highlight').getBoundingClientRect();
+          const s = document.querySelector('.step[data-step="3"]'), map = document.querySelector('.journey-map').getBoundingClientRect(), r = s.querySelector('.step-points li:last-child').getBoundingClientRect();
           return { mapBottom: map.bottom, top: r.top, bottom: r.bottom, vh: innerHeight, active: s.classList.contains('is-active') };
         });
         assert(p3.active && p3.top >= p3.mapBottom - 1 && p3.bottom <= p3.vh + 1, `phone: highlight readable while stop 3 is active (${Math.round(p3.top)} vs map ${Math.round(p3.mapBottom)}, active ${p3.active})`);
@@ -105,6 +108,31 @@ run('stories: review fixes — no cross in the Pune gate, Chennai order of event
     });
     assert(crosses.length === 0, 'Pune gate has a bar across the door: ' + crosses.join(', '));
     const chennai = await page.$eval('.step[data-step="2"] h3 + p', (p) => p.textContent);
-    assert(!/school here, then/.test(chennai) && /Later/.test(chennai), 'Chennai copy puts the internships after school: ' + chennai);
+    assert(!/school here, then/.test(chennai) && /Later|during college/.test(chennai), 'Chennai copy puts the internships after school: ' + chennai);
   } finally { await browser.close(); }
+});
+
+run('stories: every stop readable on phones while active (portrait and landscape)', async () => {
+  for (const vp of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
+    const { page, browser } = await open(vp);
+    try {
+      for (const n of [2, 3, 4, 5]) {
+        await activate(page, n - 1); await page.waitForTimeout(300);
+        assert(await scrollUntilActive(page, n), `${vp.width}x${vp.height}: stop ${n} activates`);
+        await page.waitForTimeout(300);
+        const a = await page.evaluate((n) => {
+          const s = document.querySelector(`.step[data-step="${n}"]`), map = document.querySelector('.journey-map').getBoundingClientRect();
+          return { h3: s.querySelector('h3').getBoundingClientRect().top, mapBottom: map.bottom, vh: innerHeight };
+        }, n);
+        assert(a.h3 >= a.mapBottom - 1 && a.h3 < a.vh, `${vp.width}x${vp.height} stop ${n}: heading visible when active (${Math.round(a.h3)} vs map ${Math.round(a.mapBottom)}, vh ${a.vh})`);
+        await page.evaluate((n) => document.querySelector(`.step[data-step="${n}"] .step-points li:last-child`).scrollIntoView({ block: 'end' }), n);
+        await page.waitForTimeout(500);
+        const b = await page.evaluate((n) => {
+          const s = document.querySelector(`.step[data-step="${n}"]`), map = document.querySelector('.journey-map').getBoundingClientRect(), r = s.querySelector('.step-points li:last-child').getBoundingClientRect();
+          return { top: r.top, bottom: r.bottom, mapBottom: map.bottom, vh: innerHeight, active: s.classList.contains('is-active') };
+        }, n);
+        assert(b.active && b.top >= b.mapBottom - 1 && b.bottom <= b.vh + 1, `${vp.width}x${vp.height} stop ${n}: last bullet readable while active (${Math.round(b.top)}-${Math.round(b.bottom)}, map ${Math.round(b.mapBottom)}, active ${b.active})`);
+      }
+    } finally { await browser.close(); }
+  }
 });

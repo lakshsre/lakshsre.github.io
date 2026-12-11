@@ -4,7 +4,8 @@ run('copy: about, nav, no metrics, credits', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
     const about = await page.$eval('#about', (s) => s.textContent);
-    assert(about.includes('International Certificate in Product Management') && about.includes('Institute of Product Leadership'), 'About mentions the ICPM');
+    for (const r of ['product management', 'marketing management', 'technical strategy']) assert(about.includes(r), 'About names the role: ' + r);
+    for (const x of ['NIT Trichy', 'Mastercard', 'Institute of Product Leadership']) assert(!about.includes(x), 'About does not repeat the journey: ' + x);
     const title = await page.title();
     const mark = await page.$eval('header .mark', (a) => a.textContent.trim() + '|' + a.getAttribute('aria-label'));
     const foot0 = await page.$eval('.contact .fine', (p) => p.textContent);
