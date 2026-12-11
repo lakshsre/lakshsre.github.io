@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laksh Sreepathy</title>
+  <meta name="description" content="Laksh Sreepathy: former Mastercard software engineer, MBA candidate at Michigan Ross, looking for a product management internship for summer 2027.">
+  <meta property="og:title" content="Laksh Sreepathy">
+  <meta property="og:description" content="Four years building location products at Mastercard. Now at Michigan Ross, headed for product management.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lakshsre.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c-5.5 0-10 4.3-10 9.7C6 19 16 30 16 30s10-11 10-18.3C26 6.3 21.5 2 16 2z' fill='%23123554'/%3E%3Ccircle cx='16' cy='12' r='4' fill='%23F2B705'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to my work</a>
+
+  <header class="top">
+    <a class="mark" href="#">Laksh Sreepathy</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Laksh Sreepathy</h1>
+        <p class="lead">I spent four years at Mastercard building the location data that helps people find ATMs and stores, used by 4,500 banks. Now I'm an MBA candidate at Michigan Ross, looking for a product management internship for summer 2027.</p>
+        <p class="lead-2">I like finding the problem a team keeps working around, making the business case to fix it, and shipping the fix.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:lakshsre@umich.edu">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/s-lakshmikanth" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="route" aria-labelledby="route-caption">
+        <svg viewBox="0 0 360 420" role="img" aria-labelledby="route-title route-desc">
+          <title id="route-title">My route so far</title>
+          <desc id="route-desc">Chennai, where I grew up; Tiruchirappalli, engineering at NIT; Pune, software engineer at Mastercard; Ann Arbor, MBA at Michigan Ross.</desc>
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" fill="none" class="grid-line"/>
+            </pattern>
+          </defs>
+          <rect width="360" height="420" fill="url(#grid)" rx="6"/>
+          <path class="route-path" d="M70 360 C 120 340, 150 320, 140 280 S 90 210, 150 190 S 300 170, 270 70"/>
+          <g class="stop">
+            <circle cx="70" cy="360" r="7"/>
+            <text x="56" y="390" class="city">Chennai</text>
+            <text x="56" y="406" class="coord">13.08°N 80.27°E</text>
+          </g>
+          <g class="stop">
+            <circle cx="140" cy="280" r="7"/>
+            <text x="158" y="276" class="city">Tiruchirappalli</text>
+            <text x="158" y="292" class="coord">10.79°N 78.70°E</text>
+          </g>
+          <g class="stop">
+            <circle cx="150" cy="190" r="7"/>
+            <text x="134" y="168" class="city" text-anchor="end">Pune</text>
+            <text x="134" y="184" class="coord" text-anchor="end">18.52°N 73.86°E</text>
+          </g>
+          <g class="stop stop-now">
+            <circle cx="270" cy="70" r="9"/>
+            <text x="262" y="44" class="city" text-anchor="end">Ann Arbor</text>
+            <text x="262" y="60" class="coord" text-anchor="end">42.28°N 83.74°W</text>
+          </g>
+        </svg>
+        <figcaption id="route-caption">
+          <ol>
+            <li><span>Chennai</span> Grew up</li>
+            <li><span>Tiruchirappalli</span> BTech, NIT Trichy, 2018–2022</li>
+            <li><span>Pune</span> Software engineer, Mastercard, 2022–2026</li>
+            <li><span>Ann Arbor</span> MBA, Michigan Ross, 2026–2028</li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head">
+        <h2>Selected work at Mastercard</h2>
+        <p>Software Development Engineer I and II on the location products team, 2022–2026. Each story is the problem I saw, what I decided, and what happened.</p>
+      </div>
+
+      <ol class="stories">
+        <li class="story">
+          <h3>A product that let stores list their own locations</h3>
+          <p class="problem">Banks kept getting store locations wrong, and typos were reaching customers.</p>
+          <p>I prioritized requirements from customer reviews, set a goal of lifting accuracy 24%, and launched a store-sourced location product seven months after the idea.</p>
+          <p class="result">Hit the 24% goal and added $15M a year.</p>
+        </li>
+        <li class="story">
+          <h3>Rebuilding a platform instead of patching it</h3>
+          <p class="problem">An unstable platform serving 4,500 banks had an approved quick upgrade that wouldn't fix the real problem.</p>
+          <p>I made the business case to the division president for a full rebuild, then led four developers through it.</p>
+          <p class="result">Finished three months early, protected a $60M platform, and cut support tickets 95%.</p>
+        </li>
+        <li class="story">
+          <h3>Turning complaints into a paid add-on</h3>
+          <p class="problem">Basic-plan clients were close to leaving over data fields the plan didn't include.</p>
+          <p>I sized demand from support complaints and designed a pay-per-field add-on instead of a plan upgrade.</p>
+          <p class="result">80% of at-risk accounts bought it, no client left, and it adds $2M a year.</p>
+        </li>
+        <li class="story">
+          <h3>A premium tier for ATM Finder</h3>
+          <p class="problem">Twelve clients kept asking for alerts when any of 2.2M ATM locations changed.</p>
+          <p>I aligned the data and product teams with engineering to package those requests as a paid tier.</p>
+          <p class="result">All 12 clients upgraded, nearly doubling the contract value to $900K.</p>
+        </li>
+        <li class="story">
+          <h3>Unblocking a $7.5M rollout</h3>
+          <p class="problem">A rollout was stalled by 180 security flaws, and the team lead wanted to ask for a delay.</p>
+          <p>I talked us out of the delay, ranked the fixes by risk, and steered five engineers through them.</p>
+          <p class="result">Cleared all 180 in three weeks and met the regulatory deadline.</p>
+        </li>
+        <li class="story">
+          <h3>An AI chatbot for support requests</h3>
+          <p class="problem">Engineers were losing hours every week answering the same internal help requests.</p>
+          <p>I used AI to sort 2,000 past requests by type, then built and pitched a chatbot prototype to answer the common ones.</p>
+          <p class="result">The prototype handled most requests in trials, won a place on the roadmap, and earned an innovation award.</p>
+        </li>
+      </ol>
+
+      <p class="more">Also: led accessibility reviews with design teams in the US and China that passed audit on the first try; replaced a costly mapping vendor after a make-or-buy analysis, saving $480K; and coached three new analysts to independence in six weeks instead of nine.</p>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2>Side projects</h2>
+        <p>Things I've built because I wanted them to exist.</p>
+      </div>
+      <ul class="projects">
+        <li>
+          <h3>LearnSphere</h3>
+          <p>An AI learning tool. I sized its market and projected revenue from conversations with 15 professors and school software resellers. Won a 20-team product competition.</p>
+        </li>
+        <li>
+          <h3>Personal trackers, built with Claude Code</h3>
+          <p>An email tracker, a meeting tracker, and a coffee-chat tracker for MBA recruiting. Small tools that save me time every week.</p>
+        </li>
+        <li>
+          <h3>Games and a forms builder</h3>
+          <p>My own versions of Tetris, Minesweeper, and a space shooter, plus a Google Forms-style builder. I code for fun because you can have an idea and see it on screen minutes later.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="education" class="section">
+      <div class="section-head">
+        <h2>Education</h2>
+      </div>
+      <div class="edu">
+        <div class="edu-item">
+          <h3>University of Michigan, Ross School of Business</h3>
+          <p class="when">MBA, May 2028 (STEM designated)</p>
+          <ul>
+            <li>$100K merit scholarship; GMAT Focus 715 (99th percentile)</li>
+            <li>Concentrations in Data and Business Analytics, and Design and Innovation</li>
+            <li>Ross Student Ambassador; member of the Tech, AI and Emerging Tech, and Consulting clubs</li>
+          </ul>
+        </div>
+        <div class="edu-item">
+          <h3>National Institute of Technology, Tiruchirappalli</h3>
+          <p class="when">BTech, Electrical and Electronics Engineering, May 2022</p>
+          <ul>
+            <li>Minor in Computer Applications; 99.6th percentile in JEE Main</li>
+            <li>Elected Events President of Festember: led a 42-person committee and a $10K budget to run its first hybrid edition, 40 events for 3,000 attendees</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2>Off the clock</h2>
+      </div>
+      <ul class="offclock">
+        <li>Two-time national-level chess player, and a badminton regular since second grade.</li>
+        <li>I host game nights every other weekend. Catan trades test friendships.</li>
+        <li>Crossed the 14,000 ft Hampta Pass in the Himalayas, earned a scuba certification in Mauritius, and I'm looking forward to skiing this Michigan winter.</li>
+        <li>Over 1,800 Pokémon cards in my binder, and a watch collection that has just started.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact">
+    <h2>Let's talk</h2>
+    <p>I'm recruiting for product management internships for summer 2027. The fastest way to reach me is email.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:lakshsre@umich.edu">lakshsre@umich.edu</a>
+      <a class="btn" href="https://www.linkedin.com/in/s-lakshmikanth" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="fine">Hosted on GitHub Pages.</p>
+  </footer>
+</body>
+</html>
