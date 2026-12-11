@@ -5,7 +5,11 @@
   var root = document.querySelector('.chess'), P = window.CHESS;
   if (!root || !P) return;
   var board = root.querySelector('.chessboard'), status = root.querySelector('.chess-status');
-  var MSG = { start: 'Your move: mate in one.', wrong: 'Not quite. Try again.', mate: 'Checkmate.' };
+  var MSG = { start: 'Your move: mate in one.', wrong: "That's not mate. Try again.", pick: 'Pick a white piece to move.',
+    mate: 'Checkmate! Okay, we need to play a game sometime.' };
+  var note = root.querySelector('.chess-note');
+  // Screen readers only announce a change, so a repeated message gets an invisible extra space.
+  function say(msg) { status.textContent = status.textContent === msg ? msg + '\u00a0' : msg; }
   var GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
   var NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
   var FILES = 'abcdefgh';
@@ -60,6 +64,7 @@
     pos = parse(P.fen); selected = null; solved = false; busy = false;
     Object.keys(cells).forEach(function (id) { cells[id].classList.remove('is-mate', 'is-last'); });
     status.textContent = MSG.start;
+    if (note) note.hidden = true;
     showBtn.disabled = false;
     render();
     // Keyboard focus starts on the first white piece.
@@ -74,12 +79,13 @@
       render();
       cells[from].classList.add('is-last'); cells[to].classList.add('is-last');
       cells[blackKing()].classList.add('is-mate');
-      status.textContent = MSG.mate;
+      say(MSG.mate);
+      if (note) note.hidden = false;
       showBtn.disabled = true;
       return;
     }
     selected = null; busy = true;
-    status.textContent = MSG.wrong;
+    say(MSG.wrong);
     render();
     root.classList.remove('is-wrong'); void root.offsetWidth; root.classList.add('is-wrong');
     timer = setTimeout(function () { busy = false; root.classList.remove('is-wrong'); }, 400);
@@ -89,7 +95,8 @@
     if (solved || busy) return;
     var ch = pos[id];
     if (!selected) {
-      if (isWhite(ch)) { selected = id; render(); }
+      if (isWhite(ch)) { selected = id; render(); if (status.textContent.trim() === MSG.pick) say(MSG.start); }
+      else say(MSG.pick);
       return;
     }
     if (id === selected) { selected = null; render(); return; }

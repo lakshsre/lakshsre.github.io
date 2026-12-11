@@ -1,47 +1,64 @@
 const { open, assert, scrollToEl, run } = require('./harness');
 
+const START = 'Your move: mate in one.', WRONG = "That's not mate. Try again.", NUDGE = 'Pick a white piece to move.';
+const WIN = 'Checkmate! Okay, we need to play a game sometime.';
 const status = (page) => page.$eval('.chess-status', (s) => s.textContent.trim());
+const note = (page) => page.$eval('.chess-note', (n) => (n.offsetParent && !n.hidden ? n.textContent.trim() : ''));
 const sq = (page, s) => page.click(`.sq[data-sq="${s}"]`);
-const answer = (page) => page.evaluate(() => window.CHESS.answer);
 const label = (page, s) => page.$eval(`.sq[data-sq="${s}"]`, (b) => b.getAttribute('aria-label'));
 
-run('chess: solve by clicking, wrong move, show me', async () => {
+run('chess: Légal position, wrong move, nudge, win', async () => {
   const { page, browser, errors } = await open({ width: 1440, height: 900 });
   try {
-    await scrollToEl(page, '.chess', 0.2);
-    assert(await page.$$eval('.chess [role="grid"] .sq', (s) => s.length) === 64, '64 squares');
-    assert(await status(page) === 'Your move: mate in one.', 'initial status');
-    const a = await answer(page), from = a.slice(0, 2), to = a.slice(2, 4);
-    assert(/white knight/.test(await label(page, from)), 'answer starts from a white piece: ' + await label(page, from));
-    await sq(page, from); await sq(page, 'e6'); await page.waitForTimeout(500);
-    assert(await status(page) === 'Not quite. Try again.', 'wrong move status');
-    assert(/white knight/.test(await label(page, from)) && /empty/.test(await label(page, 'e6')), 'board reset after wrong move');
-    await sq(page, from); await sq(page, to); await page.waitForTimeout(300);
-    assert(await status(page) === 'Checkmate.', 'solved status');
-    assert(await page.$eval('.sq[data-sq="h8"]', (b) => b.classList.contains('is-mate')), 'king square marked');
-    await sq(page, 'g1'); await sq(page, 'g2'); await page.waitForTimeout(200);
-    assert(await status(page) === 'Checkmate.', 'clicks after solving change nothing');
+    await scrollToEl(page, '.chess', 0.15);
+    assert(await page.evaluate(() => window.CHESS.answer) === 'c3d5', 'answer is Nd5');
+    assert(await page.$$eval('.chessboard .sq.pc-w, .chessboard .sq.pc-b', (s) => s.length) === 29, '29 pieces on the board');
+    assert(await status(page) === START, 'initial status');
+    assert(await note(page) === '', 'no note before solving');
+    await sq(page, 'd8'); assert(await status(page) === NUDGE, 'black piece first nudges');
+    await sq(page, 'd4'); assert(await status(page) === NUDGE, 'empty square first nudges');
+    await sq(page, 'e5'); await sq(page, 'g6'); await page.waitForTimeout(500);
+    assert(await status(page) === WRONG, 'decoy check Nxg6 is wrong');
+    assert(/white knight/.test(await label(page, 'e5')) && /black pawn/.test(await label(page, 'g6')), 'board reset after the wrong move');
+    await sq(page, 'c3'); await sq(page, 'd5'); await page.waitForTimeout(300);
+    assert(await status(page) === WIN, 'win message: ' + await status(page));
+    assert((await note(page)).includes("Légal's mate"), 'note about Légal’s mate shows');
+    assert(await page.$eval('.sq[data-sq="e7"]', (b) => b.classList.contains('is-mate')), 'black king square marked');
+    await sq(page, 'a2'); await sq(page, 'a3'); await page.waitForTimeout(200);
+    assert(await status(page) === WIN, 'clicks after solving change nothing');
     await page.click('.chess-reset'); await page.waitForTimeout(200);
-    assert(await status(page) === 'Your move: mate in one.', 'reset restores the puzzle');
+    assert(await status(page) === START && await note(page) === '', 'Reset restores the puzzle and hides the note');
     await page.click('.chess-show'); await page.waitForTimeout(1500);
-    assert(await status(page) === 'Checkmate.', 'Show me plays the answer');
+    assert(await status(page) === WIN, 'Show me plays the answer');
     assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));
   } finally { await browser.close(); }
 });
 
-run('chess: selection edge cases (Review Focus 5)', async () => {
+run('chess: repeated wrong moves are announced each time', async () => {
+  const { page, browser } = await open({ width: 1440, height: 900 });
+  try {
+    await scrollToEl(page, '.chess', 0.15);
+    await page.evaluate(() => { window.__n = 0; new MutationObserver(() => { if (document.querySelector('.chess-status').textContent.trim()) window.__n++; }).observe(document.querySelector('.chess-status'), { childList: true, characterData: true, subtree: true }); });
+    for (let i = 0; i < 2; i++) { await sq(page, 'e5'); await sq(page, 'c6'); await page.waitForTimeout(600); }
+    assert(await page.evaluate(() => window.__n) >= 2, 'live region updated twice (' + await page.evaluate(() => window.__n) + ')');
+    assert(await status(page) === WRONG, 'still says try again');
+  } finally { await browser.close(); }
+});
+
+run('chess: selection edge cases and readability (Review Focus 5)', async () => {
   const { page, browser } = await open({ width: 390, height: 844 });
   try {
     await scrollToEl(page, '.chess', 0.1);
     const sel = () => page.$$eval('.sq.is-selected', (s) => s.map((b) => b.dataset.sq));
-    await sq(page, 'g5'); assert(JSON.stringify(await sel()) === '["g5"]', 'white piece selects');
-    await sq(page, 'g5'); assert((await sel()).length === 0, 'same piece twice clears selection');
-    await sq(page, 'd4'); assert((await sel()).length === 0, 'empty square first does nothing');
-    await sq(page, 'g8'); assert((await sel()).length === 0, 'black piece first does nothing');
-    assert(await status(page) === 'Your move: mate in one.', 'status unchanged');
+    await sq(page, 'e5'); assert(JSON.stringify(await sel()) === '["e5"]', 'white piece selects');
+    await sq(page, 'e5'); assert((await sel()).length === 0, 'same piece twice clears selection');
+    await sq(page, 'f7'); await sq(page, 'c3'); assert(JSON.stringify(await sel()) === '["c3"]', 'clicking another white piece switches selection');
     const w = await page.$eval('.sq[data-sq="a1"]', (b) => b.getBoundingClientRect().width);
     assert(w >= 42, 'squares big enough to tap (' + w.toFixed(1) + 'px)');
     assert(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways scroll');
+    const sh = await page.evaluate(() => [getComputedStyle(document.querySelector('.sq[data-sq="d1"]')).textShadow, getComputedStyle(document.querySelector('.sq[data-sq="e1"]')).textShadow]);
+    assert(sh[0] && sh[0] !== 'none' && sh[0] !== sh[1], 'black pieces carry their own light outline');
+    assert(/rgb\((1[5-9]\d|2\d\d)/.test(sh[0]), 'black piece outline is light: ' + sh[0]);
   } finally { await browser.close(); }
 });
 
@@ -49,7 +66,7 @@ run('chess: keyboard solve', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
     await scrollToEl(page, '.chess', 0.2);
-    const a = await answer(page);
+    const a = await page.evaluate(() => window.CHESS.answer);
     const go = async (target) => {
       const cur = await page.evaluate(() => document.activeElement.dataset.sq);
       const dx = target.charCodeAt(0) - cur.charCodeAt(0), dy = +target[1] - +cur[1];
@@ -59,7 +76,18 @@ run('chess: keyboard solve', async () => {
     };
     await page.focus('.sq[tabindex="0"]');
     await go(a.slice(0, 2)); await go(a.slice(2, 4)); await page.waitForTimeout(300);
-    assert(await status(page) === 'Checkmate.', 'solved with keyboard');
+    assert(await status(page) === WIN, 'solved with keyboard');
+  } finally { await browser.close(); }
+});
+
+run('chess: Reset cancels a pending Show me', async () => {
+  const { page, browser } = await open({ width: 1440, height: 900 });
+  try {
+    await scrollToEl(page, '.chess', 0.2);
+    await page.click('.chess-show'); await page.waitForTimeout(200);
+    await page.click('.chess-reset'); await page.waitForTimeout(900);
+    assert(await status(page) === START, 'status after Reset: ' + await status(page));
+    assert(/white knight/.test(await label(page, 'c3')), 'knight back on c3');
   } finally { await browser.close(); }
 });
 
@@ -83,13 +111,3 @@ run('scenes: paused off screen', async () => {
   } finally { await browser.close(); }
 });
 
-run('chess: Reset cancels a pending Show me (final review)', async () => {
-  const { page, browser } = await open({ width: 1440, height: 900 });
-  try {
-    await scrollToEl(page, '.chess', 0.2);
-    await page.click('.chess-show'); await page.waitForTimeout(200);
-    await page.click('.chess-reset'); await page.waitForTimeout(900);
-    assert(await status(page) === 'Your move: mate in one.', 'status after Reset: ' + await status(page));
-    assert(/white knight/.test(await label(page, 'g5')), 'knight back on g5');
-  } finally { await browser.close(); }
-});

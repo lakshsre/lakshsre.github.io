@@ -1,2 +1,2 @@
 /* Mate-in-one puzzle, picked and verified by tools/pick-chess.py. */
-window.CHESS = {"fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1", "answer": "g5f7"};
+window.CHESS = {"fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7", "answer": "c3d5"};
