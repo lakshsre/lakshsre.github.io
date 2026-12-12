@@ -10,7 +10,7 @@ const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.
   await run('focus rings stand out on dark panels (3:1)', async () => {
     const { page, browser } = await open({ width: 1440, height: 900 });
     const out = [];
-    for (const sel of ['#proj-learn .demo-replay', '#tools .layer-toggle', '#card-games .cab-play', '#card-games a[href*="github.com"]']) {
+    for (const sel of ['#proj-pace [role="tab"][aria-selected="true"]', '#proj-pace .proto-open', '#tools .layer-toggle', '#card-games .cab-play', '#card-games a[href*="github.com"]']) {
       await scrollToEl(page, sel, 0.4); await page.waitForTimeout(500);
       await page.focus(sel); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab');
       const r = await page.evaluate((sel) => {

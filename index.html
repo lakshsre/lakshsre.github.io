@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Familjen+Grotesk:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Familjen+Grotesk:wght@400;500;700&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -179,8 +179,64 @@
         <p>Products I've shaped from research to launch plan, and things I've built myself. Each one starts with why it exists.</p>
       </div>
       <div class="projects">
-        <article class="proj reveal" id="proj-learn" data-demo="learn">
+      <div class="pstage reveal">
+        <article class="proj" id="proj-pace" data-project="pace" data-slug="pacemate">
+          <div class="proj-text">
+            <p class="proj-label">Running-partner app</p>
+            <h3>PaceMate</h3>
+            <p class="why">Running with someone keeps you going. Finding that someone is the hard part.</p>
+            <p class="proj-chips"><span>Team project</span></p>
+            <dl class="facts">
+              <div><dt>Problem</dt><dd>Runners who want company rarely find someone nearby at the same pace and on the same schedule. Most of the 61 runners we surveyed said pace or schedule keeps them from running with someone.</dd></div>
+              <div><dt>What I did</dt><dd>Tested the concept with runners, refined the pitch over two rounds of feedback, chose the first market, set the pricing and planned the launch. The team also built a working prototype.</dd></div>
+              <div><dt>Result</dt><dd>The strongest first market was runners new to a city who don't yet have a running crew, and most of them would consider paying for a premium plan. The plan: launch in Ann Arbor, test the price, then expand city by city.</dd></div>
+            </dl>
+            <a class="deck" href="decks/pacemate.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 13 slides</span></a>
+            <p class="tags"><span>Concept testing</span><span>Pricing</span><span>Go-to-market</span><span>Prototype</span></p>
+          </div>
           <div class="proj-media">
+            <div class="media-tabs" role="tablist" aria-label="PaceMate: what to see">
+              <button type="button" role="tab" id="pace-tab-proto" aria-controls="pace-panel-proto" aria-selected="true">Prototype</button>
+              <button type="button" role="tab" id="pace-tab-slides" aria-controls="pace-panel-slides" aria-selected="false" tabindex="-1">Slides</button>
+            </div>
+            <div class="media-panel" role="tabpanel" id="pace-panel-proto" aria-labelledby="pace-tab-proto" data-kind="proto">
+              <div class="proto">
+                <div class="proto-live" data-src="pacemate/app.html"><img class="proto-still" src="images/pacemate-phone.webp" alt="PaceMate's first screen: the runner sets an easy pace of 9:15 per mile." width="520" height="1125" loading="lazy" decoding="async"></div>
+                <p class="proto-hint">Try it: drag the pace slider, then tap Continue.</p>
+                <a class="proto-open" href="pacemate/" target="_blank" rel="noopener">Open the full prototype</a>
+              </div>
+            </div>
+            <div class="media-panel" role="tabpanel" id="pace-panel-slides" aria-labelledby="pace-tab-slides" data-kind="slides" hidden>
+              <div class="slides" data-base="images/slides/pacemate/" data-from="2" data-count="12">
+                <div class="slide-frame"><img src="images/slides/pacemate/02.webp" alt="PaceMate deck, slide 1 of 12" width="1280" height="720" loading="lazy" decoding="async"></div>
+                <div class="slide-bar">
+                  <button class="slide-prev" type="button" aria-label="Previous slide">‹</button>
+                  <span class="slide-count" aria-live="polite">Slide 1 of 12</span>
+                  <button class="slide-next" type="button" aria-label="Next slide">›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="proj" id="proj-learn" data-project="learn" data-slug="learnsphere">
+          <div class="proj-text">
+            <p class="proj-label">AI learning platform</p>
+            <h3>LearnSphere</h3>
+            <p class="why">Good learning shouldn't depend on which city you grow up in.</p>
+            <dl class="facts">
+              <div><dt>Problem</dt><dd>Students in India's smaller cities lack learning that is affordable, engaging and in their own language.</dd></div>
+              <div><dt>What I did</dt><dd>Interviewed 15+ professors and ed-tech resellers, sized the market and wrote the go-to-market plan: school partnerships, WhatsApp-first onboarding and a freemium funnel.</dd></div>
+              <div><dt>Result</dt><dd>Won 1st place among 20 teams in a product competition.</dd></div>
+            </dl>
+            <a class="deck" href="decks/learnsphere.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 25 slides</span></a>
+            <p class="tags"><span>Go-to-market</span><span>Market sizing</span><span>AI</span><span>Ed tech</span></p>
+          </div>
+          <div class="proj-media">
+            <div class="media-tabs" role="tablist" aria-label="LearnSphere: what to see">
+              <button type="button" role="tab" id="learn-tab-demo" aria-controls="learn-panel-demo" aria-selected="true">Demo</button>
+              <button type="button" role="tab" id="learn-tab-slides" aria-controls="learn-panel-slides" aria-selected="false" tabindex="-1">Slides</button>
+            </div>
+            <div class="media-panel" role="tabpanel" id="learn-panel-demo" aria-labelledby="learn-tab-demo" data-kind="demo">
           <div class="screen">
             <div class="demo demo-learn" data-demo="learn" data-playing="false" role="img" aria-label="Animated demo: a student picks Science, the app lays out a short lesson in Hindi or English, then asks a quiz question and marks the right answer.">
               <div class="learn-col">
@@ -201,22 +257,38 @@
             <span class="demo-label">Illustrative demo, sample data</span>
             <button class="demo-replay" type="button">Replay</button>
           </div>
-          </div>
-          <div class="proj-text">
-            <p class="proj-label">AI learning platform</p>
-            <h3>LearnSphere</h3>
-            <p class="why">Good learning shouldn't depend on which city you grow up in.</p>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Students in India's smaller cities lack learning that is affordable, engaging and in their own language.</dd></div>
-              <div><dt>What I did</dt><dd>Interviewed 15+ professors and ed-tech resellers, sized the market and wrote the go-to-market plan: school partnerships, WhatsApp-first onboarding and a freemium funnel.</dd></div>
-              <div><dt>Result</dt><dd>Won 1st place among 20 teams in a product competition.</dd></div>
-            </dl>
-            <a class="deck" href="decks/learnsphere.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 25 slides</span></a>
-            <p class="tags"><span>Go-to-market</span><span>Market sizing</span><span>AI</span><span>Ed tech</span></p>
+            </div>
+            <div class="media-panel" role="tabpanel" id="learn-panel-slides" aria-labelledby="learn-tab-slides" data-kind="slides" hidden>
+              <div class="slides" data-base="images/slides/learnsphere/" data-from="2" data-count="24">
+                <div class="slide-frame"><img src="images/slides/learnsphere/02.webp" alt="LearnSphere deck, slide 1 of 24" width="1280" height="720" loading="lazy" decoding="async"></div>
+                <div class="slide-bar">
+                  <button class="slide-prev" type="button" aria-label="Previous slide">‹</button>
+                  <span class="slide-count" aria-live="polite">Slide 1 of 24</span>
+                  <button class="slide-next" type="button" aria-label="Next slide">›</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
-        <article class="proj reveal" id="proj-plate" data-demo="plate">
+        <article class="proj" id="proj-plate" data-project="plate" data-slug="second-plate">
+          <div class="proj-text">
+            <p class="proj-label">Food-waste marketplace</p>
+            <h3>The Second Plate</h3>
+            <p class="why">My home city, Chennai, throws away good food while NGOs nearby run short of it.</p>
+            <dl class="facts">
+              <div><dt>Problem</dt><dd>India wastes about 78 million metric tons of food a year, and hotels that want to donate have no simple, safe way to do it.</dd></div>
+              <div><dt>What I did</dt><dd>Interviewed a hotel director, NGOs, composters and a waste collector in Chennai, mapped what each side needs, and tested the idea with a Google Form version of the app.</dd></div>
+              <div><dt>Result</dt><dd>Seven of the 10 hotels and caterers tested listed surplus food within a week. The tests shaped the first version: simple listings, real-time alerts and food-type filters.</dd></div>
+            </dl>
+            <a class="deck" href="decks/the-second-plate.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 23 slides</span></a>
+            <p class="tags"><span>Customer discovery</span><span>MVP</span><span>Marketplace</span></p>
+          </div>
           <div class="proj-media">
+            <div class="media-tabs" role="tablist" aria-label="The Second Plate: what to see">
+              <button type="button" role="tab" id="plate-tab-demo" aria-controls="plate-panel-demo" aria-selected="true">Demo</button>
+              <button type="button" role="tab" id="plate-tab-slides" aria-controls="plate-panel-slides" aria-selected="false" tabindex="-1">Slides</button>
+            </div>
+            <div class="media-panel" role="tabpanel" id="plate-panel-demo" aria-labelledby="plate-tab-demo" data-kind="demo">
           <div class="screen">
             <div class="demo demo-plate" data-demo="plate" data-playing="false" role="img" aria-label="Animated demo: a hotel lists surplus food, the app matches the cooked rice to a nearby NGO and the peels to a composter, and both pickups are confirmed.">
               <div class="plate-list">
@@ -232,22 +304,38 @@
             <span class="demo-label">Illustrative demo, sample data</span>
             <button class="demo-replay" type="button">Replay</button>
           </div>
-          </div>
-          <div class="proj-text">
-            <p class="proj-label">Food-waste marketplace</p>
-            <h3>The Second Plate</h3>
-            <p class="why">My home city, Chennai, throws away good food while NGOs nearby run short of it.</p>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>India wastes about 78 million metric tons of food a year, and hotels that want to donate have no simple, safe way to do it.</dd></div>
-              <div><dt>What I did</dt><dd>Interviewed a hotel director, NGOs, composters and a waste collector in Chennai, mapped what each side needs, and tested the idea with a Google Form version of the app.</dd></div>
-              <div><dt>Result</dt><dd>Seven of the 10 hotels and caterers tested listed surplus food within a week. The tests shaped the first version: simple listings, real-time alerts and food-type filters.</dd></div>
-            </dl>
-            <a class="deck" href="decks/the-second-plate.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 23 slides</span></a>
-            <p class="tags"><span>Customer discovery</span><span>MVP</span><span>Marketplace</span></p>
+            </div>
+            <div class="media-panel" role="tabpanel" id="plate-panel-slides" aria-labelledby="plate-tab-slides" data-kind="slides" hidden>
+              <div class="slides" data-base="images/slides/the-second-plate/" data-from="2" data-count="22">
+                <div class="slide-frame"><img src="images/slides/the-second-plate/02.webp" alt="The Second Plate deck, slide 1 of 22" width="1280" height="720" loading="lazy" decoding="async"></div>
+                <div class="slide-bar">
+                  <button class="slide-prev" type="button" aria-label="Previous slide">‹</button>
+                  <span class="slide-count" aria-live="polite">Slide 1 of 22</span>
+                  <button class="slide-next" type="button" aria-label="Next slide">›</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
-        <article class="proj reveal" id="proj-move" data-demo="move">
+        <article class="proj" id="proj-move" data-project="move" data-slug="movemate">
+          <div class="proj-text">
+            <p class="proj-label">AI fitness coach</p>
+            <h3>MoveMate</h3>
+            <p class="why">Most people give up on fitness apps within three months. I wanted to design for day 31, not day 1.</p>
+            <dl class="facts">
+              <div><dt>Problem</dt><dd>Generic plans, fading motivation, and fitness, food and sleep tracked in separate apps.</dd></div>
+              <div><dt>What I did</dt><dd>Wrote personas, mapped the product from discovery to scale, and planned the features, metrics and business model for each stage.</dd></div>
+              <div><dt>Result</dt><dd>A lifecycle plan with one north-star metric (active AI-coached users per month) and a go-to-market from a 500-user beta to corporate wellness plans.</dd></div>
+            </dl>
+            <a class="deck" href="decks/movemate.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 16 slides</span></a>
+            <p class="tags"><span>Product lifecycle</span><span>Metrics</span><span>AI</span></p>
+          </div>
           <div class="proj-media">
+            <div class="media-tabs" role="tablist" aria-label="MoveMate: what to see">
+              <button type="button" role="tab" id="move-tab-demo" aria-controls="move-panel-demo" aria-selected="true">Demo</button>
+              <button type="button" role="tab" id="move-tab-slides" aria-controls="move-panel-slides" aria-selected="false" tabindex="-1">Slides</button>
+            </div>
+            <div class="media-panel" role="tabpanel" id="move-panel-demo" aria-labelledby="move-tab-demo" data-kind="demo">
           <div class="screen">
             <div class="demo demo-move" data-demo="move" data-playing="false" role="img" aria-label="Animated demo: a week of workouts fills in day by day, then the AI coach suggests a rest day and the streak reaches week 5.">
               <div class="move-week">
@@ -265,22 +353,38 @@
             <span class="demo-label">Illustrative demo, sample data</span>
             <button class="demo-replay" type="button">Replay</button>
           </div>
-          </div>
-          <div class="proj-text">
-            <p class="proj-label">AI fitness coach</p>
-            <h3>MoveMate</h3>
-            <p class="why">Most people give up on fitness apps within three months. I wanted to design for day 31, not day 1.</p>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Generic plans, fading motivation, and fitness, food and sleep tracked in separate apps.</dd></div>
-              <div><dt>What I did</dt><dd>Wrote personas, mapped the product from discovery to scale, and planned the features, metrics and business model for each stage.</dd></div>
-              <div><dt>Result</dt><dd>A lifecycle plan with one north-star metric (active AI-coached users per month) and a go-to-market from a 500-user beta to corporate wellness plans.</dd></div>
-            </dl>
-            <a class="deck" href="decks/movemate.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 16 slides</span></a>
-            <p class="tags"><span>Product lifecycle</span><span>Metrics</span><span>AI</span></p>
+            </div>
+            <div class="media-panel" role="tabpanel" id="move-panel-slides" aria-labelledby="move-tab-slides" data-kind="slides" hidden>
+              <div class="slides" data-base="images/slides/movemate/" data-from="2" data-count="15">
+                <div class="slide-frame"><img src="images/slides/movemate/02.webp" alt="MoveMate deck, slide 1 of 15" width="1280" height="720" loading="lazy" decoding="async"></div>
+                <div class="slide-bar">
+                  <button class="slide-prev" type="button" aria-label="Previous slide">‹</button>
+                  <span class="slide-count" aria-live="polite">Slide 1 of 15</span>
+                  <button class="slide-next" type="button" aria-label="Next slide">›</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
-        <article class="proj reveal" id="proj-wander" data-demo="wander">
+        <article class="proj" id="proj-wander" data-project="wander" data-slug="wanderwise">
+          <div class="proj-text">
+            <p class="proj-label">Sustainable travel planner</p>
+            <h3>WanderWise</h3>
+            <p class="why">Planning a trek you can trust shouldn't take 25 hours across a dozen websites.</p>
+            <dl class="facts">
+              <div><dt>Problem</dt><dd>Travelers who want sustainable, local trips piece them together from many sites, with no way to check safety or ethics.</dd></div>
+              <div><dt>What I did</dt><dd>Worked with two aspiring product managers on user research, personas, competitive analysis, the backlog and roadmap, and the core user flow.</dd></div>
+              <div><dt>Result</dt><dd>A first-version plan and a sample Meghalaya package built around verified local guides and stays.</dd></div>
+            </dl>
+            <a class="deck" href="decks/wanderwise.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 20 slides</span></a>
+            <p class="tags"><span>User research</span><span>Agile</span><span>Roadmap</span></p>
+          </div>
           <div class="proj-media">
+            <div class="media-tabs" role="tablist" aria-label="WanderWise: what to see">
+              <button type="button" role="tab" id="wander-tab-demo" aria-controls="wander-panel-demo" aria-selected="true">Demo</button>
+              <button type="button" role="tab" id="wander-tab-slides" aria-controls="wander-panel-slides" aria-selected="false" tabindex="-1">Slides</button>
+            </div>
+            <div class="media-panel" role="tabpanel" id="wander-panel-demo" aria-labelledby="wander-tab-demo" data-kind="demo">
           <div class="screen">
             <div class="demo demo-wander" data-demo="wander" data-playing="false" role="img" aria-label="Animated demo: a five-day Meghalaya trip is assembled, and each stop gets a verified badge for its guide, stay and sustainability.">
               <div class="wander-trip">
@@ -298,20 +402,27 @@
             <span class="demo-label">Illustrative demo, sample data</span>
             <button class="demo-replay" type="button">Replay</button>
           </div>
-          </div>
-          <div class="proj-text">
-            <p class="proj-label">Sustainable travel planner</p>
-            <h3>WanderWise</h3>
-            <p class="why">Planning a trek you can trust shouldn't take 25 hours across a dozen websites.</p>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Travelers who want sustainable, local trips piece them together from many sites, with no way to check safety or ethics.</dd></div>
-              <div><dt>What I did</dt><dd>Worked with two aspiring product managers on user research, personas, competitive analysis, the backlog and roadmap, and the core user flow.</dd></div>
-              <div><dt>Result</dt><dd>A first-version plan and a sample Meghalaya package built around verified local guides and stays.</dd></div>
-            </dl>
-            <a class="deck" href="decks/wanderwise.pdf" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-file"/></svg>View the deck<span class="deck-note">PDF, 20 slides</span></a>
-            <p class="tags"><span>User research</span><span>Agile</span><span>Roadmap</span></p>
+            </div>
+            <div class="media-panel" role="tabpanel" id="wander-panel-slides" aria-labelledby="wander-tab-slides" data-kind="slides" hidden>
+              <div class="slides" data-base="images/slides/wanderwise/" data-from="2" data-count="19">
+                <div class="slide-frame"><img src="images/slides/wanderwise/02.webp" alt="WanderWise deck, slide 1 of 19" width="1280" height="720" loading="lazy" decoding="async"></div>
+                <div class="slide-bar">
+                  <button class="slide-prev" type="button" aria-label="Previous slide">‹</button>
+                  <span class="slide-count" aria-live="polite">Slide 1 of 19</span>
+                  <button class="slide-next" type="button" aria-label="Next slide">›</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
+      </div>
+      <div class="ppick reveal" role="group" aria-label="Choose a project">
+        <button type="button" aria-controls="proj-pace" aria-pressed="true"><span class="ppick-label">Running-partner app</span><span class="ppick-name">PaceMate</span></button>
+        <button type="button" aria-controls="proj-learn" aria-pressed="false"><span class="ppick-label">AI learning platform</span><span class="ppick-name">LearnSphere</span></button>
+        <button type="button" aria-controls="proj-plate" aria-pressed="false"><span class="ppick-label">Food-waste marketplace</span><span class="ppick-name">The Second Plate</span></button>
+        <button type="button" aria-controls="proj-move" aria-pressed="false"><span class="ppick-label">AI fitness coach</span><span class="ppick-name">MoveMate</span></button>
+        <button type="button" aria-controls="proj-wander" aria-pressed="false"><span class="ppick-label">Sustainable travel planner</span><span class="ppick-name">WanderWise</span></button>
+      </div>
       </div>
       <h3 class="sub-head reveal">Built myself</h3>
       <ul class="built">
@@ -625,17 +736,19 @@
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/d3-array.min.js"></script>
   <script defer src="js/vendor/d3-geo.min.js"></script>
-  <script defer src="js/util.js?v=17"></script>
-  <script defer src="js/data/globe-points.js?v=17"></script>
-  <script defer src="js/globe.js?v=17"></script>
-  <script defer src="js/journey.js?v=17"></script>
-  <script defer src="js/stage.js?v=17"></script>
-  <script defer src="js/arcade.js?v=17"></script>
-  <script defer src="js/stack.js?v=17"></script>
-  <script defer src="js/data/chess.js?v=17"></script>
-  <script defer src="js/chess.js?v=17"></script>
-  <script defer src="js/scenes.js?v=17"></script>
-  <script defer src="js/main.js?v=17"></script>
-  <script defer src="js/analytics.js?v=17"></script>
+  <script defer src="js/util.js?v=18"></script>
+  <script defer src="js/data/globe-points.js?v=18"></script>
+  <script defer src="js/globe.js?v=18"></script>
+  <script defer src="js/journey.js?v=18"></script>
+  <script defer src="js/stage.js?v=18"></script>
+  <script defer src="js/proto-crop.js?v=18"></script>
+  <script defer src="js/projects.js?v=18"></script>
+  <script defer src="js/arcade.js?v=18"></script>
+  <script defer src="js/stack.js?v=18"></script>
+  <script defer src="js/data/chess.js?v=18"></script>
+  <script defer src="js/chess.js?v=18"></script>
+  <script defer src="js/scenes.js?v=18"></script>
+  <script defer src="js/main.js?v=18"></script>
+  <script defer src="js/analytics.js?v=18"></script>
 </body>
 </html>

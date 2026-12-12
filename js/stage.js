@@ -1,5 +1,5 @@
-/* Projects: one looping demo per project row. A row's demo plays while the row is on screen;
-   only one plays at a time. Also runs the "More product work" scroller. */
+/* Projects: builds the looping demos (Site.demos). Which one plays is decided by projects.js:
+   only the project on the stage, on its Demo tab. Also runs the "More product work" scroller. */
 (function () {
   var Site = window.Site || (window.Site = {});
   var stage = document.getElementById('projects');
@@ -102,42 +102,14 @@
     };
   });
 
-  // Each project row plays its demo while at least 40% of it is on screen; one demo plays at a time.
-  var rows = Array.prototype.slice.call(stage.querySelectorAll('.proj[data-demo]'));
-  var current = null, seen = {};
-  function play(row) {
-    rows.forEach(function (r) { if (r !== row) halt(r); });
-    var d = demos[row.dataset.demo];
-    if (d) d.start();
-    current = row;
-    if (!seen[row.dataset.demo]) { seen[row.dataset.demo] = true; document.dispatchEvent(new CustomEvent('project:view', { detail: { project: row.dataset.demo } })); }
-  }
-  // A row that stops playing keeps its finished frame, never an empty screen
-  function halt(row) { var d = demos[row.dataset.demo]; if (d) d.reset(); if (current === row) current = null; }
-
   stage.classList.add('is-ready');
-  if (Site.reduced) {
-    rows.forEach(function (r) { var d = demos[r.dataset.demo]; if (d) d.reset(); });
-  } else if ('IntersectionObserver' in window) {
-    // When two rows are on screen, the one showing more of itself plays.
-    var ratios = {};
-    var io = new IntersectionObserver(function (entries) {
-      // Share of the screen (or of the row, if shorter) the row fills: a row taller than the screen,
-      // as in phone landscape, still counts as fully on screen when it fills it.
-      entries.forEach(function (e) {
-        var vh = e.rootBounds ? e.rootBounds.height : window.innerHeight;
-        ratios[e.target.id] = e.isIntersecting ? e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, vh)) : 0;
-      });
-      var best = null;
-      rows.forEach(function (r) { if ((ratios[r.id] || 0) >= 0.4 && (!best || ratios[r.id] > ratios[best.id])) best = r; });
-      if (best && best !== current) play(best);
-      else if (!best && current) halt(current);
-    }, { threshold: Array.apply(null, Array(21)).map(function (_, i) { return i / 20; }) });
-    rows.forEach(function (r) { io.observe(r); });
-  }
+  if (Site.reduced) Object.keys(demos).forEach(function (k) { demos[k].reset(); });
   Array.prototype.forEach.call(stage.querySelectorAll('.demo-replay'), function (btn) {
     if (Site.reduced) { btn.hidden = true; return; }
-    btn.addEventListener('click', function () { play(btn.closest('.proj')); });
+    btn.addEventListener('click', function () {
+      var d = demos[btn.closest('.screen').querySelector('.demo').dataset.demo];
+      if (d) d.start();
+    });
   });
 
   // More product work: Previous and Next buttons, and arrow keys when the row has focus
@@ -162,7 +134,7 @@
     rt = setTimeout(function () {
       Object.keys(demos).forEach(function (k) { demos[k].stop(); demos[k].rebuild(); });
       Object.keys(demos).forEach(function (k) { demos[k].reset(); });
-      if (!Site.reduced && current) play(current);
+      if (Site.projects) Site.projects.sync();
     }, 200);
   });
 })();

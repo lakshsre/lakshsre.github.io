@@ -35,7 +35,8 @@ const state = (page) => page.evaluate(() => ({ focus: window.Site.journey.focus,
 
   await run('demos play in phone landscape', async () => {
     const { page, browser } = await open({ width: 844, height: 390 });
-    for (const d of ['learn', 'plate', 'move', 'wander']) {
+    for (const [d, slug] of [['learn', 'learnsphere'], ['plate', 'second-plate'], ['move', 'movemate'], ['wander', 'wanderwise']]) {
+      await page.evaluate((s) => window.Site.projects.select(s), slug);
       await page.$eval(`#proj-${d} .proj-media`, (e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(800);
       const p = await page.$$eval('#projects .demo[data-playing="true"]', (els) => els.map((e) => e.dataset.demo));
       assert(p.length === 1 && p[0] === d, d + ' plays: ' + JSON.stringify(p));

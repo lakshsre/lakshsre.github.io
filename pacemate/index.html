@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaceMate prototype · Lakshmikanth Sreepathy</title>
+<meta name="description" content="An interactive prototype of PaceMate, an app that matches you with a runner near you, at your pace, who is free when you are.">
+<meta name="theme-color" content="#18234D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318234D'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23F5B400'%3ELS%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #18234d; color: #eceef6; font: 15px/1.4 "Familjen Grotesk", system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; overflow: hidden; }
+  .bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; min-height: 52px; }
+  .bar b { font-weight: 700; color: #fff; }
+  .bar a { color: #f5b400; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+  .bar a:hover { text-decoration: underline; }
+  .bar a:focus-visible { outline: 2px solid #f5b400; outline-offset: 2px; border-radius: 4px; }
+  .fit { flex: 1 1 auto; display: grid; place-items: center; overflow: hidden; padding: 0 0 12px; }
+  .frame { position: relative; overflow: hidden; border-radius: 18px; background: #f3f0e8; }
+  .frame.is-phone { border-radius: 36px; background: #0e1320; }
+  .frame iframe { position: absolute; left: 0; top: 0; width: 1180px; height: 900px; border: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <b>PaceMate prototype</b>
+    <a href="../#pacemate">Back to the site</a>
+  </header>
+  <main class="fit">
+    <div class="frame" id="frame">
+      <iframe src="app.html" title="PaceMate interactive prototype"></iframe>
+    </div>
+  </main>
+  <script src="../js/proto-crop.js"></script>
+  <script>
+    /* The prototype is a fixed 1180 by 900 board: the guide on the left, a 390 by 844 phone on the right.
+       Wide windows see the whole board, scaled to fit. Narrow windows see only the phone. */
+    (function () {
+      var frame = document.getElementById('frame'), iframe = frame.querySelector('iframe'), fit = frame.parentNode;
+      var W = 1180, H = 900, PX = 750, PY = 28, PW = 390, PH = 844;
+      function layout() {
+        var aw = fit.clientWidth - 24, ah = fit.clientHeight - 12;
+        var phone = window.innerWidth < 860, s, x = 0, y = 0, w = W, h = H;
+        if (phone) { w = PW; h = PH; x = PX; y = PY; }
+        s = Math.min(aw / w, ah / h, phone ? 1.2 : 1);
+        frame.classList.toggle('is-phone', phone);
+        frame.style.width = Math.floor(w * s) + 'px';
+        frame.style.height = Math.floor(h * s) + 'px';
+        iframe.style.transform = 'translate(' + (-x * s) + 'px,' + (-y * s) + 'px) scale(' + s + ')';
+      }
+      var crop = window.PaceCrop ? window.PaceCrop(iframe, function () { return window.innerWidth < 860; }) : function () {};
+      layout();
+      window.addEventListener('resize', function () { layout(); crop(); });
+    })();
+  </script>
+</body>
+</html>

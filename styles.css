@@ -53,7 +53,7 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 /* On paper, maize is too faint for a focus ring; night panels keep maize. */
 .section :focus-visible { outline-color: var(--link); }
 /* Dark panels inside light sections: project demos, the tools stack, the games card, chess and scenes */
-.section .proj-media :focus-visible, .section .stack :focus-visible, .section .card-games :focus-visible, .section .chess :focus-visible, .section .scene :focus-visible { outline-color: var(--maize); }
+.section .pstage :focus-visible, .section .proj-media :focus-visible, .section .stack :focus-visible, .section .card-games :focus-visible, .section .chess :focus-visible, .section .scene :focus-visible { outline-color: var(--maize); }
 
 /* Icons from the inline sprite */
 svg:not(.logo) use { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -898,18 +898,60 @@ html:not(.js) .js-only { display: none; }
 /* Kolam dot: a filled centre inside the ring */
 .tl-dot::after { content: ""; position: absolute; left: 18px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--maize); pointer-events: none; transition: transform 0.2s var(--ease); }
 
-/* Projects as rows (version 10): preview and text side by side, sides alternating */
-.projects { display: grid; gap: clamp(56px, 8vw, 104px); margin-top: 28px; }
-.proj { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.proj:nth-child(even) .proj-media { order: 2; }
-.proj-media .screen { aspect-ratio: 16 / 11; box-shadow: 0 24px 48px -28px rgba(24, 35, 77, 0.55); }
-.proj-label { color: var(--link); font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; }
-.proj h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 8px; }
-.proj .why { color: var(--ink); font-size: 1.125rem; line-height: 1.5; margin-bottom: 16px; }
-.proj .facts { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
-.proj .facts dt { color: var(--link); }
-.proj .facts dd { color: var(--muted); }
-.proj .tags { margin-top: 2px; }
+/* Projects as one stage (version 12): one project at a time, the cards below swap it in place */
+.pstage { margin-top: 28px; background: var(--night); color: var(--on-night); border-radius: var(--r-panel); padding: clamp(20px, 3vw, 40px); box-shadow: 0 24px 48px -28px rgba(24, 35, 77, 0.55); }
+.pstage .proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(24px, 3.5vw, 48px); align-items: start; }
+.pstage .proj[hidden], .media-panel[hidden] { display: none; }
+html:not(.js) .pstage .proj + .proj { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--night-3); }
+.pstage .proj-label { color: var(--maize); font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; }
+.pstage h3 { color: #fff; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px; }
+.pstage .why { color: var(--on-night); font-size: 1.125rem; line-height: 1.5; margin-bottom: 14px; }
+.proj-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.proj-chips span { font-size: 0.8125rem; font-weight: 600; color: var(--on-night); background: var(--night-2); border: 1px solid var(--night-3); border-radius: 999px; padding: 3px 10px; }
+.pstage .facts { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 20px; }
+.pstage .tags span { color: var(--on-night-muted); border-color: var(--night-3); }
+@keyframes proj-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .pstage .proj.is-entering { animation: proj-in 0.4s var(--ease) both; } }
+
+/* Media: tabs over a panel */
+.media-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.media-tabs [role="tab"] { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--night-3); background: transparent; color: var(--on-night); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.media-tabs [role="tab"][aria-selected="true"] { background: var(--maize); border-color: var(--maize); color: var(--night); }
+.media-tabs [role="tab"]:not([aria-selected="true"]):hover { border-color: var(--maize); color: var(--maize); }
+html:not(.js) .media-tabs { display: none; }
+.pstage .screen { aspect-ratio: 16 / 11; }
+
+/* Prototype: the PaceMate phone, live on desktop, a still on phones */
+.proto { display: grid; justify-items: center; gap: 12px; }
+.proto-live { --s: 0.72; position: relative; width: calc(390px * var(--s)); height: calc(844px * var(--s)); border: 8px solid #0b1022; border-radius: 40px; overflow: hidden; background: #0e1320; box-sizing: content-box; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8); }
+.proto-live iframe { position: absolute; left: 0; top: 0; width: 1180px; height: 900px; border: 0; transform-origin: 0 0; transform: translate(calc(-750px * var(--s)), calc(-28px * var(--s))) scale(var(--s)); }
+.proto-still { display: block; width: 100%; height: 100%; object-fit: cover; }
+.proto.is-live .proto-still { visibility: hidden; }
+.proto-hint { margin: 0; color: var(--on-night-muted); font-size: 0.875rem; text-align: center; }
+.proto-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--maize); color: var(--maize) !important; font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
+.proto-open:hover { background: var(--maize); color: var(--night) !important; }
+
+/* Slides: one at a time */
+.slide-frame { border-radius: 10px; overflow: hidden; background: #fff; aspect-ratio: 16 / 9; }
+.slide-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.slide-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+.slide-bar button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--night-3); background: var(--night-2); color: var(--on-night); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.slide-bar button:hover:not(:disabled) { border-color: var(--maize); color: var(--maize); }
+.slide-bar button:disabled { opacity: 0.4; cursor: default; }
+.slide-count { min-width: 8.5em; text-align: center; color: var(--on-night-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+
+/* The project cards */
+.ppick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; scroll-margin-top: 16px; }
+html:not(.js) .ppick { display: none; }
+.ppick button { display: grid; align-content: start; gap: 4px; min-height: 88px; padding: 14px 16px; text-align: left; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.ppick button:hover { border-color: var(--ink); }
+.ppick button[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: #fff; cursor: default; }
+.ppick-label { color: var(--link); font-size: 0.8125rem; font-weight: 600; }
+.ppick button[aria-pressed="true"] .ppick-label { color: var(--maize); }
+.ppick-name { font-family: var(--display); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; letter-spacing: -0.01em; }
+.pstage { scroll-margin-top: 16px; overflow-anchor: none; } /* a tab that changes the height of the media must not make the page jump */
+html:not(.js) .proto-hint { display: none; }
+
 .sub-head { font-size: 1.375rem; letter-spacing: -0.015em; margin: clamp(64px, 9vw, 112px) 0 16px; }
 
 /* Built myself */
@@ -942,13 +984,21 @@ html:not(.js) .js-only { display: none; }
 .mw-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
 
 @media (max-width: 880px) {
-  .proj { grid-template-columns: minmax(0, 1fr); }
-  .proj:nth-child(even) .proj-media { order: 0; }
+  .pstage .proj { grid-template-columns: minmax(0, 1fr); }
+  .pstage .proj-media { order: -1; }
+  .projects { display: flex; flex-direction: column; }
+  .projects .ppick { order: -1; margin: 20px 0 0; }
+  .proto-live { width: min(260px, 66vw); height: auto; aspect-ratio: 390 / 844; }
+  .proto-live iframe { display: none; }
+  .proto-hint { display: none; }
+  .proto.is-live .proto-still { visibility: visible; }
+  .ppick { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; scrollbar-width: thin; }
+  .ppick button { flex: 0 0 auto; min-width: 150px; min-height: 72px; scroll-snap-align: start; }
   .built { grid-template-columns: minmax(0, 1fr); }
   .card-games .arcade { grid-template-columns: minmax(0, 1fr); }
   .mw-nav { display: none; }
 }
 @media (max-width: 560px) {
-  .proj-media .screen { aspect-ratio: 1 / 1; }
+  .pstage .screen { aspect-ratio: 1 / 1; }
 }
 .card-games .cab-line { color: var(--on-night-muted); }

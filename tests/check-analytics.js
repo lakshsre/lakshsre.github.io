@@ -25,7 +25,8 @@ run('analytics: with an ID, visits and clicks become events (network blocked)', 
     const events = () => page.evaluate(() => (window.dataLayer || []).filter((a) => a[0] === 'event').map((a) => a[1]));
     await page.waitForTimeout(100);
     await page.$eval('#journey', (e) => e.scrollIntoView()); await page.waitForTimeout(500); await page.click('.timeline-stop[data-go="5"]'); await page.waitForTimeout(1500);
-    await page.evaluate(() => document.querySelector('#proj-plate').scrollIntoView({ block: 'center' })); await page.waitForTimeout(800);
+    await scrollToEl(page, '#projects .ppick', 0.5); await page.waitForTimeout(400);
+    await page.click('#projects .ppick button[aria-controls="proj-plate"]'); await page.waitForTimeout(900);
     await page.evaluate(() => document.querySelectorAll('a.deck, a[download]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault())));
     await page.click('#proj-plate a.deck');
     await scrollToEl(page, '.hero', 0); await page.click('.hero a[download]');
