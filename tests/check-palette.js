@@ -69,7 +69,7 @@ run('type: Bricolage headings, Familjen text, no code font for labels', async ()
   const ff = (sel) => page.$eval(sel, (e) => getComputedStyle(e).fontFamily);
   for (const sel of ['.hero-name', '#projects h2', '.step[data-step="5"] h3', '.proj h3', '#life h2', '.contact h2']) assert(/^"?Bricolage Grotesque/.test(await ff(sel)), sel + ' heading font: ' + (await ff(sel)));
   assert(/^"?Familjen Grotesk/.test(await ff('body')), 'body font');
-  for (const sel of ['.col-h', '.demo-label', '.seeking-label', '.timeline-stop', '.scene-chips span']) {
+  for (const sel of ['.dm-h', '.demo-steps li', '.seeking-label', '.timeline-stop', '.scene-chips span']) {
     const f = await ff(sel);
     assert(!/mono/i.test(f), sel + ' is not monospace: ' + f);
   }

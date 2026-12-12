@@ -19,7 +19,8 @@ async function gamesTab(page) {
 run('games: the Games card offers three playable games with their code', async () => {
   const { page, browser, errors } = await open({ width: 1440, height: 900 });
   try {
-    assert((await page.textContent('#card-games h4')).trim() === 'Games', 'card is called Games');
+    assert((await page.textContent('#card-games h3')).trim() === 'Building apps and games', 'panel title');
+    assert(await page.$eval('#card-games', (c) => !!c.closest('#life')), 'games live under Beyond work');
     await gamesTab(page);
     const cabs = await page.$$eval('#card-games .cab', (cs) => cs.map((c) => ({ name: c.querySelector('.cab-name').textContent.trim(), href: c.querySelector('.cab-play').getAttribute('href') })));
     assert(JSON.stringify(cabs.map((c) => c.href)) === JSON.stringify(GAMES.map((g) => 'https://lakshsre.github.io/' + g + '/')), 'Play links: ' + JSON.stringify(cabs));

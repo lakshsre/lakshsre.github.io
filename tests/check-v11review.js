@@ -55,7 +55,10 @@ const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.
 
   await run('demo colours in stage.js match the stylesheet', async () => {
     const js = fs.readFileSync(path.join(ROOT, 'js/stage.js'), 'utf8'), css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
-    const n3 = (js.match(/NIGHT3 = '(#[0-9A-Fa-f]{6})'/) || [])[1], t3 = (css.match(/--night-3:\s*(#[0-9a-fA-F]{6})/) || [])[1];
-    assert(n3 && t3 && n3.toLowerCase() === t3.toLowerCase(), `NIGHT3 ${n3} vs --night-3 ${t3}`);
+    // Every colour the demos animate is a palette token, apart from the wrong-answer reds.
+    const tokens = new Set((css.split(':root')[1] || '').split('}')[0].match(/#[0-9a-fA-F]{6}/g).map((c) => c.toLowerCase()));
+    const used = [...new Set((js.match(/#[0-9A-Fa-f]{6}/g) || []).map((c) => c.toLowerCase()))];
+    const off = used.filter((c) => !tokens.has(c) && !['#7a2e3b', '#d9707f'].includes(c));
+    assert(used.length > 3 && off.length === 0, 'colours outside the palette: ' + off);
   });
 })();

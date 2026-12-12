@@ -34,7 +34,7 @@
     var demos = Site.demos || {};
     Object.keys(demos).forEach(function (k) {
       var d = demos[k];
-      var go = !Site.reduced && onScreen && panel && panel.dataset.kind === 'demo' && panel.contains(d.el);
+      var go = !(Site.reduced || Site.motionOff) && onScreen && panel && panel.dataset.kind === 'demo' && panel.contains(d.el);
       if (go) { if (d.el.dataset.playing !== 'true') d.start(); }
       else if (d.el.dataset.playing === 'true') d.reset();
     });
@@ -51,7 +51,7 @@
     var had = current;
     arts.forEach(function (x) { x.hidden = x !== a; x.classList.remove('is-entering'); });
     current = a;
-    if (had && animate && !Site.reduced) { void a.offsetWidth; a.classList.add('is-entering'); }
+    if (had && animate && !(Site.reduced || Site.motionOff)) { void a.offsetWidth; a.classList.add('is-entering'); }
     cards.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('aria-controls') === a.id)); });
     if (had) remeasure();
     sync();
@@ -62,7 +62,7 @@
   // Done at once, before any scroll starts: a refresh during a smooth scroll would cancel it.
   function remeasure() { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }
 
-  function behavior() { return Site.reduced ? 'auto' : 'smooth'; }
+  function behavior() { return Site.reduced || Site.motionOff ? 'auto' : 'smooth'; }
 
   // After a tap, keep the cards and the stage in view: on phones the cards sit above the stage.
   // On phones the cards sit above the stage, so links and taps land on the cards.

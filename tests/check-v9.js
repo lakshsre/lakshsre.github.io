@@ -55,7 +55,7 @@ const TABS = ['LearnSphere', 'The Second Plate', 'MoveMate', 'WanderWise', 'Coff
   await run('copy: chess medal, US spelling', async () => {
     const { page, browser } = await open();
     const t = await page.evaluate(() => document.body.innerText);
-    assert(/Two-time national chess medalist/.test(t), 'chess line');
+    assert(/Two-time national medalist, at the Under-14 and Under-16 championships/.test(t), 'chess line');
     assert(!/favourite|colour|centre\b/i.test(t), 'British spelling');
     await browser.close();
   });

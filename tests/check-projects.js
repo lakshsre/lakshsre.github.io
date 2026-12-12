@@ -4,18 +4,20 @@ const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { open, assert, scrollToEl, run, ROOT } = require('./harness');
 
-const ORDER = ['PaceMate', 'LearnSphere', 'The Second Plate', 'MoveMate', 'WanderWise'];
-const SLUGS = ['pacemate', 'learnsphere', 'second-plate', 'movemate', 'wanderwise'];
+const ORDER = ['PaceMate', 'LearnSphere', 'The Second Plate', 'MoveMate', 'WanderWise', 'Coffee-chat tracker', 'This website'];
+const SLUGS = ['pacemate', 'learnsphere', 'second-plate', 'movemate', 'wanderwise', 'coffee-chat-tracker', 'this-website'];
 const shown = (page) => page.$$eval('#projects .pstage .proj', (as) => as.filter((a) => a.offsetParent !== null).map((a) => a.querySelector('h3').textContent.trim()));
 const tabs = (page) => page.$$eval('#projects .pstage .proj:not([hidden]) [role="tab"]', (ts) => ts.map((t) => t.textContent.trim() + (t.getAttribute('aria-selected') === 'true' ? '*' : '')));
 const playing = (page) => page.$$eval('#projects .demo[data-playing="true"]', (els) => els.map((e) => e.dataset.demo));
 
-run('projects: PaceMate is on the stage first, five cards in order', async () => {
+run('projects: PaceMate is on the stage first, seven cards in two groups', async () => {
   const { page, browser, errors } = await open({ width: 1440, height: 900 });
   assert(JSON.stringify(await shown(page)) === '["PaceMate"]', 'only PaceMate shown: ' + (await shown(page)));
   const cards = await page.$$eval('#projects .ppick button', (bs) => bs.map((b) => ({ name: b.querySelector('.ppick-name').textContent.trim(), pressed: b.getAttribute('aria-pressed') })));
   assert(JSON.stringify(cards.map((c) => c.name)) === JSON.stringify(ORDER), 'cards: ' + cards.map((c) => c.name));
-  assert(cards.map((c) => c.pressed).join() === 'true,false,false,false,false', 'PaceMate pressed');
+  assert(cards.map((c) => c.pressed).join() === 'true,false,false,false,false,false,false', 'PaceMate pressed');
+  const groups = await page.$$eval('#projects .ppick [role="group"]', (gs) => gs.map((g) => (g.getAttribute('aria-label') || document.getElementById(g.getAttribute('aria-labelledby')).textContent) + ':' + g.querySelectorAll('button').length));
+  assert(JSON.stringify(groups) === '["Product work:5","Built myself:2"]', 'groups: ' + groups);
   const stage = await page.$eval('#projects .pstage', (s) => s.getBoundingClientRect().bottom);
   const pick = await page.$eval('#projects .ppick', (s) => s.getBoundingClientRect().top);
   assert(pick > stage, 'cards sit below the stage on desktop');
@@ -30,11 +32,11 @@ run('projects: clicking a card swaps the stage in place and sets the link', asyn
   const { page, browser, errors } = await open({ width: 1440, height: 900 });
   const url0 = page.url().split('#')[0];
   await scrollToEl(page, '#projects .ppick', 0.6); await page.waitForTimeout(400);
-  await page.click('#projects .ppick button:nth-child(2)'); await page.waitForTimeout(700);
+  await page.click('#projects .ppick button[aria-controls="proj-learn"]'); await page.waitForTimeout(700);
   assert(JSON.stringify(await shown(page)) === '["LearnSphere"]', 'LearnSphere shown: ' + (await shown(page)));
   assert(page.url() === url0 + '#learnsphere', 'hash: ' + page.url());
   assert(page.url().split('#')[0] === url0, 'same page');
-  assert(await page.$eval('#projects .ppick button:nth-child(2)', (b) => b.getAttribute('aria-pressed')) === 'true', 'pressed moves');
+  assert(await page.$eval('#projects .ppick button[aria-controls="proj-learn"]', (b) => b.getAttribute('aria-pressed')) === 'true', 'pressed moves');
   assert(JSON.stringify(await tabs(page)) === '["Demo*","Slides"]', 'LearnSphere tabs: ' + (await tabs(page)));
   const top = await page.$eval('#projects .pstage', (s) => s.getBoundingClientRect().top);
   assert(top >= -1 && top < 450, 'stage brought into view, top ' + top);
@@ -118,7 +120,7 @@ run('projects: only the shown project plays its demo, and only on the Demo tab',
   const { page, browser } = await open({ width: 1440, height: 900 });
   await scrollToEl(page, '#projects .pstage', 0.1); await page.waitForTimeout(600);
   assert((await playing(page)).length === 0, 'PaceMate has no demo');
-  await page.click('#projects .ppick button:nth-child(3)'); await page.waitForTimeout(800);
+  await page.click('#projects .ppick button[aria-controls="proj-plate"]'); await page.waitForTimeout(800);
   assert(JSON.stringify(await playing(page)) === '["plate"]', 'Second Plate plays: ' + (await playing(page)));
   await page.click('#proj-plate [role="tab"]:nth-child(2)'); await page.waitForTimeout(300);
   assert((await playing(page)).length === 0, 'stops on Slides');
@@ -141,7 +143,7 @@ run('projects: phones get cards above the stage, a still with an open button, no
   const sizes = await page.$$eval('#projects .ppick button, #projects [role="tab"], #projects .slide-prev, #projects .slide-next', (bs) => bs.filter((b) => b.offsetParent).map((b) => Math.min(b.offsetWidth, b.offsetHeight)));
   assert(sizes.every((s) => s >= 44), '44px targets: ' + sizes);
   await page.evaluate(() => window.scrollTo(0, document.querySelector('#projects .ppick').getBoundingClientRect().top + scrollY + 900));
-  await page.$eval('#projects .ppick button:nth-child(4)', (b) => b.click()); await page.waitForTimeout(900);
+  await page.$eval('#projects .ppick button[aria-controls="proj-move"]', (b) => b.click()); await page.waitForTimeout(900);
   assert(JSON.stringify(await shown(page)) === '["MoveMate"]', 'MoveMate shown');
   const t = await page.$eval('#projects .ppick', (s) => s.getBoundingClientRect().top);
   assert(t >= -1 && t < 200, 'tap brings the cards and stage back into view, top ' + t);
@@ -151,27 +153,38 @@ run('projects: phones get cards above the stage, a still with an open button, no
 run('projects: without JavaScript every project is listed', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 }, { javaScriptEnabled: false });
   const n = await page.$$eval('#projects .pstage .proj', (as) => as.filter((a) => a.offsetParent !== null).length);
-  assert(n === 5, 'five projects visible: ' + n);
+  assert(n === 7, 'seven projects visible: ' + n);
   assert(await page.$eval('#projects .ppick', (p) => getComputedStyle(p).display === 'none'), 'cards hidden');
 });
 
 run('projects: reduced motion shows finished frames, nothing plays', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 }, { reducedMotion: 'reduce', hash: '#movemate', settle: 900 });
   assert((await playing(page)).length === 0, 'nothing plays under reduced motion');
-  assert(await page.$eval('#proj-move .move-streak', (e) => getComputedStyle(e).opacity === '1'), 'final frame shown');
+  assert(await page.$eval('#proj-move .dm-week .dm-pill', (e) => getComputedStyle(e).opacity === '1' && /Week 5/.test(e.textContent)), 'final frame shown');
 });
 
-run('projects: built myself and more product work stay', async () => {
-  const { page, browser } = await open({ width: 1440, height: 900 });
-  const cards = await page.$$eval('#projects .built > .card > h4', (h) => h.map((e) => e.textContent.trim()));
-  assert(JSON.stringify(cards) === JSON.stringify(['Coffee-chat tracker', 'This website', 'Games']), 'built cards: ' + cards);
+run('projects: more product work comes straight after the stage; no separate Built myself list', async () => {
+  const { page } = await open({ width: 1440, height: 900 });
+  assert(!(await page.$('#projects .built')), 'no Built myself list');
+  const next = await page.$eval('#projects .projects', (p) => { let n = p.nextElementSibling; return n && n.className; });
+  assert(/more-work/.test(next), 'more product work follows: ' + next);
   assert((await page.$$('.more-work li')).length === 6, 'six more decks');
+  assert(!(await page.$('#projects .cab')), 'games are no longer in Projects');
+});
+
+run('projects: the tracker and the website use the same format', async () => {
+  const { page } = await open({ width: 1440, height: 900 }, { hash: '#this-website', settle: 900 });
+  for (const id of ['proj-chats', 'proj-site']) {
+    const r = await page.$eval('#' + id, (a) => ({ label: !!a.querySelector('.proj-label'), why: (a.querySelector('.why') || {}).textContent || '', facts: [...a.querySelectorAll('.facts dt')].map((d) => d.textContent), tabs: [...a.querySelectorAll('[role="tab"]')].map((t) => t.textContent), tags: a.querySelectorAll('.tags span').length }));
+    assert(r.label && r.why.length > 20 && r.facts.join() === 'Problem,What I did,Result' && r.tabs.join() === 'Demo' && r.tags >= 2, id + ' ' + JSON.stringify(r));
+  }
+  assert(await page.$eval('#proj-site a.deck', (a) => a.getAttribute('href') === 'https://github.com/lakshsre/lakshsre.github.io' && /code/i.test(a.textContent)), 'website links to its code');
 });
 
 run('projects: after a swap changes the height, the cards and later sections still appear', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   await scrollToEl(page, '#projects .pstage', 0.02); await page.waitForTimeout(1200);
-  await page.click('#projects .ppick button:nth-child(3)'); await page.waitForTimeout(1200);
+  await page.click('#projects .ppick button[aria-controls="proj-plate"]'); await page.waitForTimeout(1200);
   await scrollToEl(page, '#projects .pstage', 0.02); await page.waitForTimeout(1500);
   assert(await page.$eval('#projects .ppick', (p) => getComputedStyle(p).opacity === '1'), 'cards visible: ' + (await page.$eval('#projects .ppick', (p) => getComputedStyle(p).opacity)));
   await scrollToEl(page, '#projects .more-work', 0.4); await page.waitForTimeout(1500);
@@ -183,7 +196,8 @@ run('projects: slides and the prototype are not fetched until shown', async () =
   const { page, browser } = await open({ width: 1440, height: 900 }, { beforeGoto: async (p) => p.on('request', (r) => got.push(r.url())) });
   await page.waitForTimeout(600);
   assert(!got.some((u) => /images\/slides\/|pacemate\/app\.html/.test(u)), 'fetched on load: ' + got.filter((u) => /slides|app\.html/.test(u)).join(', '));
-  await scrollToEl(page, '#projects .pstage', 0.05); await page.waitForTimeout(800);
+  await scrollToEl(page, '#projects .pstage', 0.05);
+  for (let i = 0; i < 20 && !got.some((u) => /pacemate\/app\.html/.test(u)); i++) await page.waitForTimeout(200);
   assert(got.some((u) => /pacemate\/app\.html/.test(u)), 'prototype fetched once shown');
   assert(!got.some((u) => /images\/slides\/(learnsphere|the-second-plate|movemate|wanderwise)\//.test(u)), 'other decks untouched');
 });
@@ -232,6 +246,7 @@ run('review: keyboard focus never lands on the hidden part of the prototype', as
     const n = await hiddenReachable(f);
     assert(n === 0, 'focusable controls outside the phone: ' + n);
     assert(await f.evaluate(() => { const s = document.querySelector('input[type="range"]'); return !!s && !s.closest('[inert]'); }), 'the phone itself stays usable');
+    assert(await f.evaluate(() => !!document.getElementById('pace-focus')), 'the prototype gets a visible focus ring');
     const { page: p2 } = await open({ width: 390, height: 844 });
     await p2.goto(base + 'pacemate/'); await p2.waitForTimeout(3500);
     const f2 = p2.frames().find((x) => /app\.html/.test(x.url()));
@@ -244,7 +259,7 @@ run('review: keyboard focus never lands on the hidden part of the prototype', as
 
 run('review: choosing a project by keyboard moves focus to its name', async () => {
   const { page } = await open({ width: 1280, height: 600 });
-  await page.focus('#projects .ppick button:nth-child(5)'); await page.keyboard.press('Enter'); await page.waitForTimeout(900);
+  await page.focus('#projects .ppick button[aria-controls="proj-wander"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(900);
   const a = await page.evaluate(() => ({ tag: document.activeElement.tagName, text: document.activeElement.textContent.trim(), top: document.activeElement.getBoundingClientRect().top }));
   assert(a.tag === 'H3' && a.text === 'WanderWise' && a.top >= 0 && a.top < 600, 'focus: ' + JSON.stringify(a));
 });

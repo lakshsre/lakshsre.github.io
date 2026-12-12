@@ -121,3 +121,8 @@ Built with GSAP and ScrollTrigger plus d3-geo for the globe, bundled in `js/vend
 - **Sections:** each block fades up once as it enters the screen.
 With reduced motion turned on, every change happens instantly, demos and scenes show a still final frame, and nothing loops. Without
 JavaScript, the page shows all content and a static map.
+
+## Version 13 additions
+- Demos: `.demo` inside `.screen` (container units), three beats in `.demo-steps`, `.tap` ring, `.demo-pause`. Builders in js/stage.js return `{ tl, beats }`.
+- Motion: `Site.motionOff` (localStorage `motion-off`) adds `html.motion-off`; scripts listen for `motion:change`.
+- Accessibility guide: `<dialog id="help">`, opened by `.help-open` in the header.

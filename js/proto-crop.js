@@ -10,7 +10,16 @@
     }
     return null;
   }
+  // The prototype draws no focus ring of its own, so keyboard users get the site's gold one.
+  function ring(doc) {
+    if (!doc.head || doc.getElementById('pace-focus')) return;
+    var st = doc.createElement('style');
+    st.id = 'pace-focus';
+    st.textContent = ':focus-visible { outline: 3px solid #F5B400 !important; outline-offset: 2px !important; }';
+    doc.head.appendChild(st);
+  }
   function apply(doc, on) {
+    ring(doc);
     var phone = phoneOf(doc);
     if (!phone) return false;
     for (var el = phone; el && el.parentElement && el !== doc.body; el = el.parentElement) {

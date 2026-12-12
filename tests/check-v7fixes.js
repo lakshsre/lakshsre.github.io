@@ -43,14 +43,14 @@ run('v7 fixes: journey visit is counted, chess note always present, copy consist
 run('v7 fixes: diver faces where he swims, rackets stand on the floor', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
-    await scrollToEl(page, '[data-scene="outdoors"]', 0.3); await page.waitForTimeout(600);
+    await scrollToEl(page, '.scene-travel', 0.3); await page.click('.scene-travel .tv-next'); await page.waitForTimeout(800);
     const facing = await page.evaluate(async () => {
-      const g = document.querySelector('.sc-swimmer'), a = g.getAnimations().find((x) => x.animationName === 'sc-swim');
+      const g = document.querySelector('.tv-slide.is-on .sc-swimmer'), a = g.getAnimations().find((x) => x.animationName === 'sc-swim');
       const out = [];
       for (const f of [0.25, 0.75]) {
         a.pause(); a.currentTime = a.effect.getComputedTiming().duration * f;
         await new Promise((r) => requestAnimationFrame(r));
-        const head = document.querySelector('.sc-diver-body circle').getBoundingClientRect(), body = document.querySelector('.sc-diver-body ellipse').getBoundingClientRect();
+        const head = g.querySelector('.sc-diver-body circle').getBoundingClientRect(), body = g.querySelector('.sc-diver-body ellipse').getBoundingClientRect();
         const x1 = g.getBoundingClientRect().x;
         a.currentTime = a.effect.getComputedTiming().duration * (f + 0.02); await new Promise((r) => requestAnimationFrame(r));
         const x2 = g.getBoundingClientRect().x;

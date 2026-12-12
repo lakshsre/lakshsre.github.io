@@ -62,7 +62,7 @@ run('quality: every section reads without JavaScript', async () => {
     });
     assert(t.journey.includes('Michigan Ross') || t.journey.includes('Ross'), 'journey text');
     assert(t.about.includes('engineer turned MBA candidate') && t.journey.includes('Institute of Product Leadership'), 'hero and journey text');
-    for (const n of ['Coffee-chat tracker', 'LearnSphere', 'This website', 'Games']) assert(t.projects.includes(n), 'project ' + n);
+    for (const n of ['Coffee-chat tracker', 'LearnSphere', 'This website', 'PaceMate']) assert(t.projects.includes(n), 'project ' + n);
     assert(t.tools.includes('Oracle Database') && t.tools.includes('NVDA'), 'tools text');
     assert(t.life.includes('Hampta Pass') && t.life.includes('Under-16'), 'life text');
     assert(t.contact.length > 20, 'contact text');

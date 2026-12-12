@@ -2,7 +2,7 @@
    The journey map is an SVG whose viewBox acts as a camera. Each step of the story
    moves the camera, draws the next route segment and lights up the next place. */
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !!(window.Site && window.Site.motionOff);
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
@@ -34,8 +34,9 @@
     var target = id ? document.getElementById(id) : document.body;
     if (!target) return;
     e.preventDefault();
-    if (id) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    var still = reduced || !!(window.Site && window.Site.motionOff);
+    if (id) target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
     if (history.pushState) history.pushState(null, '', id ? '#' + id : location.pathname + location.search);
     // Move keyboard focus with the view, as a plain anchor jump would.
     if (id) {
