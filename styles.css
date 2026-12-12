@@ -1300,13 +1300,10 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 /* ---------- Version 15 ---------- */
-/* Section intros: on wide screens the intro sits beside the heading and uses the whole row. */
+/* Section intros: below the heading, running the full width of the section. */
 .section-head p { font-size: 1rem; line-height: 1.6; }
-@media (min-width: 960px) {
-  .section-wide .section-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 72px); align-items: end; }
-  .section-wide .section-head h2 { margin-bottom: 0; }
-  .section-wide .section-head p { max-width: none; font-size: 1.0625rem; text-wrap: pretty; }
-}
+.section-wide .section-head p { max-width: none; text-wrap: pretty; }
+@media (min-width: 960px) { .section-wide .section-head p { font-size: 1.0625rem; } }
 
 /* More product work: the cover dims and an eye says "View deck" on hover and keyboard focus. */
 .more-work a { position: relative; } /* keeps each card's hidden text inside the scroller */

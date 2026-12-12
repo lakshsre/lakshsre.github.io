@@ -4,18 +4,17 @@ const { open, assert, scrollToEl, run } = require('./harness');
 
 const box = (page, s) => page.$eval(s, (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width }; });
 
-run('v15: section intros sit beside the heading on wide screens and use the row', async () => {
+run('v15: section intros sit below the heading and run the full width on wide screens', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
     for (const id of ['projects', 'tools', 'life']) {
       const head = await box(page, `#${id} .section-head`), h = await box(page, `#${id} .section-head h2`), p = await box(page, `#${id} .section-head p`);
-      assert(p.l > h.r, `${id}: intro to the right of the heading (${p.l} vs ${h.r})`);
-      assert(p.r >= head.r - 4, `${id}: intro reaches the right edge (${p.r} vs ${head.r})`);
+      assert(p.t >= h.b - 1, `${id}: intro below the heading`);
+      assert(Math.abs(p.l - h.l) < 2, `${id}: intro lines up with the heading`);
+      assert(p.w >= head.w - 4, `${id}: intro runs the full width (${p.w} of ${head.w})`);
       const fs = await page.$eval(`#${id} .section-head p`, (e) => parseFloat(getComputedStyle(e).fontSize));
       assert(fs >= 16, `${id}: intro at least 16px (${fs})`);
     }
-    const lines = await page.$eval('#life .section-head p', (e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
-    assert(lines <= 2, 'Beyond work intro in two lines or fewer: ' + lines);
   } finally { await browser.close(); }
 });
 
