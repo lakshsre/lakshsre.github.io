@@ -1,6 +1,6 @@
 const { open, assert, scrollToEl, run } = require('./harness');
 
-const GAMES = ['minesweeper', 'space-shooter', 'snake'];
+const GAMES = ['space-shooter', 'snake']; // hosted in their own repositories; The Herbalist's Errand lives in this site at herbalist/
 // The Games card points at the live games; in tests those addresses are served from the local copies.
 const path = require('path'), fs = require('fs');
 async function local(page) {
@@ -23,7 +23,7 @@ run('games: the Games card offers three playable games with their code', async (
     assert(await page.$eval('#card-games', (c) => !!c.closest('#life')), 'games live under Beyond work');
     await gamesTab(page);
     const cabs = await page.$$eval('#card-games .cab', (cs) => cs.map((c) => ({ name: c.querySelector('.cab-name').textContent.trim(), href: c.querySelector('.cab-play').getAttribute('href') })));
-    assert(JSON.stringify(cabs.map((c) => c.href)) === JSON.stringify(GAMES.map((g) => 'https://lakshsre.github.io/' + g + '/')), 'Play links: ' + JSON.stringify(cabs));
+    assert(JSON.stringify(cabs.map((c) => c.href)) === JSON.stringify(['herbalist/'].concat(GAMES.map((g) => 'https://lakshsre.github.io/' + g + '/'))), 'Play links: ' + JSON.stringify(cabs));
     const repos = await page.$$eval('#card-games .repo-links a', (as) => as.map((a) => a.href));
     assert(GAMES.every((g) => repos.includes('https://github.com/lakshsre/' + g)), 'links to each repository: ' + repos.join(' '));
     assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));

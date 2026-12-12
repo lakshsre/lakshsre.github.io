@@ -12,8 +12,6 @@
       function () { visible[scene.dataset.scene] = false; scene.classList.remove('is-playing'); if (travel) tick(); });
   });
   // The game art loops while its panel is on screen, like the scenes above it.
-  var games = document.getElementById('card-games');
-  if (games) Site.whenVisible(games, function () { games.classList.add('is-playing'); }, function () { games.classList.remove('is-playing'); });
   document.addEventListener('motion:change', function () {
     Array.prototype.forEach.call(document.querySelectorAll('.scene'), function (s) { s.classList.toggle('is-playing', !still() && !!visible[s.dataset.scene]); });
     userPlay = false;

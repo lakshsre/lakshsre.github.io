@@ -48,7 +48,7 @@ const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.
   await run('game thumbnails keep the games\' own colours', async () => {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     const art = (cls) => html.split(`class="cab ${cls}"`)[1].split('</svg>')[0];
-    assert(/#0b1b2e/i.test(art('cab-mines')) && /#24496f/i.test(art('cab-mines')), 'Minesweeper thumbnail in its game colours');
+    assert(/#86ad5c/i.test(art('cab-herb')) && /#3f7f86/i.test(art('cab-herb')), 'Herbalist thumbnail in its game colours');
     assert(/#5ab8ff/i.test(art('cab-shooter')), 'Space shooter thumbnail in its game colours');
     assert(/#1d2735/i.test(art('cab-snake')), 'Snake thumbnail in its game colours');
   });

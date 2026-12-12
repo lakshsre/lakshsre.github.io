@@ -44,19 +44,6 @@ run('v14: a sharper Beyond work line', async () => {
   assert(t !== 'Chess, travel, a badminton court, two collections and the games I build for fun. Start with the puzzle.' && /mate in one/.test(t), t);
 });
 
-run('v14: game art moves while on screen, like the other panels, and stops when asked', async () => {
-  const run1 = async (opts) => { const o = await open({ width: 1440, height: 900 }, opts || {}); return o.page; };
-  const states = (p) => p.evaluate(() => document.getAnimations().filter((a) => a.animationName && a.effect.target.closest && a.effect.target.closest('#card-games .cab-art')).map((a) => a.playState));
-  let page = await run1();
-  assert((await states(page)).every((s) => s !== 'running'), 'still off screen');
-  await scrollToEl(page, '#card-games', 0.3); await page.mouse.move(5, 5); await page.waitForTimeout(1200);
-  const on = await states(page);
-  assert(on.length >= 4 && on.every((s) => s === 'running'), 'all running on screen, no hover needed: ' + on);
-  page = await run1({ reducedMotion: 'reduce' });
-  await scrollToEl(page, '#card-games', 0.3); await page.waitForTimeout(800);
-  assert((await states(page)).every((s) => s !== 'running'), 'still under reduced motion');
-});
-
 run('v14: one set of seven project cards, all the same size, no group headings', async () => {
   for (const w of [1440, 1100, 960]) {
     const { page, browser } = await open({ width: w, height: 900 });

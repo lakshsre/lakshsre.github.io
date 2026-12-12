@@ -2,17 +2,46 @@ const { open, assert, scrollToEl, run } = require('./harness');
 
 const GTM = /googletagmanager\.com|google-analytics\.com/;
 
-run('analytics: nothing loads without a Measurement ID', async () => {
+run('analytics: the live Measurement ID is set, and a local copy sends nothing', async () => {
   const { page, browser, errors } = await open({ width: 1440, height: 900 }, {
     beforeGoto: async (p) => { p.__ga = []; p.on('request', (r) => { if (GTM.test(r.url())) p.__ga.push(r.url()); }); },
   });
   try {
     await page.waitForTimeout(800);
-    assert(await page.$eval('meta[name="ga-id"]', (m) => m.content === ''), 'ga-id meta present and empty');
-    assert(page.__ga.length === 0, 'no Google Analytics requests: ' + page.__ga.join(', '));
-    assert(await page.evaluate(() => typeof window.gtag === 'undefined'), 'gtag not defined');
+    assert(await page.$eval('meta[name="ga-id"]', (m) => m.content === 'G-HQFF3CF6RK'), 'ga-id meta holds the Measurement ID');
+    assert(page.__ga.length === 0, 'no Google requests from a file:// copy: ' + page.__ga.join(', '));
+    assert(await page.evaluate(() => typeof window.gtag === 'undefined'), 'gtag not defined on a local copy');
     assert(await page.evaluate(() => !!(window.Site && window.Site.analytics && window.Site.analytics.init)), 'analytics hook available');
     assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));
+  } finally { await browser.close(); }
+});
+
+run('analytics: a GTM Google tag loads gtm.js and still records the custom events', async () => {
+  const { page, browser, errors } = await open({ width: 1440, height: 900 }, {
+    beforeGoto: async (p) => { p.__ga = []; await p.route(GTM, (r) => { p.__ga.push(r.request().url()); r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); }); },
+  });
+  try {
+    assert(await page.evaluate(() => window.Site.analytics.init('GTM-TEST123')) === true, 'init accepts a GTM ID');
+    await page.waitForTimeout(300);
+    assert(page.__ga.some((u) => /googletagmanager\.com\/gtm\.js\?id=GTM-TEST123/.test(u)), 'gtm.js requested: ' + page.__ga.join(', '));
+    const dl = await page.evaluate(() => (window.dataLayer || []).map((a) => a[0]));
+    assert(dl.includes('js'), 'gtag js command pushed');
+    assert(!dl.includes('config'), 'no config command: the container holds the GA4 settings');
+    await page.evaluate(() => document.querySelector('#contact a[href^="mailto:"]').addEventListener('click', (e) => e.preventDefault()));
+    await scrollToEl(page, '#contact', 0.3); await page.click('#contact a[href^="mailto:"]');
+    const ev = await page.evaluate(() => (window.dataLayer || []).filter((a) => a[0] === 'event').map((a) => a[1]));
+    assert(ev.includes('contact_click'), 'custom event recorded: ' + JSON.stringify(ev));
+    assert(await page.evaluate(() => window.Site.analytics.init('GTM-OTHER') === false), 'second init ignored');
+    assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));
+  } finally { await browser.close(); }
+});
+
+run('analytics: IDs that are not Google tags are refused', async () => {
+  const { page, browser } = await open({ width: 1440, height: 900 });
+  try {
+    const r = await page.evaluate(() => ['', 'UA-123', 'gtm-abc', 'GTM-<x>', 'G-'].map((id) => window.Site.analytics.init(id)));
+    assert(r.every((x) => x === false), 'all refused: ' + r);
+    assert(await page.evaluate(() => typeof window.gtag === 'undefined'), 'gtag still undefined');
   } finally { await browser.close(); }
 });
 
@@ -34,7 +63,7 @@ run('analytics: with an ID, visits and clicks become events (network blocked)', 
     await page.click('#tools .layer[data-layer="data"] .layer-toggle');
     await scrollToEl(page, '#card-games', 0.2); await page.waitForTimeout(300);
     await page.route('https://lakshsre.github.io/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>game</p>' }));
-    await page.click('.cab-play[href="https://lakshsre.github.io/minesweeper/"]'); await page.waitForTimeout(300); await page.click('.arcade-close');
+    await page.click('.cab-play[href="https://lakshsre.github.io/snake/"]'); await page.waitForTimeout(300); await page.click('.arcade-close');
     await scrollToEl(page, '.chess', 0.15);
     await page.click('.sq[data-sq="c3"]'); await page.click('.sq[data-sq="d5"]');
     await page.evaluate(() => document.querySelector('#contact a[href^="mailto:"]').addEventListener('click', (e) => e.preventDefault()));

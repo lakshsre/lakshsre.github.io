@@ -696,21 +696,11 @@ html:not(.js) .layer-toggle { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .cab { transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s; }
   .cab-play { transition: background-color 0.2s; }
-  .cab-shots { animation: cab-shoot 1s linear infinite; animation-play-state: paused; }
-  .cab-bugs { animation: cab-sway 2.4s ease-in-out infinite alternate; animation-play-state: paused; transform-box: view-box; }
-  .cab-flag { transform-box: fill-box; transform-origin: 0 100%; animation: cab-flag 1.2s ease-in-out infinite alternate; animation-play-state: paused; }
-  .cab-snake-body { animation: cab-creep 1.6s steps(4) infinite; animation-play-state: paused; }
   @media (hover: hover) {
     .cab:hover { transform: translateY(-4px); border-color: rgba(245, 180, 0, 0.6); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.8); }
-    .cab:hover .cab-shots, .cab:hover .cab-bugs, .cab:hover .cab-flag, .cab:hover .cab-snake-body { animation-play-state: running; }
     .cab:hover .cab-play { background: var(--maize-hover); }
   }
-  .cab:has(.cab-play:focus-visible) .cab-shots, .cab:has(.cab-play:focus-visible) .cab-bugs, .cab:has(.cab-play:focus-visible) .cab-flag, .cab:has(.cab-play:focus-visible) .cab-snake-body { animation-play-state: running; }
 }
-@keyframes cab-shoot { from { transform: translateY(0); } to { transform: translateY(-30px); opacity: 0; } }
-@keyframes cab-sway { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
-@keyframes cab-flag { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-@keyframes cab-creep { from { transform: translateX(0); } to { transform: translateX(24px); } }
 
 .arcade-dialog { padding: 0; border: 0; border-radius: 16px; background: #070b1e; color: var(--on-night); width: min(1100px, calc(100vw - 48px)); height: calc(100svh - 48px); height: calc(100dvh - 48px); max-width: none; max-height: none; overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6); }
 .arcade-dialog[open] { display: flex; flex-direction: column; }
@@ -1280,7 +1270,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* Games: the art loops while the panel is on screen, like the other Beyond work panels */
 @media (prefers-reduced-motion: no-preference) {
-  .card-games.is-playing .cab-shots, .card-games.is-playing .cab-bugs, .card-games.is-playing .cab-flag, .card-games.is-playing .cab-snake-body { animation-play-state: running; }
 }
 
 /* Demos with four steps (version 14): panes that take turns in one card, and the details from each deck */
@@ -1309,3 +1298,46 @@ html:has(dialog[open]) { overflow: hidden; }
   .demo-wander .dm-done .dm-check:nth-of-type(3) { display: none; }
   .demo-learn .dm-rank li:first-child { display: none; }
 }
+
+/* ---------- Version 15 ---------- */
+/* Section intros: on wide screens the intro sits beside the heading and uses the whole row. */
+.section-head p { font-size: 1rem; line-height: 1.6; }
+@media (min-width: 960px) {
+  .section-wide .section-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 72px); align-items: end; }
+  .section-wide .section-head h2 { margin-bottom: 0; }
+  .section-wide .section-head p { max-width: none; font-size: 1.0625rem; text-wrap: pretty; }
+}
+
+/* More product work: the cover dims and an eye says "View deck" on hover and keyboard focus. */
+.more-work a { position: relative; } /* keeps each card's hidden text inside the scroller */
+.mw-thumb { position: relative; display: block; border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
+.more-work .mw-thumb img { margin-bottom: 0; border-radius: 0; display: block; }
+/* A maize pill (drawn by ::after behind the icon and label) on a navy scrim. */
+.mw-eye { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(24, 35, 77, 0.55); color: var(--ink); font-weight: 700; font-size: 0.875rem; opacity: 0; pointer-events: none; }
+.mw-eye > * { position: relative; z-index: 1; }
+.mw-eye svg { width: 18px; height: 18px; margin-right: 7px; }
+.mw-eye::after { content: ""; position: absolute; left: 50%; top: 50%; width: 122px; height: 38px; margin: -19px 0 0 -61px; border-radius: 999px; background: var(--maize); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5); }
+.more-work a:hover .mw-eye, .more-work a:focus-visible .mw-eye { opacity: 1; }
+.more-work a:hover, .more-work a:focus-visible { border-color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .more-work a { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.2s; }
+  .mw-eye { transition: opacity 0.25s ease; }
+  .mw-eye svg, .mw-eye::after { transition: transform 0.35s var(--ease); }
+  .mw-eye::after { transform: scale(0.85); }
+  .mw-eye svg { transform: translateY(4px); }
+  .more-work img { transition: transform 0.6s var(--ease); }
+  .more-work a:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 32px -22px rgba(22, 27, 46, 0.55); }
+  .more-work a:focus-visible img { transform: scale(1.04); }
+  .more-work a:focus-visible .mw-eye::after { transform: scale(1); }
+  .more-work a:focus-visible .mw-eye svg { transform: none; }
+  @media (hover: hover) {
+    .more-work a:hover { transform: translateY(-4px); box-shadow: 0 18px 32px -22px rgba(22, 27, 46, 0.55); }
+    .more-work a:hover img { transform: scale(1.04); }
+    .more-work a:hover .mw-eye::after { transform: scale(1); }
+    .more-work a:hover .mw-eye svg { transform: none; }
+  }
+}
+html.motion-off .more-work a, html.motion-off .more-work img { transform: none !important; }
+
+/* Games: the art is animated by js/games.js. The "In progress" tag on the Unity game. */
+.cab-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(245, 180, 0, 0.16); color: var(--maize); font-size: 0.75rem; font-weight: 700; vertical-align: 1px; }

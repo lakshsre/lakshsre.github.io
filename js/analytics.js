@@ -1,5 +1,6 @@
-/* Google Analytics 4 (free). Off until a Measurement ID is put in index.html:
-   <meta name="ga-id" content="G-XXXXXXXXXX">
+/* Google Analytics 4 (free). Off until an ID is put in index.html, either a Measurement ID or a
+   Google tag container ID: <meta name="ga-id" content="G-XXXXXXXXXX"> or content="GTM-XXXXXXX".
+   A local copy (file://, localhost) never sends anything, so testing does not count as visits.
    GA4 records page views and scrolling on its own; this file adds a few named events:
    section_view, hero_click, journey_jump, project_view, game_play, deck_open, resume_download, tools_expand, chess_solved, chess_show_me, contact_click. */
 (function () {
@@ -43,15 +44,16 @@
 
   Site.analytics = {
     init: function (id) {
-      if (started || !/^G-[A-Z0-9]+$/.test(id || '')) return false;
+      if (started || !/^(G|GTM)-[A-Z0-9]+$/.test(id || '')) return false;
       started = true;
+      var container = /^GTM-/.test(id);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
-      window.gtag('config', id);
+      if (!container) window.gtag('config', id); // a Google tag container carries its own GA4 settings
       var s = document.createElement('script');
       s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      s.src = 'https://www.googletagmanager.com/' + (container ? 'gtm.js' : 'gtag/js') + '?id=' + encodeURIComponent(id);
       document.head.appendChild(s);
       wire();
       return true;
@@ -59,5 +61,6 @@
   };
 
   var meta = document.querySelector('meta[name="ga-id"]');
-  if (meta && meta.content.trim()) Site.analytics.init(meta.content.trim());
+  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (meta && meta.content.trim() && !local) Site.analytics.init(meta.content.trim());
 })();
