@@ -13,11 +13,11 @@ run('dock: a navy panel of app-style tiles, most-used tools ringed', async () =>
       const plain = getComputedStyle(document.querySelector('#tools .stack .tool:not(.is-core) .tool-mark')).boxShadow;
       return { body, marks, core, plain, intro: document.querySelector('#tools .section-head p').textContent };
     });
-    assert(p.body === 'rgb(14, 34, 56)', 'panel is navy: ' + p.body);
+    assert(p.body === 'rgb(24, 35, 77)', 'panel is indigo: ' + p.body);
     assert(p.marks.every((m) => m.w >= 48 && Math.abs(m.w - m.h) < 1), 'square tiles at least 48px: ' + JSON.stringify(p.marks[0]));
-    assert(p.marks.every((m) => m.bg === 'rgb(245, 246, 243)'), 'light tiles behind the colour logos');
-    assert(p.core.length >= 8 && p.core.every((s) => s.includes('rgb(255, 203, 5)')), 'core tools have a maize ring');
-    assert(!p.plain.includes('rgb(255, 203, 5)'), 'other tools are not ringed');
+    assert(p.marks.every((m) => m.bg === 'rgb(246, 245, 240)'), 'light tiles behind the colour logos');
+    assert(p.core.length >= 8 && p.core.every((s) => s.includes('rgb(245, 180, 0)')), 'core tools have a marigold ring');
+    assert(!p.plain.includes('rgb(245, 180, 0)'), 'other tools are not ringed');
     assert(/ring/i.test(p.intro), 'the intro explains the ring: ' + p.intro);
     const rows = await page.$$eval('#tools .stack .layer, #tools .ai-rail, #tools .also', (ls) => ls.map((l) => getComputedStyle(l).opacity));
     assert(rows.every((o) => o === '1'), 'every row has revealed: ' + rows.join(','));

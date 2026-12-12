@@ -40,12 +40,12 @@
 
     // Sphere outline and a faint glow
     ctx.beginPath(); path({ type: 'Sphere' });
-    ctx.fillStyle = 'rgba(26, 53, 84, 0.7)'; ctx.fill();
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(169, 184, 199, 0.35)'; ctx.stroke();
+    ctx.fillStyle = 'rgba(36, 51, 107, 0.7)'; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(170, 179, 209, 0.35)'; ctx.stroke();
 
     // Graticule, very faint
     ctx.beginPath(); path(d3.geoGraticule10());
-    ctx.strokeStyle = 'rgba(169, 184, 199, 0.07)'; ctx.stroke();
+    ctx.strokeStyle = 'rgba(170, 179, 209, 0.07)'; ctx.stroke();
 
     // Land dots on the visible hemisphere
     var s = projection.scale(), dot = Math.max(1.8, s / 105);
@@ -53,7 +53,7 @@
       var p = [pts[i], pts[i + 1]];
       if (d3.geoDistance(p, centre) > Math.PI / 2 - 0.02) continue;
       var xy = projection(p);
-      ctx.fillStyle = pts[i + 2] ? '#8fb4da' : '#4f7cab';
+      ctx.fillStyle = pts[i + 2] ? '#8fa0da' : '#4f63ab';
       ctx.beginPath(); ctx.arc(xy[0], xy[1], dot / 2, 0, 2 * Math.PI); ctx.fill();
     }
 
@@ -62,13 +62,13 @@
     var line = [];
     for (var k = 0; k <= n; k++) line.push(flight((k / n) * t));
     ctx.beginPath(); path({ type: 'LineString', coordinates: line });
-    ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#ffcb05'; ctx.stroke();
+    ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#f5b400'; ctx.stroke();
 
     function marker(lonlat, r, glow) {
       if (d3.geoDistance(lonlat, centre) > Math.PI / 2) return;
       var xy = projection(lonlat);
-      if (glow) { ctx.beginPath(); ctx.arc(xy[0], xy[1], r * 2.4, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(255, 203, 5, 0.22)'; ctx.fill(); }
-      ctx.beginPath(); ctx.arc(xy[0], xy[1], r, 0, 2 * Math.PI); ctx.fillStyle = '#ffcb05'; ctx.fill();
+      if (glow) { ctx.beginPath(); ctx.arc(xy[0], xy[1], r * 2.4, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(245, 180, 0, 0.22)'; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(xy[0], xy[1], r, 0, 2 * Math.PI); ctx.fillStyle = '#f5b400'; ctx.fill();
       return xy;
     }
     marker(PUNE, 3.5, false);
@@ -78,7 +78,7 @@
       if (aa) {
         ctx.font = '700 15px "Familjen Grotesk", system-ui, sans-serif';
         ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-        ctx.shadowColor = '#0e2238'; ctx.shadowBlur = 8;
+        ctx.shadowColor = '#18234d'; ctx.shadowBlur = 8;
         ctx.fillText('Ann Arbor', aa[0], aa[1] + 30);
         ctx.shadowBlur = 0;
       }

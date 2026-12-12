@@ -36,7 +36,7 @@ run('stories: eight entries in order, with icon, dot, title, gold line and bulle
       assert(!g.landmark, `entry ${i}: landmark drawing removed`);
     });
     const metaColor = await page.$eval('#journey .tl-meta', (m) => getComputedStyle(m).color);
-    assert(metaColor === 'rgb(255, 203, 5)', 'gold line is maize: ' + metaColor);
+    assert(metaColor === 'rgb(245, 180, 0)', 'gold line is marigold: ' + metaColor);
     const cred = await page.$eval('.step[data-step="6"] h3 a', (a) => a.getAttribute('href'));
     assert(/credential\.productleadership\.com\/credential\/d50c5308/.test(cred), 'certificate title links to the credential');
     const ross = await page.$eval('.step[data-step="7"]', (e) => e.textContent);

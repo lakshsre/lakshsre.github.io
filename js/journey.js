@@ -20,14 +20,7 @@
   var fineOther = svg.querySelector('.d-other');
   var segs = [1, 2, 3, 4].map(function (i) { return document.getElementById('seg' + i); });
   var segLen = segs.map(function (s) { return s.getTotalLength(); });
-  // A soft, wide copy under each segment makes the route glow
-  var glows = segs.map(function (s) {
-    var g = s.cloneNode(false); g.removeAttribute('id'); g.setAttribute('class', 'seg-glow');
-    s.parentNode.insertBefore(g, s); return g;
-  });
-  var PULL = reduce ? 0 : 1.2; // how far the camera pulls out mid-way between two cities
   var lines = section.querySelector('.journey-steps');
-  var lastReached = -1, pulseTimer = 0;
   var midAt = [], secTop = 0, secRange = 1; // set in measure(); used to scroll to a step
   var pins = Array.prototype.slice.call(mapEl.querySelectorAll('.pin'));
   var steps = Array.prototype.slice.call(section.querySelectorAll('.step'));
@@ -47,10 +40,10 @@
     var narrow = mapEl.clientWidth / mapEl.clientHeight < 0.75;
     return [
       { cx: 712, cy: 203, w: narrow ? 74 : 120 },   // India overview
-      { cx: 713, cy: 222, w: narrow ? 34 : 46 },    // Thiruvananthapuram: close in on each city
-      { cx: 717, cy: 215, w: narrow ? 34 : 46 },    // Tiruchirappalli
-      { cx: 720, cy: 208, w: narrow ? 34 : 46 },    // Chennai
-      { cx: 703, cy: 192, w: narrow ? 34 : 46 },    // Pune
+      { cx: 713, cy: 214, w: narrow ? 46 : 70 },    // Thiruvananthapuram (Version 1 framing)
+      { cx: 716, cy: 212, w: narrow ? 46 : 70 },    // Tiruchirappalli
+      { cx: 717, cy: 210, w: narrow ? 46 : 70 },    // Chennai
+      { cx: 711, cy: 205, w: narrow ? 56 : 84 },    // Pune
       { cx: 495, cy: 170, w: narrow ? 560 : 780 }   // the world, to Ann Arbor
     ];
   }
@@ -138,8 +131,8 @@
     fineIndia.style.opacity = fine;
     fineOther.style.opacity = fine;
     world.style.opacity = clamp((w - 110) / 160, 0, 1);
-    var sw = 6 * w / W; // route about 6px wide on screen at every zoom, with a glow three times wider
-    segs.forEach(function (s, k) { s.style.strokeWidth = sw.toFixed(3); glows[k].style.strokeWidth = (sw * 3).toFixed(3); });
+    var sw = (3 * w / W).toFixed(3); // route about 3px wide on screen at every zoom (Version 1)
+    segs.forEach(function (s) { s.style.strokeWidth = sw; });
     function place(el, mx, my) {
       var px = (mx - x) / w * W, py = (my - y) / h * H;
       el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)';
@@ -164,7 +157,6 @@
     cam.cx = lerp(a.cx, b.cx, te);
     cam.cy = lerp(a.cy, b.cy, te);
     cam.w = Math.exp(lerp(Math.log(a.w), Math.log(b.w), te));
-    if (i >= 1 && i <= 3) cam.w *= 1 + PULL * Math.sin(Math.PI * t); // pull out, fly, zoom back in
 
     // Route: earlier segments drawn, the current one drawn up to the traveler
     traveled = null;
@@ -173,8 +165,6 @@
       var drawn = i > leg ? 1 : (i === leg ? te : 0);
       s.style.opacity = drawn > 0 ? 1 : 0;
       s.style.strokeDashoffset = (1 - drawn).toFixed(4);
-      glows[k].style.opacity = drawn > 0 ? 0.28 : 0;
-      glows[k].style.strokeDashoffset = (1 - drawn).toFixed(4);
       if (i === leg) {
         var pt = s.getPointAtLength(segLen[k] * drawn);
         traveled = { x: pt.x, y: pt.y };
@@ -211,19 +201,6 @@
         if (act) { var d = act.getBoundingClientRect(); want = Math.max(want, d.top + d.height / 2 - lr.top - top); }
         lines.style.setProperty('--tl-fill', clamp(want, 0, h).toFixed(1) + 'px');
       }
-    }
-    // When a city's pin lands, its entry's dot pulses once
-    if (reached !== lastReached) {
-      if (lastReached >= 0 && reached > 0 && !reduce) {
-        var k2 = stopOf[focus] === reached ? focus : stopOf.indexOf(reached);
-        var dot = k2 >= 0 && steps[k2].querySelector('.tl-dot');
-        if (dot) {
-          section.querySelectorAll('.tl-dot.is-pulse').forEach(function (x) { x.classList.remove('is-pulse'); });
-          dot.classList.add('is-pulse'); clearTimeout(pulseTimer);
-          pulseTimer = setTimeout(function () { dot.classList.remove('is-pulse'); }, 900);
-        }
-      }
-      lastReached = reached;
     }
 
     if (fill) fill.style.width = barAt(p).toFixed(2) + '%';

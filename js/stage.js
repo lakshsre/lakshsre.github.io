@@ -5,7 +5,7 @@
   var stage = document.getElementById('projects');
   if (!stage) return;
   var gsap = window.gsap;
-  var NIGHT = '#0E2238', NIGHT2 = '#1A3554', NIGHT3 = '#24466B', MAIZE = '#FFCB05', BLUE = '#4F7CAB';
+  var NIGHT = '#18234D', NIGHT2 = '#24336B', NIGHT3 = '#2E3F80', MAIZE = '#F5B400', BLUE = '#4F63AB';
 
   function loop() { return gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.5 }); }
 
@@ -37,11 +37,11 @@
     },
     learn: function (root) {
       var tl = loop();
-      tl.fromTo(root.querySelector('.topic-hot'), { backgroundColor: NIGHT, color: '#F5F6F3', borderColor: NIGHT3 },
+      tl.fromTo(root.querySelector('.topic-hot'), { backgroundColor: NIGHT, color: '#F6F5F0', borderColor: NIGHT3 },
           { backgroundColor: MAIZE, color: NIGHT, borderColor: MAIZE, duration: 0.3 }, 0.4)
         .fromTo(root.querySelectorAll('.outline'), { autoAlpha: 0, x: -8 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.35 }, 0.9)
         .fromTo(root.querySelector('.quiz'), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 2.3)
-        .fromTo(root.querySelector('.quiz-right'), { backgroundColor: 'rgba(0,0,0,0)', color: '#F5F6F3', borderColor: NIGHT3 },
+        .fromTo(root.querySelector('.quiz-right'), { backgroundColor: 'rgba(0,0,0,0)', color: '#F6F5F0', borderColor: NIGHT3 },
           { backgroundColor: MAIZE, color: NIGHT, borderColor: MAIZE, duration: 0.3 }, 3.3)
         .to({}, { duration: 1.2 });
       return tl;

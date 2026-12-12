@@ -64,19 +64,20 @@ const TABS = ['LearnSphere', 'The Second Plate', 'MoveMate', 'WanderWise', 'Coff
   const atProgress = (page, p) => page.evaluate((p) => { const s = document.getElementById('journey');
     scrollTo(0, s.getBoundingClientRect().top + scrollY + (s.offsetHeight - innerHeight) * p); }, p);
   const camW = (page) => page.$eval('.jmap', (s) => parseFloat(s.getAttribute('viewBox').split(' ')[2]));
-  await run('journey: the camera pulls out between cities, a thick glowing route, a linked timeline', async () => {
+  await run('journey: Version 1 motion (wide city shots, no pull-out, thin route, no glow, no pulse), linked timeline', async () => {
     const { page, browser, errors } = await open({ width: 1440, height: 900 });
     const legs = await page.evaluate(() => window.Site.journey.legs);
     const keys = await page.evaluate(() => window.Site.journey.keys);
     await atProgress(page, keys[3]); await page.waitForTimeout(1500);
     const city = await camW(page);
+    assert(Math.abs(city - 46) / 46 < 0.1, `city shot is about 46 map units wide, as Version 1 shows at 1440: ${city.toFixed(1)}`);
     await atProgress(page, (legs[2][0] + legs[2][1]) / 2); await page.waitForTimeout(1500);
     const flying = await camW(page);
-    assert(flying >= city * 1.6, `camera pulls out mid-leg: ${flying.toFixed(1)} vs city ${city.toFixed(1)}`);
+    assert(flying <= city * 1.02 + 0.5, `no pull-out mid-leg: ${flying.toFixed(1)} vs city ${city.toFixed(1)}`);
     const stroke = await page.evaluate(() => { const svg = document.querySelector('.jmap'), seg = document.getElementById('seg2');
       return parseFloat(getComputedStyle(seg).strokeWidth) * svg.clientWidth / parseFloat(svg.getAttribute('viewBox').split(' ')[2]); });
-    assert(stroke >= 5, 'route is at least 5px on screen: ' + stroke.toFixed(1));
-    assert((await page.$$('.seg-glow')).length === 4, 'a glow under each route segment');
+    assert(stroke >= 2.5 && stroke <= 3.5, 'route is about 3px on screen: ' + stroke.toFixed(1));
+    assert((await page.$$('.seg-glow')).length === 0, 'no glow copies under the route');
     // Timeline: fill grows with scroll and reaches the active dot; others dim
     const tl = async () => page.evaluate(() => {
       const f = document.querySelector('.tl-fill').getBoundingClientRect(), act = document.querySelector('.step.is-active');
@@ -90,15 +91,13 @@ const TABS = ['LearnSphere', 'The Second Plate', 'MoveMate', 'WanderWise', 'Coff
     const b = await tl();
     assert(b.h > a.h + 100, `fill grows with scroll (${a.h.toFixed(0)} to ${b.h.toFixed(0)})`);
     assert(b.dot !== null && b.bottom >= b.dot - 2, `fill reaches the active dot (${b.bottom.toFixed(0)} vs ${b.dot})`);
-    assert(b.op.every((x) => x.on ? x.o === 1 : x.o < 0.6), 'active entry full strength, others dimmed: ' + JSON.stringify(b.op));
-    // The dot pulses when its city's pin lands (travelling forward, Trichy to Chennai)
+    assert(b.op.every((x) => x.on ? x.o === 1 : x.o <= 0.8), 'active entry full strength, others dimmed (but still readable, see check-v11review): ' + JSON.stringify(b.op));
+    // No pulse when a city's pin lands (travelling forward, Trichy to Chennai)
     await page.evaluate(() => document.querySelector('.step[data-step="2"]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(1500);
     await page.evaluate(() => document.querySelector('.step[data-step="3"]').scrollIntoView({ block: 'center' }));
     let pulsed = false;
-    for (let i = 0; i < 30 && !pulsed; i++) { pulsed = await page.$eval('.step[data-step="3"] .tl-dot', (d) => d.classList.contains('is-pulse')); await page.waitForTimeout(100); }
-    assert(pulsed, 'dot pulses on arrival');
-    await page.waitForTimeout(1200);
-    assert(!(await page.$eval('.step[data-step="3"] .tl-dot', (d) => d.classList.contains('is-pulse'))), 'pulse ends within a second');
+    for (let i = 0; i < 25 && !pulsed; i++) { pulsed = (await page.$$('.tl-dot.is-pulse')).length > 0; await page.waitForTimeout(100); }
+    assert(!pulsed, 'no dot pulse');
     assert(errors.length === 0, errors.join('\n'));
     await browser.close();
   });

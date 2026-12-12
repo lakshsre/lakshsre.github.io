@@ -14,7 +14,8 @@ function fontCss() {
     ['Familjen Grotesk', 400, 'familjen-grotesk/files/familjen-grotesk-latin-400-normal.woff2'],
     ['Familjen Grotesk', 500, 'familjen-grotesk/files/familjen-grotesk-latin-500-normal.woff2'],
     ['Familjen Grotesk', 700, 'familjen-grotesk/files/familjen-grotesk-latin-700-normal.woff2'],
-    ['JetBrains Mono', 400, 'jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2'],
+    ['Bricolage Grotesque', 700, 'bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2'],
+    ['Bricolage Grotesque', 800, 'bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2'],
   ];
   return faces.map(([f, w, p]) => {
     const file = path.join(FONTS, p);

@@ -22,28 +22,34 @@ onto a web page.
 
 | Token | Value | Role |
 |---|---|---|
-| `--night` | `#0E2238` | Hero and contact bands. A Michigan-adjacent navy, not black. |
-| `--night-2` | `#1A3554` | Panels on the night background |
-| `--dot` | `#33557A` | Map dots on night |
-| `--maize` | `#FFCB05` | The one accent: route, pins, key result marks, focus ring. Never body text on paper. |
-| `--paper` | `#F5F6F3` | Page background |
+| `--night` | `#18234D` | Indigo: hero, journey and contact bands. Michigan blue, by way of indigo dye. |
+| `--night-2` | `#24336B` | Panels on the night background |
+| `--dot` | `#33427A` | Map dots on night |
+| `--maize` | `#F5B400` | The one accent (token name kept from version 1): route, pins, key result marks, focus ring. Never body text on paper. |
+| `--paper` | `#F6F5F0` | Rice white page background |
 | `--card` | `#FFFFFF` | Diagram panels |
-| `--ink` | `#142033` | Body text and headings on paper (16:1) |
-| `--muted` | `#566273` | Supporting text on paper (5.9:1) |
-| `--rule` | `#D9DEE2` | Hairlines and borders |
-| `--link` | `#164A80` | Links on paper (8:1) |
-| `--on-night` | `#E7EDF3` | Body text on night (13:1) |
-| `--on-night-muted` | `#A9B8C7` | Supporting text on night (7.6:1) |
+| `--ink` | `#161B2E` | Body text and headings on paper (15.6:1) |
+| `--muted` | `#5A6072` | Supporting text on paper (5.7:1) |
+| `--rule` | `#DDDBD2` | Hairlines and borders |
+| `--link` | `#2A3A80` | Links on paper (9.6:1) |
+| `--on-night` | `#ECEEF6` | Body text on indigo (13.1:1) |
+| `--on-night-muted` | `#AAB3D1` | Supporting text on indigo (7.3:1) |
 
 No dark mode: the page already has dark bands and a light body, and a second scheme would
 double the review work for little gain.
 
 ## Typography
 
-- **Familjen Grotesk** (400, 500, 700) for everything: a grotesk with some character in
-  its `g`, `a` and `t`, unlike the default system and Inter looks.
-- **JetBrains Mono** (400) for data-like text only: timeline stops, demo code and labels,
-  initials tiles and scene depth marks.
+- **Bricolage Grotesque** (700, 800) for headings: characterful ink traps at display sizes.
+  The hero name and the contact title use 800; other headings 700.
+- **Familjen Grotesk** (400, 500, 700) for text and small labels (labels use even-width figures).
+  No monospace face is loaded.
+
+## Kolam (version 11)
+
+The palette and motif come from Chennai: indigo and marigold read as Michigan blue and gold, and the
+dotted map becomes a kolam's dots. A faint kolam (a dot grid with one looping marigold line) sits behind
+the portrait, and each timeline dot is a filled dot inside a ring.
 
 Scale (rem, line-height): 0.8125/1.4 caption, 0.9375/1.5 small, 1.0625/1.65 body,
 1.25/1.4 lead, 1.5/1.25 h3, 2/1.15 h2, 3.25/1.02 to 4.5/1 hero (fluid). Text measure 62 to 68ch.
@@ -62,8 +68,8 @@ the dark bands against the paper.
 
 ## Components
 
-- **Buttons:** primary is maize on night, or night on paper; secondary is outlined. Hover darkens;
-  focus shows a 3px maize ring with a 3px offset.
+- **Buttons:** primary is marigold on night, or night on paper; secondary is outlined. Hover darkens;
+  focus shows a 3px marigold ring with a 3px offset.
 - **Links:** `--link` with an underline 3px below the text.
 - **Showcase stage (Projects):** a night panel with project tabs (left on desktop, a sideways-scrolling
   row on phones, WAI-ARIA tabs) and a 16:9 screen (1:1 on phones) that plays the selected project's demo.
@@ -76,9 +82,9 @@ the dark bands against the paper.
   with light versions in the dark AI panel. Tools with no usable mark (text-only wordmarks included)
   show a 22px initials tile. Core tools come first in bold. Collapsed layers show 8.
   The list lives in `js/data/tools.js` and is written into the HTML by `tools/render-tools.py`.
-- **Route (How I work):** four numbered 44px nodes on a maize line, horizontal on desktop and vertical on
-  phones. One stop is open at a time and shows a white example card with a maize top edge.
-- **Chess tile:** a mate-in-one board in night blues, maize selection ring, maize checkmate square,
+- **Route (How I work):** four numbered 44px nodes on a marigold line, horizontal on desktop and vertical on
+  phones. One stop is open at a time and shows a white example card with a marigold top edge.
+- **Chess tile:** a mate-in-one board in night blues, marigold selection ring, marigold checkmate square,
   with Show me and Reset buttons. The position comes from `tools/pick-chess.py`, which checks that
   exactly one move mates.
 - **Scenes:** night tiles with a small SVG loop (trail to a summit flag, bubbles above a dive line,
@@ -89,7 +95,7 @@ the dark bands against the paper.
 
 No stock photos. Imagery is drawn for this site:
 - **Journey map:** dot-matrix world map (Natural Earth 110m) plus a finer India layer
-  (Natural Earth 50m, India highlighted), with a maize route between stops.
+  (Natural Earth 50m, India highlighted), with a marigold route between stops.
 - **Project demos and scenes:** hand-built HTML/SVG on the dotted night background, animated with GSAP or CSS.
 - **Tool logos:** Iconify "logos" (CC0), VS Code icons (MIT) and Simple Icons (CC0), copied unchanged
   into an inline sprite by `tools/build-logos.py`; never redrawn.
@@ -97,14 +103,14 @@ No stock photos. Imagery is drawn for this site:
   Journey stops: baby (born), house (grew up), graduation cap (NIT Trichy),
   briefcase (Mastercard), landmark (Ross).
 - **Portrait:** a round photo beside the name in the hero, 360px on desktop and 180px above the name on
-  phones, with a 3px night gap and a 3px maize ring. The photo is lightly enhanced (softer background,
+  phones, with a 3px night gap and a 3px marigold ring. The photo is lightly enhanced (softer background,
   gentle sharpening), never retouched.
 
 ## Motion
 
 Built with GSAP and ScrollTrigger plus d3-geo for the globe, bundled in `js/vendor/`, no CDN for scripts.
 - **Hero:** name, role and buttons rise in once on load.
-- **Journey:** scroll-linked, never scroll-jacked. A maize traveler moves along the route in proportion
+- **Journey:** scroll-linked, never scroll-jacked. A marigold traveler moves along the route in proportion
   to scroll; the camera (the SVG viewBox) follows it, stops light up as it reaches them, and a timeline
   bar fills. On the Pune to Ann Arbor leg the flat map cross-fades into a dotted orthographic globe that
   turns from India to Michigan. Scrolling back rewinds everything.
