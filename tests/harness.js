@@ -23,8 +23,12 @@ function fontCss() {
   }).join('');
 }
 
+const { AsyncLocalStorage } = require('async_hooks');
+const opened = new AsyncLocalStorage(); // browsers opened inside a run(), closed by it even when a check fails
+
 async function open(viewport = { width: 1440, height: 900 }, opts = {}) {
   const browser = await chromium.launch();
+  const mine = opened.getStore(); if (mine) mine.add(browser);
   const context = await browser.newContext({
     viewport,
     reducedMotion: opts.reducedMotion || 'no-preference',
@@ -67,12 +71,15 @@ async function scrollToEl(page, selector, frac = 0.5) {
 
 // Run a list of named async checks; print OK or the first failure, exit non-zero on failure.
 async function run(name, fn) {
+  const mine = new Set();
   try {
-    await fn();
+    await opened.run(mine, fn);
     console.log(name + ': OK');
   } catch (e) {
     console.log(name + ': FAIL\n' + (e && e.stack || e));
     process.exitCode = 1;
+  } finally {
+    for (const b of mine) await b.close().catch(() => {});
   }
 }
 

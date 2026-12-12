@@ -1,8 +1,8 @@
-/* Projects showcase stage: accessible tabs plus one looping demo per project.
-   Only the selected demo plays, and only while the stage is on screen. */
+/* Projects: one looping demo per project row. A row's demo plays while the row is on screen;
+   only one plays at a time. Also runs the "More product work" scroller. */
 (function () {
   var Site = window.Site || (window.Site = {});
-  var stage = document.querySelector('.stage');
+  var stage = document.getElementById('projects');
   if (!stage) return;
   var gsap = window.gsap;
   var NIGHT = '#0E2238', NIGHT2 = '#1A3554', NIGHT3 = '#24466B', MAIZE = '#FFCB05', BLUE = '#4F7CAB';
@@ -102,68 +102,55 @@
     };
   });
 
-  var tabs = Array.prototype.slice.call(stage.querySelectorAll('[role="tab"]'));
-  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-  var current = 0, onScreen = false;
-
-  function media(i) { return panels[i].querySelector('video.demo-media'); }
-  function play(i) {
-    var d = demos[tabs[i].dataset.demo];
+  // Each project row plays its demo while at least 40% of it is on screen; one demo plays at a time.
+  var rows = Array.prototype.slice.call(stage.querySelectorAll('.proj[data-demo]'));
+  var current = null, seen = {};
+  function play(row) {
+    rows.forEach(function (r) { if (r !== row) halt(r); });
+    var d = demos[row.dataset.demo];
     if (d) d.start();
-    var v = media(i); if (v && !Site.reduced) v.play().catch(function () {});
+    current = row;
+    if (!seen[row.dataset.demo]) { seen[row.dataset.demo] = true; document.dispatchEvent(new CustomEvent('project:view', { detail: { project: row.dataset.demo } })); }
   }
-  function halt(i) {
-    var d = demos[tabs[i].dataset.demo];
-    if (d) d.stop();
-    var v = media(i); if (v) v.pause();
+  // A row that stops playing keeps its finished frame, never an empty screen
+  function halt(row) { var d = demos[row.dataset.demo]; if (d) d.reset(); if (current === row) current = null; }
+
+  stage.classList.add('is-ready');
+  if (Site.reduced) {
+    rows.forEach(function (r) { var d = demos[r.dataset.demo]; if (d) d.reset(); });
+  } else if ('IntersectionObserver' in window) {
+    // When two rows are on screen, the one showing more of itself plays.
+    var ratios = {};
+    var io = new IntersectionObserver(function (entries) {
+      // Share of the screen (or of the row, if shorter) the row fills: a row taller than the screen,
+      // as in phone landscape, still counts as fully on screen when it fills it.
+      entries.forEach(function (e) {
+        var vh = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+        ratios[e.target.id] = e.isIntersecting ? e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, vh)) : 0;
+      });
+      var best = null;
+      rows.forEach(function (r) { if ((ratios[r.id] || 0) >= 0.4 && (!best || ratios[r.id] > ratios[best.id])) best = r; });
+      if (best && best !== current) play(best);
+      else if (!best && current) halt(current);
+    }, { threshold: Array.apply(null, Array(21)).map(function (_, i) { return i / 20; }) });
+    rows.forEach(function (r) { io.observe(r); });
   }
-
-  function select(i, focus) {
-    if (i === current && stage.classList.contains('is-ready')) { if (focus) tabs[i].focus(); return; }
-    halt(current);
-    tabs.forEach(function (t, j) {
-      var on = j === i;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      panels[j].hidden = !on;
-    });
-    current = i;
-    if (focus) tabs[i].focus();
-    var list = tabs[i].parentNode;
-    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[i].offsetLeft - 12, behavior: Site.reduced ? 'auto' : 'smooth' });
-    if (onScreen || Site.reduced) play(i);
-  }
-
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { select(i, false); });
-    t.addEventListener('keydown', function (e) {
-      var n = tabs.length, to = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') to = (i + 1) % n;
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = (i - 1 + n) % n;
-      else if (e.key === 'Home') to = 0;
-      else if (e.key === 'End') to = n - 1;
-      if (to === null) return;
-      e.preventDefault();
-      select(to, true);
-    });
-  });
-
   Array.prototype.forEach.call(stage.querySelectorAll('.demo-replay'), function (btn) {
     if (Site.reduced) { btn.hidden = true; return; }
-    btn.addEventListener('click', function () { play(current); });
+    btn.addEventListener('click', function () { play(btn.closest('.proj')); });
   });
 
-  tabs.forEach(function (t, j) { panels[j].hidden = j !== 0; });
-  stage.classList.add('is-ready');
-  if (Site.reduced) play(0);
-
-  Site.whenVisible(stage, function () {
-    if (onScreen) return;
-    onScreen = true; play(current);
-  }, function () {
-    if (!onScreen) return;
-    onScreen = false; halt(current);
-  });
+  // More product work: Previous and Next buttons, and arrow keys when the row has focus
+  var mw = stage.querySelector('.more-work ul');
+  if (mw) {
+    var by = function (dir) { var li = mw.querySelector('li'); mw.scrollBy({ left: dir * (li ? li.offsetWidth + 16 : 260), behavior: Site.reduced ? 'auto' : 'smooth' }); };
+    var prev = stage.querySelector('.mw-prev'), next = stage.querySelector('.mw-next');
+    if (prev) prev.addEventListener('click', function () { by(-1); });
+    if (next) next.addEventListener('click', function () { by(1); });
+    mw.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); }
+    });
+  }
 
   // Card positions in the chats demo depend on layout, so rebuild after a resize.
   var rt, lastWidth = window.innerWidth;
@@ -174,7 +161,8 @@
     clearTimeout(rt);
     rt = setTimeout(function () {
       Object.keys(demos).forEach(function (k) { demos[k].stop(); demos[k].rebuild(); });
-      if (onScreen || Site.reduced) play(current);
+      Object.keys(demos).forEach(function (k) { demos[k].reset(); });
+      if (!Site.reduced && current) play(current);
     }, 200);
   });
 })();

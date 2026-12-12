@@ -1,26 +1,26 @@
 const { open, assert, run } = require('./harness');
 
-run('copy: about, nav, no metrics, credits', async () => {
+run('copy: nav, numbers never highlighted, credits', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
-    const about = await page.$eval('#about', (s) => s.textContent);
     const tags = await page.$$eval('.hero .role-tag', (ts) => ts.map((t) => t.textContent.trim()));
     assert(JSON.stringify(tags) === '["Product management","Marketing management","Technical strategy"]', 'hero tags the three roles: ' + JSON.stringify(tags));
-    assert(!/product management|marketing management|technical strategy/i.test(about), 'About does not repeat the roles from the hero');
-    for (const x of ['NIT Trichy', 'Mastercard', 'Institute of Product Leadership']) assert(!about.includes(x), 'About does not repeat the journey: ' + x);
     const title = await page.title();
     const mark = await page.$eval('header .mark', (a) => a.textContent.trim() + '|' + a.getAttribute('aria-label'));
     const foot0 = await page.$eval('.contact .fine', (p) => p.textContent);
     assert(title.includes('Lakshmikanth Sreepathy') && mark.startsWith('Lakshmikanth Sreepathy') && mark.includes('|Lakshmikanth Sreepathy') && foot0.includes('Lakshmikanth Sreepathy'), 'full name in title, header and footer');
     assert(!/Laksh Sreepathy/.test(await page.content()), 'no "Laksh Sreepathy" left in the page');
     const nav = await page.$$eval('header nav a', (as) => as.map((a) => a.textContent.trim()));
-    assert(JSON.stringify(nav) === '["About","Work","Projects","Journey","Tools","Contact"]', 'nav order: ' + JSON.stringify(nav));
+    assert(JSON.stringify(nav) === '["Experience","Projects","Tools","Contact"]', 'nav order: ' + JSON.stringify(nav));
     const text = await page.evaluate(() => {
       const c = document.body.cloneNode(true);
-      c.querySelectorAll('.tool, .chess, script, style, svg').forEach((e) => e.remove());
+      c.querySelectorAll('.tool, .chess, script, style, svg, #journey').forEach((e) => e.remove());
       return c.textContent;
     });
-    assert(!/[$%]/.test(text), 'no $ or % in visible copy');
+    assert(!/[$%]/.test(text), 'no $ or % outside the Experience timeline');
+    const loud = await page.$$eval('#journey .step *', (els) => els.filter((e) => /\d/.test(e.textContent) && e.children.length === 0 && (
+      /^(STRONG|B|MARK)$/.test(e.tagName) || parseFloat(getComputedStyle(e).fontSize) > parseFloat(getComputedStyle(e.closest('li, p') || e).fontSize))).map((e) => e.textContent.slice(0, 30)));
+    assert(loud.length === 0, 'numbers styled to stand out: ' + loud.join(' | '));
     assert(!text.includes('4,500'), 'no 4,500');
     const foot = await page.$eval('.contact .fine', (p) => p.textContent);
     for (const k of ['Natural Earth', 'Lucide', 'Iconify', 'Simple Icons', 'GSAP']) assert(foot.includes(k), 'footer credits ' + k);

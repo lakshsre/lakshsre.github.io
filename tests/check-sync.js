@@ -25,10 +25,11 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { 
   run(`map shows the city whose text is centred (${vp.width}x${vp.height})`, async () => {
     const { page, browser, errors } = await open(vp);
     try {
-      for (const n of [1, 2, 3, 4]) {
+      for (const n of [1, 2, 3, 4, 5, 6]) {
+        const st = await page.$eval(`.step[data-step="${n}"]`, (e) => +e.dataset.stop);
         await centreStep(page, n); await page.waitForTimeout(1600);
-        const w = await where(page, n);
-        assert(w.stop === n, `step ${n} centred: map is on stop ${w.stop}`);
+        const w = await where(page, st);
+        assert(w.stop === st, `step ${n} centred: map is on stop ${w.stop}, expected ${st}`);
         assert(w.dist < 6, `step ${n} centred: traveler is ${w.dist.toFixed(1)}px from the pin`);
         assert(w.active === String(n), `step ${n} centred: active text is step ${w.active}`);
         assert(w.dot === 0 && w.pinOn, `step ${n} centred: moving dot hidden (${w.dot}) so the city's icon shows (pin active ${w.pinOn})`);
@@ -39,7 +40,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { 
       await page.waitForTimeout(1600);
       const mid = await page.$eval('.traveler', (t) => parseFloat(getComputedStyle(t).opacity));
       assert(mid === 1, `dot visible while travelling (${mid})`);
-      await centreStep(page, 5); await page.waitForTimeout(1600);
+      await centreStep(page, 7); await page.waitForTimeout(1600);
       const w = await page.$eval('.journey-map', (m) => +m.dataset.stop);
       assert(w === 5, `Ann Arbor centred: map is on stop ${w}`);
       assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));

@@ -8,15 +8,15 @@ HTML, CSS and a little JavaScript, with no build step:
 - `styles.css` holds the design; its colors and sizes are named at the top
 - `DESIGN.md` explains the design decisions, so future changes stay consistent
 - `js/util.js` shared helpers (reduced motion, "is this on screen")
-- `js/journey.js` and `js/globe.js` run the scroll-linked journey map and the globe finale
-- `js/stage.js` runs the Projects tabs and demos
-- `js/stack.js` runs the Tools dock: the "Show all tools" button (only the most-used tools show at first), the rows rising in, and tiles magnifying under the pointer
+- `js/journey.js` and `js/globe.js` run the Experience section: the timeline entries (each names its city with data-stop), the scroll-linked map that flies between cities, the gold line that fills as you read, and click-to-travel from the bar, the pins and the timeline dots; then the globe finale
+- `js/stage.js` runs the Projects rows (each row's demo plays while it is on screen) and the "More product work" scroller
+- `js/stack.js` runs the Tools dock: "Show all" toggles, the rows rising in, and tiles magnifying under the pointer
 - `images/portrait.webp` is the hero photo (720×720)
 - `js/arcade.js` opens the games from the Projects tab in a full-screen dialog; `js/chess.js` and `js/scenes.js` run Beyond work
 - `games/` holds the three games, each its own repository (lakshsre/minesweeper, lakshsre/space-shooter, lakshsre/snake) with GitHub Pages turned on, so each is served at lakshsre.github.io/<name>/. This repository ignores the folder (see .gitignore); the Games tab links to the live games. After changing a game, commit and push it from its own folder.
 - `js/main.js` runs the hero entrance and the section fade-ins
 - `js/analytics.js` adds Google Analytics once a Measurement ID is set (off by default)
-- `decks/` holds the project decks as PDFs, linked from the Projects tabs and "More from the course"
+- `decks/` holds the project decks as PDFs, linked from the Projects rows and "More product work" (covers in `images/decks/`)
 - `resume/Lakshmikanth_Sreepathy_Resume.pdf` is the résumé the hero and Contact buttons download; replace the file to update it (keep the name)
 - Backup: the branch and tag `version1` hold the site as it was on 11 Dec 2026, before version 9
 - `js/data/` holds generated data: globe dots, the tool list and the chess puzzle
@@ -48,7 +48,7 @@ show initials.
 **Turn on Google Analytics (free).** Create a property at https://analytics.google.com, add a Web data
 stream for `https://lakshsre.github.io`, and copy its Measurement ID (it starts with `G-`). Put it in
 `index.html`: `<meta name="ga-id" content="G-XXXXXXXXXX">`, then commit and push. Until then nothing loads.
-Besides page views and scrolling, `js/analytics.js` sends: section_view, hero_click, project_tab,
+Besides page views and scrolling, `js/analytics.js` sends: section_view, hero_click, journey_jump, project_view,
 game_play, deck_open, resume_download, tools_expand, chess_solved, chess_show_me and contact_click (see Reports, then Engagement, then Events).
 
 When you change `styles.css` or a file in `js/`, raise the `?v=` number where `index.html` links to

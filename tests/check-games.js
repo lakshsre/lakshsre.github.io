@@ -1,7 +1,7 @@
 const { open, assert, scrollToEl, run } = require('./harness');
 
 const GAMES = ['minesweeper', 'space-shooter', 'snake'];
-// The Games tab points at the live games; in tests those addresses are served from the local copies.
+// The Games card points at the live games; in tests those addresses are served from the local copies.
 const path = require('path'), fs = require('fs');
 async function local(page) {
   await page.route('https://lakshsre.github.io/**', (route) => {
@@ -13,18 +13,17 @@ async function local(page) {
 }
 async function gamesTab(page) {
   await local(page);
-  await scrollToEl(page, '#projects', 0.1);
-  await page.click('#tab-games'); await page.waitForTimeout(300);
+  await scrollToEl(page, '#card-games', 0.2); await page.waitForTimeout(300);
 }
 
-run('games: the Games tab offers three playable games with their code', async () => {
+run('games: the Games card offers three playable games with their code', async () => {
   const { page, browser, errors } = await open({ width: 1440, height: 900 });
   try {
-    assert((await page.textContent('#tab-games .tab-name')).trim() === 'Games', 'tab is called Games');
+    assert((await page.textContent('#card-games h4')).trim() === 'Games', 'card is called Games');
     await gamesTab(page);
-    const cabs = await page.$$eval('#panel-games .cab', (cs) => cs.map((c) => ({ name: c.querySelector('.cab-name').textContent.trim(), href: c.querySelector('.cab-play').getAttribute('href') })));
+    const cabs = await page.$$eval('#card-games .cab', (cs) => cs.map((c) => ({ name: c.querySelector('.cab-name').textContent.trim(), href: c.querySelector('.cab-play').getAttribute('href') })));
     assert(JSON.stringify(cabs.map((c) => c.href)) === JSON.stringify(GAMES.map((g) => 'https://lakshsre.github.io/' + g + '/')), 'Play links: ' + JSON.stringify(cabs));
-    const repos = await page.$$eval('#panel-games .repo-links a', (as) => as.map((a) => a.href));
+    const repos = await page.$$eval('#card-games .repo-links a', (as) => as.map((a) => a.href));
     assert(GAMES.every((g) => repos.includes('https://github.com/lakshsre/' + g)), 'links to each repository: ' + repos.join(' '));
     assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));
   } finally { await browser.close(); }
@@ -66,19 +65,19 @@ run('games: on a phone the dialog fills the screen', async () => {
 run('games: without JavaScript, Play is a plain link to the game', async () => {
   const { page, browser } = await open({ width: 1280, height: 800 }, { javaScriptEnabled: false });
   try {
-    const hrefs = await page.$$eval('#panel-games .cab-play', (as) => as.map((a) => a.getAttribute('href')));
+    const hrefs = await page.$$eval('#card-games .cab-play', (as) => as.map((a) => a.getAttribute('href')));
     assert(hrefs.length === 3, 'three links without JavaScript');
   } finally { await browser.close(); }
 });
 
-run('games: every game is fully visible in the tab on a phone', async () => {
+run('games: every game is fully visible in its card on a phone', async () => {
   const { page, browser } = await open({ width: 390, height: 844 });
   try {
     await gamesTab(page);
     const r = await page.evaluate(() => {
-      const scr = document.querySelector('#panel-games .screen').getBoundingClientRect();
-      return [...document.querySelectorAll('#panel-games .cab')].map((c) => { const b = c.getBoundingClientRect(); return b.top >= scr.top - 1 && b.bottom <= scr.bottom + 1; });
+      const scr = document.querySelector('#card-games').getBoundingClientRect();
+      return [...document.querySelectorAll('#card-games .cab')].map((c) => { const b = c.getBoundingClientRect(); return b.top >= scr.top - 1 && b.bottom <= scr.bottom + 1; });
     });
-    assert(r.every(Boolean), 'all three cabinets inside the screen: ' + JSON.stringify(r));
+    assert(r.every(Boolean), 'all three cabinets inside the card: ' + JSON.stringify(r));
   } finally { await browser.close(); }
 });

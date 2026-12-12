@@ -10,8 +10,8 @@ run('hover: buttons, links, logos, chess', async () => {
     const h0 = await docH(page);
     await page.hover('.hero .btn-maize'); await page.waitForTimeout(400);
     assert(await ty(page, '.hero .btn-maize') < -0.5, 'button lifts on hover');
-    await page.hover('header nav a[href="#about"]'); await page.waitForTimeout(400);
-    const u = await page.$eval('header nav a[href="#about"]', (a) => { const cs = getComputedStyle(a, '::after'); if (cs.content === 'none' || cs.content === 'normal') return 0; const t = cs.transform; return t === 'none' ? 1 : new DOMMatrix(t).a; });
+    await page.hover('header nav a[href="#journey"]'); await page.waitForTimeout(400);
+    const u = await page.$eval('header nav a[href="#journey"]', (a) => { const cs = getComputedStyle(a, '::after'); if (cs.content === 'none' || cs.content === 'normal') return 0; const t = cs.transform; return t === 'none' ? 1 : new DOMMatrix(t).a; });
     assert(u > 0.95, 'nav underline grows on hover (scaleX ' + u + ')');
     const cta = await page.$eval('header .nav-cta', (a) => getComputedStyle(a).backgroundSize);
     await page.hover('header .nav-cta'); await page.waitForTimeout(450);

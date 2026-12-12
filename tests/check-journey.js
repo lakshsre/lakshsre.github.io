@@ -28,7 +28,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       await scrollJourney(page, 0.5); await page.waitForTimeout(1500);
       let s = await state(page);
       assert(s.progress >= 0.4 && s.progress <= 0.6, `progress at midpoint is ${s.progress}`);
-      assert(s.fill >= 0.4 && s.fill <= 0.6, `timeline fill at midpoint is ${s.fill}`);
+      // The bar's stop buttons are evenly spaced; the fill sits between the reached stop's button and the next one
+      const k = s.stop, lo = k ? (k - 0.5) / 5 : 0, hi = k < 5 ? (k + 0.5) / 5 : 1;
+      assert(s.fill >= lo - 0.01 && s.fill <= hi + 0.01, `timeline fill at midpoint is ${s.fill.toFixed(3)} (stop ${k}: ${lo}..${hi})`);
       await scrollJourney(page, 1); await page.waitForTimeout(1500);
       s = await state(page);
       assert(s.stop === 5, `stop at end is ${s.stop}`);

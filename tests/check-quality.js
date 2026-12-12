@@ -58,11 +58,11 @@ run('quality: every section reads without JavaScript', async () => {
   try {
     const t = await page.evaluate(() => {
       const vis = (sel) => { const e = document.querySelector(sel); return e ? e.innerText : ''; };
-      return { journey: vis('#journey'), about: vis('#about'), projects: vis('#projects'), tools: vis('#tools'), life: vis('#life'), contact: vis('#contact') };
+      return { journey: vis('#journey'), about: vis('.hero'), projects: vis('#projects'), tools: vis('#tools'), life: vis('#life'), contact: vis('#contact') };
     });
     assert(t.journey.includes('Michigan Ross') || t.journey.includes('Ross'), 'journey text');
-    assert(t.about.includes('engineer turned MBA candidate') && t.journey.includes('Institute of Product Leadership'), 'about and journey text');
-    for (const n of ['Coffee-chat tracker', 'LearnSphere', 'This website', 'Three browser games']) assert(t.projects.includes(n), 'project ' + n);
+    assert(t.about.includes('engineer turned MBA candidate') && t.journey.includes('Institute of Product Leadership'), 'hero and journey text');
+    for (const n of ['Coffee-chat tracker', 'LearnSphere', 'This website', 'Games']) assert(t.projects.includes(n), 'project ' + n);
     assert(t.tools.includes('Oracle Database') && t.tools.includes('NVDA'), 'tools text');
     assert(t.life.includes('Hampta Pass') && t.life.includes('Under-16'), 'life text');
     assert(t.contact.length > 20, 'contact text');

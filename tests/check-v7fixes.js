@@ -36,7 +36,7 @@ run('v7 fixes: journey visit is counted, chess note always present, copy consist
     assert(!note.hidden && note.text === '' && note.live === 'polite', 'chess note region always present and empty before solving: ' + JSON.stringify(note));
     const contact = await page.$eval('#contact', (c) => c.textContent);
     for (const r of ['product management', 'marketing management', 'technical strategy']) assert(contact.includes(r), 'contact names ' + r);
-    assert(await page.$$eval('#about .about-text p', (ps) => ps.length) === 2, 'About is two paragraphs (no filler line)');
+    assert(await page.$$eval('.hero-sub > p', (ps) => ps.length) === 2, 'hero intro is two paragraphs (no filler line)');
   } finally { await browser.close(); }
 });
 
