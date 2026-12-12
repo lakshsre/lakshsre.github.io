@@ -71,3 +71,17 @@ run('how I work is gone', async () => {
     assert(!(await page.$('script[src*="route.js"]')), 'its script is not loaded');
   } finally { await browser.close(); }
 });
+
+for (const w of [1000, 1280, 1440, 1800]) {
+  run(`beyond: chess and the three panels line up top and bottom at ${w}`, async () => {
+    const { page, browser } = await open({ width: w, height: 900 });
+    await scrollToEl(page, '.scene[data-scene="collect"]', 0.6); await page.waitForTimeout(1800); // every panel revealed
+    const r = await page.evaluate(() => {
+      const b = (s) => document.querySelector(s).getBoundingClientRect();
+      const scenes = [...document.querySelectorAll('.scene')].map((e) => e.getBoundingClientRect());
+      return { chessTop: b('.chess').top, chessBottom: b('.chess').bottom, firstTop: scenes[0].top, lastBottom: scenes[scenes.length - 1].bottom };
+    });
+    assert(Math.abs(r.chessTop - r.firstTop) <= 1 && Math.abs(r.chessBottom - r.lastBottom) <= 1, 'edges line up: ' + JSON.stringify(r));
+    await browser.close();
+  });
+}
