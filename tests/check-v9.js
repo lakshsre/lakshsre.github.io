@@ -52,6 +52,12 @@ const TABS = ['LearnSphere', 'The Second Plate', 'MoveMate', 'WanderWise', 'Coff
       assert(!/\d/.test(s.kind + s.title), 'number in label: ' + s.kind + ' / ' + s.title);
       assert(JSON.stringify(s.terms) === JSON.stringify(['Problem', 'What I did', 'Result']), s.terms);
     });
+    const CRED = 'https://credential.productleadership.com/credential/d50c5308-0ee4-40b9-8f37-200506e523b2';
+    for (const where of ['#projects .section-head', '#journey']) {
+      const a = await page.$(`${where} a[href="${CRED}"]`);
+      assert(a, 'credential link in ' + where);
+      assert(await a.getAttribute('target') === '_blank', 'credential opens in a new tab');
+    }
     const jump = await page.$('#journey a[href="#work"]');
     assert(jump, 'journey Mastercard stop points to Work');
     await browser.close();
