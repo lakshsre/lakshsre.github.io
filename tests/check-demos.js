@@ -2,16 +2,17 @@
 const { open, assert, scrollToEl, run } = require('./harness');
 const DEMOS = [['learn', 'learnsphere'], ['plate', 'second-plate'], ['move', 'movemate'], ['wander', 'wanderwise'], ['chats', 'coffee-chat-tracker'], ['site', 'this-website']];
 
-run('demos: each has three named steps that fill as it plays', async () => {
+run('demos: each has three or four named steps that fill as it plays', async () => {
   const { page, errors } = await open({ width: 1440, height: 900 });
   for (const [d, slug] of DEMOS) {
     await page.evaluate((s) => window.Site.projects.select(s), slug);
     await scrollToEl(page, '#projects .pstage', 0.05); await page.waitForTimeout(300);
     const steps = await page.$$eval(`.demo[data-demo="${d}"] ~ .demo-steps li`, (ls) => ls.map((l) => l.textContent.trim()));
-    assert(steps.length === 3 && steps.every((s) => s.length > 2), d + ' steps: ' + steps);
+    const want = ['learn', 'plate', 'move', 'wander'].includes(d) ? 4 : 3;
+    assert(steps.length === want && steps.every((s) => s.length > 2), d + ' steps: ' + steps);
     const seen = new Set();
-    for (let i = 0; i < 24; i++) { seen.add(await page.$eval(`.demo[data-demo="${d}"] ~ .demo-steps`, (s) => s.querySelectorAll('li.is-on').length)); await page.waitForTimeout(300); }
-    assert(seen.has(1) && seen.has(2) && seen.has(3), d + ' steps reached: ' + [...seen]);
+    for (let i = 0; i < 34; i++) { seen.add(await page.$eval(`.demo[data-demo="${d}"] ~ .demo-steps`, (s) => s.querySelectorAll('li.is-on').length)); await page.waitForTimeout(300); }
+    assert([...Array(want).keys()].every((k) => seen.has(k + 1)), d + ' steps reached: ' + [...seen]);
     assert(await page.$eval(`.demo[data-demo="${d}"] .tap`, () => true).catch(() => false), d + ' has a tap ripple');
   }
   assert(errors.length === 0, errors.join('\n'));
@@ -37,7 +38,7 @@ run('demos: reduced motion shows each finished frame with all steps done', async
     await page.evaluate((s) => window.Site.projects.select(s), slug);
     await scrollToEl(page, '#projects .pstage', 0.05); await page.waitForTimeout(300);
     assert(await page.$eval(`.demo[data-demo="${d}"]`, (e) => e.dataset.playing === 'false'), d + ' not playing');
-    assert(await page.$eval(`.demo[data-demo="${d}"] ~ .demo-steps`, (s) => s.querySelectorAll('li.is-on').length === 3), d + ' all steps done');
+    assert(await page.$eval(`.demo[data-demo="${d}"] ~ .demo-steps`, (s) => s.querySelectorAll('li.is-on').length === s.querySelectorAll('li').length), d + ' all steps done');
   }
 });
 
@@ -56,4 +57,14 @@ run('demos: readable on a phone, nothing spills out of the screen', async () => 
     assert(r.out.length === 0, d + ' spills: ' + r.out);
     assert(r.small === 0, d + ' text under 9px: ' + r.small);
   }
+});
+
+run('demos: the details come from the decks', async () => {
+  const { page } = await open({ width: 1440, height: 900 });
+  const txt = (d) => page.$eval(`.demo[data-demo="${d}"]`, (e) => e.textContent.replace(/\s+/g, ' '));
+  const learn = await txt('learn'), plate = await txt('plate'), move = await txt('move'), wander = await txt('wander');
+  for (const k of ['AI tutor', 'Saved offline', 'leaderboard', 'teacher']) assert(learn.includes(k), 'LearnSphere: ' + k);
+  for (const k of ['Sealed containers', 'Food bank', 'Composter', 'Receipt sent']) assert(plate.includes(k), 'The Second Plate: ' + k);
+  for (const k of ['Watch synced', 'Voice coach', 'recovery']) assert(move.toLowerCase().includes(k.toLowerCase()), 'MoveMate: ' + k);
+  for (const k of ['Meghalaya, 5 days, solo', 'Verified', 'local guide', 'Eco-stay', 'Shared taxi']) assert(wander.includes(k), 'WanderWise: ' + k);
 });

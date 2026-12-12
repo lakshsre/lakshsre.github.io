@@ -10,14 +10,13 @@ const shown = (page) => page.$$eval('#projects .pstage .proj', (as) => as.filter
 const tabs = (page) => page.$$eval('#projects .pstage .proj:not([hidden]) [role="tab"]', (ts) => ts.map((t) => t.textContent.trim() + (t.getAttribute('aria-selected') === 'true' ? '*' : '')));
 const playing = (page) => page.$$eval('#projects .demo[data-playing="true"]', (els) => els.map((e) => e.dataset.demo));
 
-run('projects: PaceMate is on the stage first, seven cards in two groups', async () => {
+run('projects: PaceMate is on the stage first, seven cards in one group', async () => {
   const { page, browser, errors } = await open({ width: 1440, height: 900 });
   assert(JSON.stringify(await shown(page)) === '["PaceMate"]', 'only PaceMate shown: ' + (await shown(page)));
   const cards = await page.$$eval('#projects .ppick button', (bs) => bs.map((b) => ({ name: b.querySelector('.ppick-name').textContent.trim(), pressed: b.getAttribute('aria-pressed') })));
   assert(JSON.stringify(cards.map((c) => c.name)) === JSON.stringify(ORDER), 'cards: ' + cards.map((c) => c.name));
   assert(cards.map((c) => c.pressed).join() === 'true,false,false,false,false,false,false', 'PaceMate pressed');
-  const groups = await page.$$eval('#projects .ppick [role="group"]', (gs) => gs.map((g) => (g.getAttribute('aria-label') || document.getElementById(g.getAttribute('aria-labelledby')).textContent) + ':' + g.querySelectorAll('button').length));
-  assert(JSON.stringify(groups) === '["Product work:5","Built myself:2"]', 'groups: ' + groups);
+  assert(await page.$eval('#projects .ppick', (g) => g.getAttribute('role') === 'group' && g.getAttribute('aria-label') === 'Choose a project'), 'one labelled group');
   const stage = await page.$eval('#projects .pstage', (s) => s.getBoundingClientRect().bottom);
   const pick = await page.$eval('#projects .ppick', (s) => s.getBoundingClientRect().top);
   assert(pick > stage, 'cards sit below the stage on desktop');

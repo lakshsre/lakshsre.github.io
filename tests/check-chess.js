@@ -90,3 +90,16 @@ run('chess: Reset cancels a pending Show me', async () => {
     assert(/white knight/.test(await label(page, 'c3')), 'knight back on c3');
   } finally { await browser.close(); }
 });
+
+run('chess: the board is laid out rank by rank, White at the bottom', async () => {
+  for (const w of [1440, 772, 390]) {
+    const { page, browser } = await open({ width: w, height: 900 });
+    const r = await page.evaluate(() => {
+      const box = (l) => [...document.querySelectorAll('.chessboard .sq')].find((s) => s.getAttribute('aria-label').startsWith(l)).getBoundingClientRect();
+      const a8 = box('a8'), b8 = box('b8'), a1 = box('a1');
+      return { side: b8.left > a8.left + 5 && Math.abs(b8.top - a8.top) < 2, down: a1.top > a8.top + 5 && Math.abs(a1.left - a8.left) < 2 };
+    });
+    assert(r.side && r.down, w + ': board drawn sideways ' + JSON.stringify(r));
+    await browser.close();
+  }
+});

@@ -13,9 +13,9 @@ run('hover: buttons, links, logos, chess', async () => {
     await page.hover('header nav a[href="#journey"]'); await page.waitForTimeout(400);
     const u = await page.$eval('header nav a[href="#journey"]', (a) => { const cs = getComputedStyle(a, '::after'); if (cs.content === 'none' || cs.content === 'normal') return 0; const t = cs.transform; return t === 'none' ? 1 : new DOMMatrix(t).a; });
     assert(u > 0.95, 'nav underline grows on hover (scaleX ' + u + ')');
-    const cta = await page.$eval('header .nav-cta', (a) => getComputedStyle(a).backgroundSize);
+    const cta = await page.$eval('header .nav-cta', (a) => getComputedStyle(a).backgroundColor);
     await page.hover('header .nav-cta'); await page.waitForTimeout(450);
-    assert((await page.$eval('header .nav-cta', (a) => getComputedStyle(a).backgroundSize)) !== cta, 'Contact pill fills on hover');
+    assert((await page.$eval('header .nav-cta', (a) => getComputedStyle(a).backgroundColor)) !== cta, 'Contact button darkens on hover');
     await scrollToEl(page, '#tools .stack', 0.2); await page.waitForTimeout(600);
     await page.waitForTimeout(900);
     await page.hover('#tools .layer[data-layer="front"] .tool:nth-child(1) .tool-mark'); await page.waitForTimeout(300);
