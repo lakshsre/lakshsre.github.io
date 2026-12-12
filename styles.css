@@ -127,25 +127,16 @@ svg:not(.logo) use { fill: none; stroke: currentColor; stroke-width: 2; stroke-l
 }
 .hero-name {
   margin-bottom: 28px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.75rem, 12.5vw, 5.75rem);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
   color: #fff;
 }
 .hero-name .line { display: block; white-space: nowrap; }
+.hero-name .line:last-child { color: var(--maize); }
 /* Portrait: round photo with a night gap and a maize ring */
-.portrait { position: relative; margin: 0; justify-self: end; width: clamp(240px, 26vw, 360px); }
-/* A kolam (dots with one looping line) drawn faintly behind the portrait */
-.night { overflow-x: clip; } /* the kolam may reach past the edge; never a sideways scroll */
-.hero-kolam { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; z-index: 0; opacity: 0.3; pointer-events: none; overflow: visible; }
-/* Sized per width so the loops stay inside the page margin and clear of the text */
-@media (max-width: 1439px) { .hero-kolam { left: -20%; top: -20%; width: 140%; height: 140%; } }
-@media (max-width: 1279px) { .hero-kolam { left: -13%; top: -13%; width: 126%; height: 126%; } }
-@media (max-width: 880px) { .hero-kolam { left: -9%; top: -9%; width: 118%; height: 118%; opacity: 0.22; } }
-.hero-kolam .hk-dots { fill: var(--on-night-muted); }
-.hero-kolam .hk-line { fill: none; stroke: var(--maize); stroke-width: 0.6; stroke-linecap: round; }
-.portrait img { position: relative; z-index: 1; }
+.portrait { margin: 0; justify-self: end; width: clamp(240px, 26vw, 360px); }
 @media (min-width: 881px) { .hero-name { font-size: min(5.75rem, 7vw); } }
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: var(--night-2);
   box-shadow: 0 0 0 3px var(--night), 0 0 0 6px var(--maize), 0 24px 60px rgba(0, 0, 0, 0.35); }

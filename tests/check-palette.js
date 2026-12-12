@@ -69,7 +69,6 @@ run('type: Bricolage headings, Familjen text, no code font for labels', async ()
   const ff = (sel) => page.$eval(sel, (e) => getComputedStyle(e).fontFamily);
   for (const sel of ['.hero-name', '#projects h2', '.step[data-step="5"] h3', '.proj h3', '#life h2', '.contact h2']) assert(/^"?Bricolage Grotesque/.test(await ff(sel)), sel + ' heading font: ' + (await ff(sel)));
   assert(/^"?Familjen Grotesk/.test(await ff('body')), 'body font');
-  assert((await page.$eval('.hero-name', (e) => getComputedStyle(e).fontWeight)) === '800', 'hero name in the 800 weight');
   for (const sel of ['.col-h', '.demo-label', '.seeking-label', '.timeline-stop', '.scene-chips span']) {
     const f = await ff(sel);
     assert(!/mono/i.test(f), sel + ' is not monospace: ' + f);
@@ -80,17 +79,14 @@ run('type: Bricolage headings, Familjen text, no code font for labels', async ()
   await browser.close();
 });
 
-run('hero and timeline: one-colour name, kolam behind the portrait, ring dots', async () => {
+run('hero and timeline: marigold surname, easy-to-read name, plain portrait, ring dots', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   const cols = await page.$$eval('.hero-name .line', (ls) => ls.map((l) => getComputedStyle(l).color));
-  assert(cols.length === 2 && cols[0] === cols[1], 'name in one colour: ' + cols);
-  const k = await page.evaluate(() => {
-    const svg = document.querySelector('.portrait .hero-kolam'), img = document.querySelector('.portrait img');
-    if (!svg) return null;
-    const a = svg.getBoundingClientRect(), b = img.getBoundingClientRect();
-    return { hidden: svg.getAttribute('aria-hidden'), covers: a.left <= b.left && a.right >= b.right && a.top <= b.top && a.bottom >= b.bottom, behind: +getComputedStyle(svg).zIndex < +getComputedStyle(img).zIndex, line: !!svg.querySelector('path') };
-  });
-  assert(k && k.hidden === 'true' && k.covers && k.behind && k.line, 'kolam sits behind the portrait: ' + JSON.stringify(k));
+  assert(cols.length === 2 && cols[0] === 'rgb(255, 255, 255)' && cols[1] === 'rgb(245, 180, 0)', 'first name white, surname marigold: ' + cols);
+  const ls = await page.$eval('.hero-name', (h) => parseFloat(getComputedStyle(h).letterSpacing) / parseFloat(getComputedStyle(h).fontSize));
+  assert(ls >= -0.015, 'name letters not squeezed together (letter-spacing ' + ls.toFixed(3) + 'em)');
+  assert((await page.$eval('.hero-name', (h) => getComputedStyle(h).fontWeight)) === '700', 'name in the 700 weight');
+  assert(!(await page.$('.hero-kolam')), 'no kolam behind the portrait');
   const dot = await page.$eval('.step[data-step="3"] .tl-dot', (d) => { const b = getComputedStyle(d, '::before'), a = getComputedStyle(d, '::after'); return { ring: b.borderTopWidth, ringBg: b.backgroundColor, ringW: parseFloat(b.width), centre: a.backgroundColor, centreW: parseFloat(a.width) }; });
   assert(parseFloat(dot.ring) >= 2 && /rgba\(0, 0, 0, 0\)|transparent/.test(dot.ringBg) && dot.centre === 'rgb(245, 180, 0)' && dot.centreW < dot.ringW - 6, 'timeline dot is a dot inside a ring: ' + JSON.stringify(dot));
   await browser.close();

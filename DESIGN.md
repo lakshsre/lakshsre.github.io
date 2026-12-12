@@ -41,15 +41,16 @@ double the review work for little gain.
 ## Typography
 
 - **Bricolage Grotesque** (700, 800) for headings: characterful ink traps at display sizes.
-  The hero name and the contact title use 800; other headings 700.
+  The contact title uses 800; other headings 700. The hero name is 700 with almost normal
+  letter-spacing (-0.01em) so the long name stays easy to read, and the surname is marigold.
 - **Familjen Grotesk** (400, 500, 700) for text and small labels (labels use even-width figures).
   No monospace face is loaded.
 
 ## Kolam (version 11)
 
 The palette and motif come from Chennai: indigo and marigold read as Michigan blue and gold, and the
-dotted map becomes a kolam's dots. A faint kolam (a dot grid with one looping marigold line) sits behind
-the portrait, and each timeline dot is a filled dot inside a ring.
+dotted map becomes a kolam's dots, and each timeline dot is a filled dot inside a ring. (A kolam
+drawn behind the portrait was tried in version 11 and removed at Lakshmikanth's request.)
 
 Scale (rem, line-height): 0.8125/1.4 caption, 0.9375/1.5 small, 1.0625/1.65 body,
 1.25/1.4 lead, 1.5/1.25 h3, 2/1.15 h2, 3.25/1.02 to 4.5/1 hero (fluid). Text measure 62 to 68ch.

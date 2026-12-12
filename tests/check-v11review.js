@@ -1,5 +1,5 @@
 // Final-review findings for version 11: focus rings on dark panels, dimmed timeline contrast,
-// game thumbnails in the games' own colours, the kolam inside the screen, stage.js colours.
+// game thumbnails in the games' own colours, stage.js colours.
 const fs = require('fs'), path = require('path');
 const { open, assert, scrollToEl, run, ROOT } = require('./harness');
 
@@ -52,22 +52,6 @@ const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.
     assert(/#5ab8ff/i.test(art('cab-shooter')), 'Space shooter thumbnail in its game colours');
     assert(/#1d2735/i.test(art('cab-snake')), 'Snake thumbnail in its game colours');
   });
-
-  for (const w of [881, 1024, 1180, 1280, 1440]) {
-    await run(`kolam stays on screen and clear of the text at ${w}`, async () => {
-      const { page, browser } = await open({ width: w, height: 900 });
-      const r = await page.evaluate(() => {
-        const k = document.querySelector('.hero-kolam').getBoundingClientRect();
-        // right edge of the hero's actual text and chips (not the empty part of its column)
-        let tr = 0; const walk = document.createTreeWalker(document.querySelector('.hero-text'), NodeFilter.SHOW_TEXT);
-        while (walk.nextNode()) { if (!walk.currentNode.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(walk.currentNode); for (const b of rg.getClientRects()) tr = Math.max(tr, b.right); }
-        document.querySelectorAll('.hero-text .role-tag, .hero-text .btn').forEach((b) => { tr = Math.max(tr, b.getBoundingClientRect().right); });
-        return { kl: Math.round(k.left), kr: Math.round(k.right), tr: Math.round(tr), vw: document.documentElement.clientWidth };
-      });
-      assert(r.kr <= r.vw && r.kl >= r.tr + 8, 'kolam box: ' + JSON.stringify(r));
-      await browser.close();
-    });
-  }
 
   await run('demo colours in stage.js match the stylesheet', async () => {
     const js = fs.readFileSync(path.join(ROOT, 'js/stage.js'), 'utf8'), css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
