@@ -14,7 +14,7 @@ run('copy: about, nav, no metrics, credits', async () => {
     assert(title.includes('Lakshmikanth Sreepathy') && mark.startsWith('Lakshmikanth Sreepathy') && mark.includes('|Lakshmikanth Sreepathy') && foot0.includes('Lakshmikanth Sreepathy'), 'full name in title, header and footer');
     assert(!/Laksh Sreepathy/.test(await page.content()), 'no "Laksh Sreepathy" left in the page');
     const nav = await page.$$eval('header nav a', (as) => as.map((a) => a.textContent.trim()));
-    assert(JSON.stringify(nav) === '["Journey","About","Projects","Tools","Contact"]', 'nav order: ' + JSON.stringify(nav));
+    assert(JSON.stringify(nav) === '["About","Work","Projects","Journey","Tools","Contact"]', 'nav order: ' + JSON.stringify(nav));
     const text = await page.evaluate(() => {
       const c = document.body.cloneNode(true);
       c.querySelectorAll('.tool, .chess, script, style, svg').forEach((e) => e.remove());

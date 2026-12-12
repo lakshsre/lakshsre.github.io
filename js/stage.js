@@ -46,6 +46,31 @@
         .to({}, { duration: 1.2 });
       return tl;
     },
+    plate: function (root) {
+      var tl = loop();
+      tl.fromTo(root.querySelector('.plate-card'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.3)
+        .fromTo(root.querySelectorAll('.plate-to'), { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.45, stagger: 0.6, ease: 'power2.out' }, 1.2)
+        .fromTo(root.querySelectorAll('.plate-ok'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, stagger: 0.5 }, 2.6)
+        .to({}, { duration: 1.2 });
+      return tl;
+    },
+    move: function (root) {
+      var tl = loop();
+      tl.fromTo(root.querySelectorAll('.move-dots i'), { scale: 0.2, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.25, stagger: 0.22, ease: 'back.out(2)' }, 0.3)
+        .fromTo(root.querySelector('.move-msg'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.4)
+        .fromTo(root.querySelector('.move-reply'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 2.5)
+        .fromTo(root.querySelector('.move-streak'), { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 3.1)
+        .to({}, { duration: 1.2 });
+      return tl;
+    },
+    wander: function (root) {
+      var tl = loop();
+      tl.fromTo(root.querySelectorAll('.wander-stop'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.35 }, 0.3)
+        .fromTo(root.querySelectorAll('.wander-badge'), { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.3, stagger: 0.35, ease: 'back.out(2)' }, 1.5)
+        .fromTo(root.querySelector('.wander-meter i'), { width: '0%' }, { width: '86%', duration: 1, ease: 'power2.out' }, 2.4)
+        .to({}, { duration: 1.2 });
+      return tl;
+    },
     site: function (root) {
       var tl = loop();
       tl.fromTo(root.querySelectorAll('.code-l'), { clipPath: 'inset(0 100% 0 0)' },

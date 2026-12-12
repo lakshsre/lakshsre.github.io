@@ -71,7 +71,7 @@ run('quality: every section reads without JavaScript', async () => {
 
 run('quality: page weight under 1 MB (fonts excluded)', async () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const refs = [...html.matchAll(/(?:src|href)="([^"#:]+?)(?:\?[^"]*)?"/g)].map((m) => m[1]).filter((p) => fs.existsSync(path.join(ROOT, p)) && fs.statSync(path.join(ROOT, p)).isFile());
+  const refs = [...html.matchAll(/(?:src|href)="([^"#:]+?)(?:\?[^"]*)?"/g)].map((m) => m[1]).filter((p) => !/\.pdf$/.test(p) && fs.existsSync(path.join(ROOT, p)) && fs.statSync(path.join(ROOT, p)).isFile()); // PDFs are downloads, not part of the page load
   const files = ['index.html', ...new Set(refs)];
   const total = files.reduce((s, f) => s + fs.statSync(path.join(ROOT, f)).size, 0);
   assert(total < 1000000, 'local bytes ' + total + ' (' + files.join(', ') + ')');

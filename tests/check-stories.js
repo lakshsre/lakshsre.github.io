@@ -30,7 +30,7 @@ run('stories: content per stop', async () => {
       }));
       assert(s.svg && s.strokes >= 4, `stop ${n}: landmark drawing (${s.strokes} strokes)`);
       assert(s.place.startsWith(PLACES[n - 1]), `stop ${n}: place "${s.place}"`);
-      assert(s.hl === [1, 3, 2, 3, 3][n - 1], `stop ${n}: ${s.hl} bullets`);
+      assert(s.hl === [1, 3, 2, 1, 3][n - 1], `stop ${n}: ${s.hl} bullets`);
     }
     const text = await page.$eval('.journey-steps', (o) => o.textContent);
     for (const k of ['Chennai Port Authority', 'Carizen', 'Festember', 'Mastercard', 'Michigan Ross']) assert(text.includes(k), 'mentions ' + k);

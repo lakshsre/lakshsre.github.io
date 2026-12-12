@@ -98,7 +98,7 @@ run('scenes: paused off screen', async () => {
     assert(caps.length === 3, '3 scenes');
     for (const t of ['Hampta Pass', 'scuba certification in Mauritius', 'Playing since 2007', '1,800 Pokémon cards'])
       assert(caps.some((c) => c.includes(t)), 'caption ' + t);
-    assert(await page.$eval('.chess', (c) => /national level twice, in the Under-14 and Under-16/.test(c.textContent) && /for fun/.test(c.textContent)), 'chess caption');
+    assert(await page.$eval('.chess', (c) => /Two-time national chess medalist, at the Under-14 and Under-16 championships/.test(c.textContent) && /for fun/.test(c.textContent)), 'chess caption');
     const states = () => page.evaluate(() => document.getAnimations().filter((a) => a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.scene')).map((a) => a.playState));
     let s = await states();
     assert(s.length > 0 && s.every((x) => x === 'paused'), 'scene animations paused off screen: ' + JSON.stringify(s));

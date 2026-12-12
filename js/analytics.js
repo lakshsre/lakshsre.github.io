@@ -1,7 +1,7 @@
 /* Google Analytics 4 (free). Off until a Measurement ID is put in index.html:
    <meta name="ga-id" content="G-XXXXXXXXXX">
    GA4 records page views and scrolling on its own; this file adds a few named events:
-   section_view, hero_click, project_tab, game_play, tools_expand, chess_solved, chess_show_me, contact_click. */
+   section_view, hero_click, project_tab, game_play, deck_open, resume_download, tools_expand, chess_solved, chess_show_me, contact_click. */
 (function () {
   var Site = window.Site || (window.Site = {});
   var started = false;
@@ -19,21 +19,23 @@
           if (e.isIntersecting && !seen[id]) { seen[id] = true; send('section_view', { section: id }); }
         });
       }, { threshold: 0, rootMargin: '0px 0px -50% 0px' }); // seen once a section reaches the middle of the screen; works for sections taller than the screen
-      ['journey', 'about', 'projects', 'tools', 'life', 'contact'].forEach(function (id) {
+      ['about', 'work', 'projects', 'journey', 'tools', 'life', 'contact'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) io.observe(el);
       });
     }
     // Bubble phase, so each control's own handler has already run (for example aria-expanded is updated).
     document.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('.stage [role="tab"], .layer-toggle, .cab-play, .chess-show, #contact a, .hero .btn');
+      var t = e.target.closest && e.target.closest('.stage [role="tab"], .tools-all, .cab-play, .chess-show, a.deck, .course-more a, a[download], #contact a, .hero .btn');
       if (!t) return;
       if (t.matches('[role="tab"]')) send('project_tab', { project: t.dataset.demo });
-      else if (t.matches('.layer-toggle')) { if (t.getAttribute('aria-expanded') === 'true') send('tools_expand', { layer: t.closest('.layer').dataset.layer }); }
+      else if (t.matches('.tools-all')) { if (t.getAttribute('aria-expanded') === 'true') send('tools_expand'); }
+      else if (t.matches('a.deck, .course-more a')) send('deck_open', { deck: t.getAttribute('href').split('/').pop().replace(/\.pdf$/, '') });
+      else if (t.matches('a[download]')) send('resume_download', { from: t.closest('#contact') ? 'contact' : 'hero' });
       else if (t.matches('.cab-play')) send('game_play', { game: t.getAttribute('href').replace(/\/$/, '').split('/').pop() });
       else if (t.matches('.chess-show')) send('chess_show_me');
-      else if (t.matches('#contact a')) send('contact_click', { link: /^mailto:/.test(t.getAttribute('href')) ? 'email' : 'linkedin' });
-      else send('hero_click', { label: t.textContent.trim() });
+      else if (t.matches('#contact a')) send('contact_click', { link: /^mailto:/.test(t.getAttribute('href')) ? 'email' : /github/.test(t.getAttribute('href')) ? 'github' : 'linkedin' });
+      else send('hero_click', { label: t.textContent.trim() || t.getAttribute('aria-label') || '' });
     });
     document.addEventListener('chess:solved', function () { send('chess_solved'); });
   }

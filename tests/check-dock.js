@@ -29,6 +29,7 @@ run('dock: tiles magnify under the pointer like a dock, and settle when it leave
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
     await scrollToEl(page, '#tools .stack', 0.15); await page.waitForTimeout(1500);
+    await page.click('.tools-all'); await scrollToEl(page, '#tools .stack', 0.15); await page.waitForTimeout(600);
     const row = '#tools .layer[data-layer="front"]';
     await page.hover(row + ' .tool:nth-child(3) .tool-mark'); await page.waitForTimeout(400);
     const hit = await scaleOf(page, row + ' .tool:nth-child(3) .tool-mark');
@@ -46,6 +47,7 @@ run('dock: no magnifying under reduced motion', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 }, { reducedMotion: 'reduce' });
   try {
     await scrollToEl(page, '#tools .stack', 0.15); await page.waitForTimeout(400);
+    await page.click('.tools-all'); await scrollToEl(page, '#tools .stack', 0.15); await page.waitForTimeout(300);
     const row = '#tools .layer[data-layer="front"]';
     await page.hover(row + ' .tool:nth-child(3) .tool-mark'); await page.waitForTimeout(300);
     assert(await scaleOf(page, row + ' .tool:nth-child(3) .tool-mark') < 1.01, 'still under reduced motion');
@@ -58,6 +60,7 @@ run('dock: phone layout', async () => {
   const { page, browser } = await open({ width: 390, height: 844 });
   try {
     await scrollToEl(page, '#tools', 0.05); await page.waitForTimeout(1500);
+    await page.click('.tools-all'); await page.waitForTimeout(800);
     const r = await page.evaluate(() => {
       const ul = document.querySelector('#tools .layer[data-layer="product"] .layer-tools');
       const tops = [...ul.querySelectorAll('.tool')].filter((t) => t.offsetParent).map((t) => Math.round(t.getBoundingClientRect().top));

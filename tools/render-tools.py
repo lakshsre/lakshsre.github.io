@@ -4,7 +4,6 @@ Run from the site folder: python3 tools/render-tools.py"""
 import html, json, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SHOWN = 8  # tools visible in a collapsed layer
 src = (ROOT / 'js/data/tools.js').read_text()
 data = json.loads(src[src.index('{'):src.rindex('}') + 1])
 
@@ -45,15 +44,16 @@ used = sorted({t['icon'] for L in data['layers'] for t in L['tools'] if t.get('i
 sprite = '<svg class="logo-sprite" width="0" height="0" aria-hidden="true">' + ''.join(symbol(u, LOGOS[u]) for u in used) + '</svg>'
 out = [sprite, '      <div class="stack">']
 for L in data['layers']:
-    n = len(L['tools']); lid = L['id']
-    items = '\n          '.join(tool(t, i >= SHOWN) for i, t in enumerate(L['tools']))
-    more = (f'\n        <button class="layer-toggle" type="button" aria-expanded="false" aria-controls="tools-{lid}">'
-            f'<span class="lt-more">Show all {n}</span><span class="lt-less">Show fewer</span></button>') if n > SHOWN else ''
+    lid = L['id']
+    hidden = sum(1 for t in L['tools'] if not t.get('core'))
+    items = '\n          '.join(tool(t, not t.get('core')) for t in L['tools'])
+    if hidden:
+        items += f'\n          <li class="tool-more" aria-hidden="true">+{hidden}</li>'
     out.append(f'''      <div class="layer" data-layer="{lid}">
         <h3 class="layer-name">{html.escape(L["name"])}</h3>
         <ul class="layer-tools" id="tools-{lid}">
           {items}
-        </ul>{more}
+        </ul>
       </div>''')
 out.append('      </div>')
 ai = '\n          '.join(tool(t) for t in data['ai'])
@@ -70,6 +70,8 @@ out.append(f'''      <div class="also">
           {also}
         </ul>
       </div>''')
+total = sum(len(L['tools']) for L in data['layers']) + len(data['ai']) + len(data['also'])
+out.append(f'      <button class="tools-all" type="button" aria-expanded="false" aria-controls="tools-body">Show all {total} tools</button>')
 block = '\n'.join(out)
 
 page = (ROOT / 'index.html').read_text()

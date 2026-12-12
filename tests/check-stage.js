@@ -7,7 +7,7 @@ run('stage: tabs, keyboard and labels', async () => {
   try {
     await scrollToEl(page, '.stage', 0.15); await page.waitForTimeout(800);
     const tabs = await page.$$('.stage [role="tab"]');
-    assert(tabs.length === 4, `4 tabs (got ${tabs.length})`);
+    assert(tabs.length === 7, `7 tabs (got ${tabs.length})`);
     assert(await tabs[0].getAttribute('aria-selected') === 'true', 'first tab selected by default');
     await tabs[0].focus(); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300);
     assert(await tabs[1].getAttribute('aria-selected') === 'true', 'ArrowRight selects tab 2');
@@ -15,7 +15,7 @@ run('stage: tabs, keyboard and labels', async () => {
     assert(await page.$eval('#' + panel2, (p) => !p.hidden && p.offsetHeight > 0), 'panel 2 visible');
     assert(await page.evaluate(() => document.activeElement.getAttribute('role') === 'tab' && document.activeElement.getAttribute('aria-selected') === 'true'), 'focus moved to tab 2');
     const labels = await page.$$eval('.stage [role="tabpanel"]', (ps) => ps.map((p) => p.id + ':' + p.textContent.includes('Illustrative demo, sample data')));
-    assert(JSON.stringify(labels) === '["panel-chats:true","panel-learn:true","panel-site:true","panel-games:false"]', 'illustrative demos carry the sample-data label; the real games do not: ' + JSON.stringify(labels));
+    assert(JSON.stringify(labels) === '["panel-learn:true","panel-plate:true","panel-move:true","panel-wander:true","panel-chats:true","panel-site:true","panel-games:false"]', 'illustrative demos carry the sample-data label; the real games do not: ' + JSON.stringify(labels));
     assert(errors.length === 0, 'no console errors: ' + errors.join(' | '));
   } finally { await browser.close(); }
 });
@@ -28,7 +28,7 @@ run('stage: rapid switching leaves one demo playing (Review Focus 3)', async () 
     for (const i of [0, 1, 2, 3, 0]) { await tabs[i].click(); await page.waitForTimeout(90); }
     await page.waitForTimeout(400);
     let p = await playing(page);
-    assert(p.length === 1 && p[0] === 'chats', `exactly the chats demo plays (got ${JSON.stringify(p)})`);
+    assert(p.length === 1 && p[0] === 'learn', `exactly the LearnSphere demo plays (got ${JSON.stringify(p)})`);
     const snap = () => page.$$eval('.stage [role="tabpanel"][hidden] .demo', (ds) => ds.map((d) => d.innerHTML));
     const before = await snap(); await page.waitForTimeout(3000); const after = await snap();
     assert(JSON.stringify(before) === JSON.stringify(after), 'hidden demos do not change while another plays');

@@ -1,6 +1,6 @@
 /* Tools section. Names and logos are already in the HTML (written by tools/render-tools.py),
    so the section reads without this script. This adds:
-   - the "Show all" toggles,
+   - the "Show all tools" button (only the tools I use most show at first),
    - the rows rising in one after another the first time the panel comes into view,
    - dock-style magnifying: tiles near the pointer grow, like the Dock on a Mac
      (only with a mouse or trackpad, and not when reduced motion is asked for). */
@@ -9,13 +9,20 @@
   if (!root) return;
   var body = root.querySelector('.tools-body');
 
-  Array.prototype.forEach.call(root.querySelectorAll('.layer-toggle'), function (btn) {
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.closest('.layer').classList.toggle('is-open', open);
+  var all = root.querySelector('.tools-all');
+  if (all && body) {
+    var label = all.textContent;
+    all.addEventListener('click', function () {
+      var open = all.getAttribute('aria-expanded') !== 'true';
+      all.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.classList.toggle('show-all', open);
+      all.textContent = open ? 'Show fewer' : label;
+      if (!open) root.scrollIntoView({ block: 'start', behavior: (window.Site && window.Site.reduced) ? 'auto' : 'smooth' });
     });
-  });
+    Array.prototype.forEach.call(root.querySelectorAll('.tool-more'), function (m) {
+      m.addEventListener('click', function () { if (all.getAttribute('aria-expanded') !== 'true') all.click(); });
+    });
+  }
 
   // Rows reveal in order
   var rows = body ? body.querySelectorAll('.layer, .ai-rail, .also') : [];

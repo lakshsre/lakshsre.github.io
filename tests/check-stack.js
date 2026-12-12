@@ -23,10 +23,10 @@ run('stack: layers, names, expand', async () => {
     assert(await page.$('a[href="#tools"]'), 'nav links to Tools');
     const sel = '#tools .layer[data-layer="data"]';
     const shownBefore = await page.$$eval(sel + ' .tool', (ts) => ts.filter((t) => t.offsetParent).length);
-    assert(shownBefore === 8, 'collapsed Data layer shows 8 (got ' + shownBefore + ')');
-    await scrollToEl(page, sel, 0.4);
-    await page.click(sel + ' .layer-toggle'); await page.waitForTimeout(300);
-    assert(await page.$eval(sel + ' .layer-toggle', (b) => b.getAttribute('aria-expanded')) === 'true', 'toggle expanded');
+    assert(shownBefore === 3, 'collapsed Data layer shows its 3 core tools (got ' + shownBefore + ')');
+    await scrollToEl(page, '.tools-all', 0.5);
+    await page.click('.tools-all'); await page.waitForTimeout(400);
+    assert(await page.$eval('.tools-all', (b) => b.getAttribute('aria-expanded')) === 'true', 'toggle expanded');
     const shown = await page.$$eval(sel + ' .tool', (ts) => ts.filter((t) => t.offsetParent).length);
     assert(shown === 11, 'all 11 Data tools shown (got ' + shown + ')');
     const firstCore = await page.$$eval('#tools .layer', (ls) => ls.every((l) => {
@@ -51,7 +51,7 @@ run('stack: colour logos are inline and render', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   const ext = []; page.on('request', (r) => { if (/cdn\.jsdelivr\.net|images\/tools\//.test(r.url())) ext.push(r.url()); });
   try {
-    await page.evaluate(() => document.querySelectorAll('#tools .layer-toggle').forEach((b) => b.click()));
+    await page.evaluate(() => document.querySelectorAll('#tools .tools-all').forEach((b) => b.click()));
     await scrollToEl(page, '#tools', 0); await page.waitForTimeout(400);
     const ls = await logoInfo(page);
     assert(ls.length === 73, '73 logos (got ' + ls.length + ')');
@@ -116,7 +116,7 @@ run('stack: readable without JavaScript', async () => {
 run('stack: every logo draws on screen', async () => {
   const { page, browser } = await open({ width: 1440, height: 900 });
   try {
-    await page.evaluate(() => { document.querySelectorAll('#tools .layer-toggle').forEach((b) => b.click()); document.querySelectorAll('.reveal').forEach((e) => { e.style.opacity = 1; e.style.transform = 'none'; }); });
+    await page.evaluate(() => { document.querySelectorAll('#tools .tools-all').forEach((b) => b.click()); document.querySelectorAll('.reveal').forEach((e) => { e.style.opacity = 1; e.style.transform = 'none'; }); });
     const marks = await page.$$('#tools .tool-mark.has-logo');
     const blank = [];
     for (const m of marks) {
