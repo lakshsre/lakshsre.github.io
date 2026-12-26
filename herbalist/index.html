@@ -39,9 +39,11 @@
     var buildUrl = 'Build';
     var config = {
       arguments: [],
-      dataUrl: buildUrl + '/8c3c2d3144cc80520f9ddf85462ef346.data',
+      // High-DPI screens would otherwise render 2-4x the pixels; cap it so the game stays smooth on laptops.
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.25),
+      dataUrl: buildUrl + '/b7629b1ef747ca1f4efd9be2fa2a7112.data',
       frameworkUrl: buildUrl + '/6e7a0570229aeea0cf6c6af554a2cffd.framework.js',
-      codeUrl: buildUrl + '/fd122251f58fb603e2fa08349d6b87ec.wasm',
+      codeUrl: buildUrl + '/b1cf1ea4293fbd15f58e21f51f7c753d.wasm',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "DefaultCompany",
       productName: "VillageGameSimulation",
@@ -57,7 +59,7 @@
 
     function start() {
       var s = document.createElement('script');
-      s.src = buildUrl + '/4941f3d2ec3d1ab7ba215e74dd1cac31.loader.js';
+      s.src = buildUrl + '/01037ea79a3ea5baf6ad54386382d3ff.loader.js';
       s.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           var v = Math.round(progress * 100); fill.style.width = v + '%'; bar.setAttribute('aria-valuenow', v);
