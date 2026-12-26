@@ -52,6 +52,9 @@ stream for `https://lakshsre.github.io`, and copy its Measurement ID (it starts 
 Besides page views and scrolling, `js/analytics.js` sends: section_view, hero_click, journey_jump, project_view,
 game_play, deck_open, resume_download, tools_expand, chess_solved, chess_show_me and contact_click (see Reports, then Engagement, then Events).
 
+**Leave your own visits out.** Open https://lakshsre.github.io/?notrack=1 once on each phone and browser you use.
+That browser is then never counted. Open the site with `?notrack=0` to be counted again.
+
 When you change `styles.css` or a file in `js/`, raise the `?v=` number where `index.html` links to
 it, so browsers fetch the new version.
 

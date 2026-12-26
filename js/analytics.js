@@ -1,6 +1,7 @@
 /* Google Analytics 4 (free). Off until an ID is put in index.html, either a Measurement ID or a
    Google tag container ID: <meta name="ga-id" content="G-XXXXXXXXXX"> or content="GTM-XXXXXXX".
    A local copy (file://, localhost) never sends anything, so testing does not count as visits.
+   A browser that has opened the site with ?notrack=1 never sends anything either (see the end of this file).
    GA4 records page views and scrolling on its own; this file adds a few named events:
    section_view, hero_click, journey_jump, project_view, game_play, deck_open, resume_download, tools_expand, chess_solved, chess_show_me, contact_click. */
 (function () {
@@ -60,7 +61,21 @@
     }
   };
 
+  // Your own visits: open the site once with ?notrack=1 on each phone or browser you use and that browser
+  // is never counted again; ?notrack=0 counts it again. The choice is kept in the browser's local storage.
+  function own() {
+    try {
+      var m = /[?&]notrack=([01])(?:&|$)/.exec(location.search);
+      if (m) {
+        if (m[1] === '1') localStorage.setItem('notrack', '1'); else localStorage.removeItem('notrack');
+        var q = location.search.replace(/([?&])notrack=[01](&|$)/, function (all, a, b) { return b ? a : ''; }).replace(/[?&]$/, '');
+        history.replaceState(null, '', location.pathname + q + location.hash);
+      }
+      return localStorage.getItem('notrack') === '1';
+    } catch (e) { return false; }
+  }
+
   var meta = document.querySelector('meta[name="ga-id"]');
   var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  if (meta && meta.content.trim() && !local) Site.analytics.init(meta.content.trim());
+  if (meta && meta.content.trim() && !local && !own()) Site.analytics.init(meta.content.trim());
 })();
